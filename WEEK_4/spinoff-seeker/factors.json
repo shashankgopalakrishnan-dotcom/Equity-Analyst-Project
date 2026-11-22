@@ -1,0 +1,14 @@
+{
+  "window_days": 90,
+  "factors": {
+    "selling_pressure": {"direction": "lower", "threshold": -0.1, "weight": 1},
+    "relative_size": {"direction": "lower", "threshold": 0.2, "weight": 1},
+    "analyst_count": {"direction": "lower", "threshold": 5, "weight": 1}
+  },
+  "measurement_rules": {
+    "selling_pressure": "first eligible regular-way close after distribution to latest close on or before screen date",
+    "relative_size": "latest reliable dated spinoff and parent market values available on or before screen date",
+    "analyst_count": "latest reliable unique analyst coverage observation on or before screen date"
+  },
+  "status": "user-selected initial hypothesis, not validated"
+}

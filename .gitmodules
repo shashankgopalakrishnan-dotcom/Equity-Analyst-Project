@@ -1,0 +1,4 @@
+[submodule "WEEK_5/team-desk"]
+	path = WEEK_5/team-desk
+	url = https://github.com/hermione0305/FIN67110-AI-Equity-Research.git
+	branch = lab08-team-share

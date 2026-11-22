@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+lseg_history_private.json
+lseg_reactions.csv
+crsp_available_prices.csv
+reactions.csv
+.venv312/
+.databento-venv/
+databento_statistics_private.csv
+databento_reactions.csv

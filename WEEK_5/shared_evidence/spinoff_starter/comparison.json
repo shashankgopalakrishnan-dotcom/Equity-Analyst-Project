@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scored_candidates_checked": 2,
+  "retained_factor_points_checked": 4,
+  "retained_nonzero_points_checked": 0,
+  "failures": [],
+  "interpretation": "Invariance checked on actual available scores; missing values are not evidence of a nonzero-factor comparison.",
+  "same_saved_names": true
+}

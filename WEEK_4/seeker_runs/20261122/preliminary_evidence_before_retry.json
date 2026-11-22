@@ -1,0 +1,1903 @@
+{
+  "index_start": "2025-11-22",
+  "index_end": "2026-11-22",
+  "as_of": "2026-11-22",
+  "processed": 16,
+  "total": 110,
+  "candidates": [
+    {
+      "cik": "1070789",
+      "name": "HyOrc Corp",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2026-11-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315226053390/form10-q.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2026-10-08",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315226046378/form10-qa.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2026-10-08",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315226046377/form10-qa.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-08-06",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315226036296/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-05-07",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315226021720/form10-q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2026-03-30",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315226013412/form10-k.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2017-12-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217015257/from10-qa.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2017-12-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217015253/form10-qa.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2017-12-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217015251/form10-qa.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-11-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217013545/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-11-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217013503/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-11-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217013488/form10-q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2017-11-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217012724/form10-k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-10-31",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217012212/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-10-31",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217012207/form10-q.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2017-10-31",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217012194/form10-qa.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-10-04",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217011233/form10-q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2017-09-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315217011092/form10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-11-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215005250/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-08-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215003786/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-05-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215001880/form10-q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2015-03-30",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215001051/form10-k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-01-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215000179/form10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-01-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215000152/form10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-01-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215000129/form10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2015-01-05",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215000041/form10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-01-05",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215000038/form10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-01-05",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215000036/form10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-01-05",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315215000034/form10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2014-08-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315214002712/form10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-08-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315214002709/form10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-08-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315214002708/form10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-08-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315214002707/form10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2013-06-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000149315213001227/form10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-11-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114420411065924/v240421_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-08-11",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090511000058/apijune201110q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-05-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090511000039/aspz10q033111.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2011-04-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090511000030/apidec201010k0412111.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-11-05",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000132/apisep201010q1.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-08-18",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000110/aspz10qjun3020101.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-07-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000101/aspz0310q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2010-07-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000096/aspz10-kdec3120091.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-01-26",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000016/aspz_sep200910q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-01-26",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000015/aspz_june0910q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-01-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000014/aspz_mar0910q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2010-01-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000013/aspz_dec200810k.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2010-01-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000012/aspz_dec200710k.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2010-01-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000011/aspz_dec200610k.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2010-01-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000114090510000008/api_dec200510k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2006-02-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/000117184306000040/f10q_02142006.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1070789/0001493152-26-008033.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1070789/000149315226008033/0001493152-26-008033-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1070789/000149315226008033/0001493152-26-008033-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1070789/000149315226008033/0001493152-26-008033.txt",
+              "https://www.sec.gov/Archives/edgar/data/1070789/000149315226008033/form10-12ga.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        },
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1070789/0001493152-26-012036.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1070789/000149315226012036/0001493152-26-012036-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1070789/000149315226012036/0001493152-26-012036-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1070789/000149315226012036/0001493152-26-012036.txt",
+              "https://www.sec.gov/Archives/edgar/data/1070789/000149315226012036/form10-12ga.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1070789/0001493152-25-029691.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1091326",
+      "name": "VG Life Sciences Inc.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2015-11-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000101968715004252/vglife_10q-093015.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-08-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000101968715003202/vglife_10q-063015.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-05-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000101968715002045/vglife_10q-033115.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2015-04-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000101968715001463/vgls_10k-123114.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-11-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000101968714004238/vglife_10q-093014.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2001-08-28",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000105291801500082/fivestar10kmay31.txt"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2001-04-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000105291801000074/0001.txt"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2001-01-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000105291801000016/0001.txt"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2000-10-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000109132600000017/0001.txt"
+        },
+        {
+          "form": "10-K",
+          "filed": "2000-08-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/000109132600000015/0001.txt"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1091326/0001493152-26-044715.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1091326/000149315226044715/0001493152-26-044715-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1091326/000149315226044715/0001493152-26-044715-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1091326/000149315226044715/0001493152-26-044715.txt",
+              "https://www.sec.gov/Archives/edgar/data/1091326/000149315226044715/form10-12ga.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/0001493152-26-009077.txt",
+          "error_type": "NotImplementedError"
+        },
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/0001493152-26-040114.txt",
+          "error_type": "NotImplementedError"
+        },
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/0001493152-26-046957.txt",
+          "error_type": "NotImplementedError"
+        },
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1091326/0001493152-26-047964.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1096296",
+      "name": "MINERALRITE Corp",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2026-11-02",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949726002821/n4863_x29-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-08-07",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949726002124/n4863_x27-10q.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2026-05-27",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949726001593/n4863_x25-10qa.htm"
+        },
+        {
+          "form": "10-K/A",
+          "filed": "2026-05-27",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949726001592/n4863_x24-10ka.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-05-05",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949726001317/n4863_x21-10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2026-03-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949726001003/n4863_x19-10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-11-07",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949725002869/n4863_x13-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-08-06",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949725002028/n4863_x9-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-05-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000153949725001316/n4863_x5-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-03-31",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000150441215000074/mineralrite093010q_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-08-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000150441214000270/min10q201630v2_10q.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2014-08-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000150441214000244/mineralrite93013qa_10qa.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2014-08-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000150441214000241/mineralrite63013qa_10qa.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2014-08-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000150441214000238/mineralrite33113qa_10qa.htm"
+        },
+        {
+          "form": "10-K/A",
+          "filed": "2014-08-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000150441214000232/min123113ka_10kz.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2014-08-04",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785514000336/mineralrite10qa033114.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-07-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785514000308/mineralrite10q033114.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2014-05-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785514000224/mineralrite10k123113.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-11-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785513000776/mineralrite10q093013.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-08-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785513000623/mineralrite10q063013.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-06-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785513000387/mineralrite10q033113.htm"
+        },
+        {
+          "form": "10-K/A",
+          "filed": "2013-05-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785513000280/mineralrite10ka123112.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2013-04-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785513000246/mineralrite10k123112.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2012-11-27",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785512000683/mineralrite10q093012.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-11-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000112785512000633/mineralrite10q093012.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2012-08-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000155479512000029/ryqg0816form10qa.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-08-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000110807812000310/tenq.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-05-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000110807812000192/tenq.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2012-04-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000110807812000144/tenk.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-11-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000110807811000310/tenq.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2011-08-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000110807811000214/tenqa.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-08-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000110807811000189/tenq.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-05-10",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000093980211000105/form10q033111.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2011-04-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000093980211000085/form10k123110.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-11-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000093980210000350/form10q093010.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-08-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000093980210000258/form10q063010.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-05-24",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000093980210000165/form10q033110.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2010-04-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000093980210000105/form10k123109.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-11-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000093980209000227/form10q093009.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-08-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000143774909000950/royal_10q-063009.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-05-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000113709109000229/royal_10q-033109.htm"
+        },
+        {
+          "form": "10-K/A",
+          "filed": "2009-04-06",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000113709109000159/royal_10ka-123108.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2009-03-31",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000113709109000125/royal_10k-123108.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-11-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000113709108000625/royal_10q-093008.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-08-18",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000113709108000434/royal_10q-063008.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-05-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/000113709108000250/royal_10q-033108.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1096296/0001539497-26-000849.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1106861",
+      "name": "CS DIAGNOSTICS CORP.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-K",
+          "filed": "2026-04-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000121465926004694/csd32026010k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-11-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000121465925016410/csd111225110q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-10-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000121465925014817/g10925010q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2022-11-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007934/flash_10q-033110.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2022-11-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007932/flash_10k-123109.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2022-11-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007931/flash_10q-093009.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2022-11-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007930/flash_10q-063009.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2022-11-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007929/flash_10q-033109.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2022-11-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007923/flash_10k-123108.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2022-11-18",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007877/flash_10q-093008.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2022-11-18",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007862/flash_10q-063008.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2022-11-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007848/flash_10q-063008.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2022-11-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000168316822007839/flash_10q-033108.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-11-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000114420408065494/v132878_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-08-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/000114420408048692/v124325_10q.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1106861/0001214659-26-003205.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1109262",
+      "name": "Allied Energy, Inc.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2026-11-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1109262/000168316826008805/bili_i10q-093026.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-08-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1109262/000168316826006455/bili_i10q-063026.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-05-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1109262/000168316826003991/aggi_i10q-033126.htm"
+        },
+        {
+          "form": "10-K/A",
+          "filed": "2026-04-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1109262/000168316826003039/allied_i10ka1-123125.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2026-04-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1109262/000168316826002986/allied_i10k-123125.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2000-11-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1109262/000110325900000037/0001.txt"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1109262/0001683168-26-000980.txt",
+          "result": {
+            "information_statement_found": true,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1109262/000168316826000980/0001683168-26-000980-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1109262/000168316826000980/0001683168-26-000980-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1109262/000168316826000980/0001683168-26-000980.txt",
+              "https://www.sec.gov/Archives/edgar/data/1109262/000168316826000980/allied_1012ga1.htm",
+              "https://www.sec.gov/Archives/edgar/data/1109262/000168316826000980/allied_ex2301.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1114859",
+      "name": "Glow Holdings, Inc.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [],
+      "date_evidence": [],
+      "registrations": [],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1114859/0001683168-26-004901.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1115864",
+      "name": "ECOMINAS CORP.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2026-11-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/000147793226007203/ilxp_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-08-07",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/000147793226004773/ilxp_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-05-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/000147793226003119/ilxp_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2020-09-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/000121390020025751/f10k2000_internationalluxury.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2020-09-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/000121390020025754/f10k2001_internationalluxury.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2020-09-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/000121390020025756/f10k2002_internationalluxury.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2020-09-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/000121390020025758/f10k2003_internationalluxury.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2020-09-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/000121390020025760/f10k2004_internationalluxury.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/0001477932-26-000980.txt",
+          "error_type": "NotImplementedError"
+        },
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1115864/0001477932-26-002091.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1133798",
+      "name": "TX Rail Products, Inc.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-K",
+          "filed": "2019-12-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774919024029/txhg20190930_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2019-08-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774919016185/txhg20190630_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2019-05-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774919009553/txhg20190331_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2019-01-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774919001277/txhg20181231_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2018-12-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774918022245/txhg20180930_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2018-07-23",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774918013583/txhg20180630_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2018-04-23",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774918007400/txhg20180331_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2018-01-31",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774918001363/txhg20171231_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2017-12-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774917020734/txhg20170930_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-07-28",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000143774917013241/txhg20170630_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-04-28",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104917004070/t1700246_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2017-01-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104917000510/t1700026_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2016-12-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104916020683/t1600794_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2016-07-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104916016903/t1600451_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2016-05-06",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104916014912/t1600269_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2016-01-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104916011043/t84019_10q.htm"
+        },
+        {
+          "form": "10-K/A",
+          "filed": "2016-01-05",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104916010505/t83933_10ka.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2015-12-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104915010367/t83865_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-08-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104915006099/t82834_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-04-30",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104915003349/t82125_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-02-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104915001105/t81315_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2014-11-18",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104914006525/t80718_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-08-05",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000157104914003637/t79849_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-04-28",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000118811214001129/t79056_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-01-24",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000118811214000149/t78123_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2013-12-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000118811213003474/t77881_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-07-26",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000118811213002093/t76967_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-05-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000118811213001352/t76383_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-02-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000118811213000394/t75575_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2013-02-08",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000118811213000314/t75515_10k.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2012-09-04",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000147124212001252/txhg10q0810.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-08-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000147124212001161/txhg10q0810.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-05-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000147124212000656/txhg10q0509.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-02-02",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752312000482/a50151163.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2011-12-08",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752311007106/a50096578.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-08-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752311005000/a6824883.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-04-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752311002460/a6701811.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-02-10",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752311000754/a6606096.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2011-01-24",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752311000302/a6581957.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-07-30",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752310004497/a6378969.txt"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-05-11",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752310003043/a6284655.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-02-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752310000877/a6177437.txt"
+        },
+        {
+          "form": "10-K",
+          "filed": "2010-01-11",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752310000103/a6136898.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-08-06",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752309005721/a6022777.txt"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-05-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752309003918/a5965499.txt"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-02-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000115752309001270/a5896389.txt"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-08-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/000135448808001368/tx10q.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1133798/0001437749-26-018183.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1160420",
+      "name": "Adia Nutrition, Inc.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2026-11-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1160420/000168316826008830/adia_i10q-093026.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-08-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1160420/000168316826006313/adia_i10q-063026.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-05-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1160420/000168316826003957/adia_i10q-033126.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2026-03-31",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1160420/000168316826002531/adia_i10k-123125.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1160420/0001683168-25-008925.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/0001683168-25-008925-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/0001683168-25-008925-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/0001683168-25-008925.txt",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_1012g.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex0301.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex030101.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex0302.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex040201.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex040202.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex040203.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex050101.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex050102.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex050103.htm",
+              "https://www.sec.gov/Archives/edgar/data/1160420/000168316825008925/adia_ex050104.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1170839",
+      "name": "HUMITECH INTERNATIONAL GROUP INC",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [],
+      "date_evidence": [],
+      "registrations": [
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1170839/0001829126-25-009558.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/0001829126-25-009558-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/0001829126-25-009558-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/0001829126-25-009558.txt",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/cik0001170839-20250930_cal.xml",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/cik0001170839-20250930_def.xml",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/cik0001170839-20250930_lab.xml",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/cik0001170839-20250930_pre.xml",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/FilingSummary.xml",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/humitech_10-12g.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/humitech_10-12g_htm.xml",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/humitech_ex22.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/humitech_ex23-1.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R1.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R10.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R11.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R12.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R13.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R14.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R15.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R16.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R17.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R2.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R3.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R4.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R5.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R6.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R7.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R8.htm",
+              "https://www.sec.gov/Archives/edgar/data/1170839/000182912625009558/R9.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1192323",
+      "name": "Superstar Platforms Inc.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2026-08-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000149315226037631/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-05-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000149315226023476/form10-q.htm"
+        },
+        {
+          "form": "10-K/A",
+          "filed": "2026-05-07",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000149315226021683/form10-ka.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2026-04-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000149315226016892/form10-k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-11-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000149315225023382/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-08-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000164117225024843/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-08-04",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000164117225022091/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-11-10",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000135448808001803/dinewise10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-08-07",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000111650208001231/dinewise10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-05-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/000135448808000830/dinewise10q.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1192323/0001493152-25-027728.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1289047",
+      "name": "AI Technology Group Inc.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q/A",
+          "filed": "2025-11-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1289047/000147793225008523/aipg_10qa.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-11-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1289047/000147793225008295/aipg_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-11-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1289047/000114420408064033/v132211_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-08-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1289047/000114420408047309/v123395_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2005-04-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1289047/000108671505000023/energenxform10ksb2004041305.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1289047/0001477932-26-001197.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1341878",
+      "name": "B-Scada, Inc.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2026-11-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000149315226052530/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2016-06-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390516000941/scda_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2016-03-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390516000771/scda_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2016-01-28",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390516000706/scda_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-09-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390515000468/scda_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-06-08",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390515000307/scda_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2015-03-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390515000101/scda_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2015-01-26",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390515000036/scda_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-09-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390514000527/mobs_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-06-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390514000367/mobs_10q.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2014-06-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390514000359/mobs_10qa.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2014-03-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390514000088/mobs_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2014-01-28",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390514000031/bscada_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-09-09",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390513000503/mobs_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-06-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390513000312/mobs_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2013-03-07",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390513000088/mobs_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2013-01-28",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390513000047/bscada_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-09-10",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390512000514/mobs_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-06-08",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390512000308/mobs_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2012-03-06",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390512000084/mobs_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2012-01-24",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390512000028/mobs_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-09-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000139390511000640/mobs_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-06-10",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000118518511000871/mobiformsoftware10q043011.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2011-03-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000118518511000300/mobiformsoftware10q013111.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2011-01-31",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000118518511000104/mobiformsoftware10k103110.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-09-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000118518510001033/mobiform10q0731110.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-06-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000118518510000701/mobiform10q043010.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2010-03-10",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000118518510000252/mobiform10q013110.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2010-01-29",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000114420410004503/v172639_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-09-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000114420409048277/v160318_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-06-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000114420409032334/v152182_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-03-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/000114420409014440/v143009_10q.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1341878/0001493152-26-036192.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1341878/000149315226036192/0001493152-26-036192-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1341878/000149315226036192/0001493152-26-036192-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1341878/000149315226036192/0001493152-26-036192.txt",
+              "https://www.sec.gov/Archives/edgar/data/1341878/000149315226036192/form10-12ga.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        },
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1341878/0001493152-26-038756.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1341878/000149315226038756/0001493152-26-038756-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1341878/000149315226038756/0001493152-26-038756-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1341878/000149315226038756/0001493152-26-038756.txt",
+              "https://www.sec.gov/Archives/edgar/data/1341878/000149315226038756/form10-12ga.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/0001493152-26-029474.txt",
+          "error_type": "NotImplementedError"
+        },
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1341878/0001493152-26-035046.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1347491",
+      "name": "ALEXANDER TECH CORP",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-K",
+          "filed": "2026-08-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000134749126000017/alex10-kfy2026.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-08-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000134749126000015/alexandercorp_q3.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-08-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000134749126000014/alexabdercorp_q2.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-08-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000134749126000013/alexandercorp_q1.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2025-07-18",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949725001920/n2666_x25-10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-03-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949725000983/n2666_x24-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-01-28",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949725000155/n2666_x23-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2024-12-04",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949724002576/n2666_x22-10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2024-10-07",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949724002111/n2666_x21-10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2024-05-02",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949724000933/n2666_x20-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2024-02-02",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949724000190/n2666_x19-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2023-11-30",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949723002049/n2666_x18-10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2023-09-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949723001643/n2666_x17-10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2023-07-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949723001183/n2666_x16-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2023-06-01",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949723001042/n2666_x15-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2023-05-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949723000891/n2666_x14-10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2023-03-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949723000450/n2666_x13-10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2022-12-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949722001929/n2666_x12-10q.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2022-01-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949722000101/n2666_x5-10qa.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2022-01-10",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949722000032/n2666_x4-10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2021-09-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949721001397/diamondcartel-110q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2021-08-11",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000153949721001202/n2666_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2021-03-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000178598221000063/sf0104h_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2020-12-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000178598220001017/sf0068h_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2020-09-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000178598220000853/sf0020h_10q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2020-08-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000178598220000760/sf0011h_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2020-03-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000178598220000165/sf0003_10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2019-12-04",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000178598219000066/form10q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2019-09-03",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000149315219013620/form10-q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2019-08-12",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000149315219012063/form10-k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2019-03-25",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000149315219003847/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2018-12-21",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000149315218017801/form10-q.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2018-09-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000149315218013211/form10-q.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2018-08-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000143774918015308/dmci20180430_10k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2018-03-16",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1347491/000143774918004872/dmci20180131_10q.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1347491/0001347491-26-000004.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1347491/000134749126000004/0001347491-26-000004-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1347491/000134749126000004/0001347491-26-000004-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1347491/000134749126000004/0001347491-26-000004.txt",
+              "https://www.sec.gov/Archives/edgar/data/1347491/000134749126000004/form12b-july-31-2025.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1365359",
+      "name": "HYDRO POWER TECHNOLOGIES, INC.",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q/A",
+          "filed": "2009-06-17",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000132875909000134/form10-qaplaybox.htm"
+        },
+        {
+          "form": "10-K/A",
+          "filed": "2009-06-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000132875909000126/form10-kaplaybox.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2009-06-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000132875909000124/form10-qaplaybox.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-05-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000132875909000103/form10-qplaybox.htm"
+        },
+        {
+          "form": "10-Q/A",
+          "filed": "2009-05-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000132875909000083/form10qaplaybox.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2009-02-23",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000132875909000042/form10-qplaybox.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2009-01-13",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000132875909000004/form10-kplaybox.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-08-19",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000132875908000154/form10-qplaybox.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2008-05-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/000106299308002284/form10q.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [],
+      "errors": [
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/0001376474-26-000461.txt",
+          "error_type": "NotImplementedError"
+        },
+        {
+          "filing": "https://www.sec.gov/Archives/edgar/data/1365359/0001376474-26-000449.txt",
+          "error_type": "NotImplementedError"
+        }
+      ],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    },
+    {
+      "cik": "1465311",
+      "name": "Zicix Corp",
+      "distribution_date": null,
+      "listing_evidence": [],
+      "trading_evidence": [
+        {
+          "form": "10-Q",
+          "filed": "2026-10-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1465311/000168316826007884/zicix_i10q-063026.htm"
+        },
+        {
+          "form": "10-K",
+          "filed": "2026-10-15",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1465311/000168316826007877/zicix_i10k-033126.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2026-02-20",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1465311/000168316826001205/zicix_i10q-123125.htm"
+        },
+        {
+          "form": "10-Q",
+          "filed": "2025-11-14",
+          "filing": "https://www.sec.gov/Archives/edgar/data/1465311/000168316825008386/zicix_i10q-093025.htm"
+        }
+      ],
+      "date_evidence": [],
+      "registrations": [
+        {
+          "index_filing": "https://www.sec.gov/Archives/edgar/data/1465311/0001683168-25-009184.txt",
+          "result": {
+            "information_statement_found": null,
+            "documents_examined": [
+              "https://www.sec.gov/Archives/edgar/data/1465311/000168316825009184/0001683168-25-009184-index-headers.html",
+              "https://www.sec.gov/Archives/edgar/data/1465311/000168316825009184/0001683168-25-009184-index.html",
+              "https://www.sec.gov/Archives/edgar/data/1465311/000168316825009184/0001683168-25-009184.txt",
+              "https://www.sec.gov/Archives/edgar/data/1465311/000168316825009184/zicix_1012ga1.htm"
+            ],
+            "date_evidence": [],
+            "errors": []
+          }
+        }
+      ],
+      "errors": [],
+      "limitations": [
+        "Parent identification, completed distribution and exclusion review not established by this collector."
+      ]
+    }
+  ],
+  "limitations": [
+    "Preliminary index may miss older registrations; no complete universe is claimed.",
+    "Parent, confirmed distribution, pricing, classification and ranking require further work."
+  ]
+}
