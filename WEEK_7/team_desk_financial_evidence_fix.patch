@@ -142,7 +142,7 @@ index 37b7b03..c55ff72 100644
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..da5c011 100644
+index 07d25b9..f951256 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -179,7 +179,17 @@ index 07d25b9..da5c011 100644
  def check_claim(claim, sources, allowed, role):
      issues = []
      if not claim.get('text', '').strip() or not claim.get('evidence'):
-@@ -455,6 +466,27 @@ class StrategyManager:
+@@ -440,7 +451,8 @@ class StrategyManager:
+                 expected['format_rules'].extend([
+                     'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
+                     ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
+-                    'Every cited ratio source_id must also appear in that claim.calculation_ids.'])
++                    'Every cited ratio source_id must also appear in that claim.calculation_ids, even when its value is unavailable.',
++                    'For each cited ratio copy its record.quote exactly once. Do not append a second equals sign, a restated answer, extra digits, a unit, or an unavailable explanation. The Python renderer supplies the result.'])
+                 expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
+                 expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
+         if feedback and role in self.outputs:
+@@ -455,6 +467,27 @@ class StrategyManager:
          schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
          output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                   calculator=self.bundle.calculator if role == FINANCIAL else None)

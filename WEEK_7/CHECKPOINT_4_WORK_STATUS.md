@@ -21,7 +21,7 @@ Working record; not a completed submission. Times are Eastern.
 
 - 56 offline tests passed in `test_equity_desk`, `test_desk_verifier`, `test_desk_flow`, `test_live_failures`, and `test_saved_registry_screen`. These are fixture checks, not a real company hand audit. The existing test explicitly treats missing current debt as unknown in one case; the Checkpoint 1 CMG fallback remains to be verified against its actual filing.
 - Team branch `checkpoint_evidence/lab04_checkpoint2` already has a stronger Costco test. Claim N00157 and its quoted copied source were changed from 20.76 to 21.76 while the original filing stayed intact; the verifier corrected the EPS. The full report separately remained NEEDS_REVIEW with 226 correct, 57 unsupported and 4 wrong.
-- Claude reviewed a pasted selection of public test code in `CLAUDE_TEST_REVIEW.md`; suggestions are unverified review leads, not test results. An additional CLI review in `SECONDARY_CLI_REVIEW.md` had no source files or specific findings, and does not establish an Antigravity workspace review.
+- Claude reviewed a pasted selection of public test code in `CLAUDE_TEST_REVIEW.md`; suggestions are unverified review leads, not test results. An additional CLI review in `ANTIGRAVITY_REVIEW.md` had no source files or specific findings, and does not establish an Antigravity workspace review.
 
 ## Still needed
 
@@ -32,3 +32,15 @@ Working record; not a completed submission. Times are Eastern.
 - Client decision, decision log and each member's own contribution paragraph need team review. See `CHECKPOINT_4_PRODUCT_MANUAL_DRAFT.md`.
 
 At team branch aa200e5, the only `runs/live/*/final_report.md` is the November 24 ADI report. A second own live report is not present in that snapshot; check for later team work before concluding it does not exist.
+
+## Later December 1 progress
+
+- Copart source-table heading, shared quarter dates, reported revenue change and literal-source quotation presentation received local changes. A 97-test offline suite passed. The patch is saved on the user's progress branch; it is not yet merged into the team repo. Independent reviews identified additional risks, and the implementation was tightened; the reviews did not rerun the final code.
+- The saved CPRT release now yields GAAP quarterly revenues of $1,210.944m and $1,155.030m, $0.35 diluted EPS, and 4.840913% year-over-year revenue growth. Code verifier accepted those four parsed inputs; source/semantic human audit remains pending.
+- The CMG fact/ratio regression uses saved SEC XBRL: fiscal 2025 revenue $11,925,601,000 and capex $666,336,000. Debt/equity is zero only because the selected reported total debt tag is zero and includes current maturities; missing separate current debt was not invented. See `CMG_CHECKPOINT1_REGRESSION.md`.
+- A new source-backed registry copy adds the Rangers parent 8-K; a later 10-Q appears to conflict with the 8-K on one share-class ratio. The existing factor comparison still has no ranked names or nonzero retained points. `spinoff_review/REVIEW_NOTES.md` documents the discrepancy.
+- Rechecked Joseph's saved GOOG/MSFT joined and replay report bytes: each matched the published replay and its recorded SHA-256. This does not independently rerun offline replay or establish the partner selection. See `LAB09_SAVED_REPLAY_CHECK.md`.
+- LSEG Workspace returned `Session is not opened`; no verified CPRT input price was supplied. User was asked to reconnect. Do not publish the API key or private data files.
+- Marvell (MRVL) filed an earnings 8-K on December 1 at 16:06:11 ET; 24-hour deadline December 2 at 16:06:11. Its Research Analyst's initial response ended at the output-token limit, and its quarterly facts were unavailable. No passing MRVL report exists as of this note. The 10-Q selected for that run was accepted at 16:15:04, after the earnings 8-K; any eventual report must disclose its actual information as-of time.
+- Further CPRT retries still had Manager findings; the latest verification is in progress. No passing new live report or complete worksheet has yet been committed. Do not mark a retry passed merely because parsing or isolated numerical checks passed.
+- User requested blank reviewer-name and signature spaces. Leave them empty until a real person performs the reviews.
