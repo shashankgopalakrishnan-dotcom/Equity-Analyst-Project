@@ -1,0 +1,105 @@
+{
+  "status": "failed",
+  "analyst_claims_by_section": {
+    "Overview": 0,
+    "Market Positioning and Growth Outlook": 0,
+    "Valuation Insights": 7,
+    "Future Developments and Strategic Recommendations": 0
+  },
+  "number_count": 41,
+  "semantic_completed": true,
+  "semantic_batch_count": 4,
+  "unresolved_numbers": 0,
+  "errors": [
+    "Research Analyst failed at context_budget (RuntimeError); no additional model call was made.",
+    "Research Analyst failed at context_budget (RuntimeError); no additional model call was made."
+  ],
+  "model_calls": {
+    "Research Analyst": [
+      {
+        "status": "failed",
+        "diagnostic": {
+          "stage": "context_budget",
+          "exception": "RuntimeError",
+          "http_status": null,
+          "api_code": null,
+          "api_type": null,
+          "api_message": "",
+          "request_id": null,
+          "response_id": null,
+          "finish_reason": null,
+          "provider": "Purdue GenAI Studio",
+          "model": "gpt-oss:120b",
+          "action": "Inspect the saved Purdue response and diagnostic; no automatic extra model call was made."
+        }
+      },
+      {
+        "status": "failed",
+        "diagnostic": {
+          "stage": "context_budget",
+          "exception": "RuntimeError",
+          "http_status": null,
+          "api_code": null,
+          "api_type": null,
+          "api_message": "",
+          "request_id": null,
+          "response_id": null,
+          "finish_reason": null,
+          "provider": "Purdue GenAI Studio",
+          "model": "gpt-oss:120b",
+          "action": "Inspect the saved Purdue response and diagnostic; no automatic extra model call was made."
+        }
+      }
+    ],
+    "Financial Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b0823dd0bf89ef6a"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b0ed651eafe73045"
+      }
+    ],
+    "Investment Advisor": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-baa9517f5b99f4aa"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9263e7cbda13d9aa"
+      }
+    ],
+    "Strategy Manager": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-acbb05d143a4ae83"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a9f0ba734275dd8b"
+      }
+    ],
+    "Verifier": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-91689fcb4ba6b40c"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9e853488a34db287"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9cc7cfa432756b83"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-96791cdec87c573b"
+      }
+    ]
+  },
+  "report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_5/team-desk/runs/live/ADI_2026-11-27_10-49-03_565692-0600_a850686f62/team/report.md",
+  "verified_report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_5/team-desk/runs/live/ADI_2026-11-27_10-49-03_565692-0600_a850686f62/team/verified_report.md"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "part": "Team",
+  "error": "Agent team failed: Research Analyst failed at context_budget (RuntimeError); no additional model call was made.; Research Analyst failed at context_budget (RuntimeError); no additional model call was made.",
+  "order": [
+    "Inputs",
+    "Registry",
+    "Skill",
+    "Team"
+  ]
+}
