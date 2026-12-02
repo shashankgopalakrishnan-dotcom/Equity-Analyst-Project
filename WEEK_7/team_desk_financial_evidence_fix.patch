@@ -127,7 +127,7 @@ index 00bc2d3..249aaeb 100644
   lines+=['',data['limitations']]
   return '\n'.join(lines)+'\n'
 diff --git a/period_binding.py b/period_binding.py
-index e2e87c2..c638736 100644
+index e2e87c2..bb763bd 100644
 --- a/period_binding.py
 +++ b/period_binding.py
 @@ -9,7 +9,7 @@ import re
@@ -157,7 +157,7 @@ index e2e87c2..c638736 100644
 +                header=re.fullmatch(r'\s*Comparison\s+of\s+Fiscal\s+Years\s+ended\s+'
 +                    r'([A-Za-z]+)\s+(\d{1,2}),\s*((?:19|20)\d{2}(?:\s*,?\s*(?:and\s+)?(?:19|20)\d{2})+)\s*',line,re.I)
 +                if header:
-+                    for label in YEAR.findall(header[3]):
++                    for label in YEAR.findall(header[3])[:1]:
 +                        try: end=date_value(f'{header[1]} {header[2]}, {label}')
 +                        except ValueError: continue
 +                        entry=period(end);entry['evidence']=[index+1]
@@ -223,7 +223,7 @@ index e2e87c2..c638736 100644
 +        # Explicit ordered percentages and ordered fiscal years, tied by the
 +        # word "respectively"; never infer a missing fiscal-year calendar.
 +        paired=re.compile(r'(?P<values>\d+(?:\.\d+)?\s*%(?:\s*,\s*(?:and\s+)?\d+(?:\.\d+)?\s*%)+)'
-+            r'[^.;]{0,220}?\bduring\s+fiscal\s+(?P<years>(?:19|20)\d{2}(?:\s*,\s*(?:and\s+)?(?:19|20)\d{2})+)'
++            r'[^.%;]{0,220}?\bduring\s+fiscal\s+(?P<years>(?:19|20)\d{2}(?:\s*,\s*(?:and\s+)?(?:19|20)\d{2})+)'
 +            r'\s*,?\s*respectively\b',re.I)
 +        for item in paired.finditer(text):
 +            vals=list(TOKEN.finditer(text,item.start('values'),item.end('values')))
@@ -240,7 +240,7 @@ index e2e87c2..c638736 100644
              for name in ('shares','price','total'):
                  for index in (1,2):
 diff --git a/quarterly_evidence.py b/quarterly_evidence.py
-index 37b7b03..e1c4500 100644
+index 37b7b03..b85bd50 100644
 --- a/quarterly_evidence.py
 +++ b/quarterly_evidence.py
 @@ -5,8 +5,8 @@ supported. Missing or ambiguous evidence stays unavailable; annual facts are not
@@ -384,8 +384,8 @@ index 37b7b03..e1c4500 100644
 +        raise ValueError('GAAP EPS anchor is mixed with adjusted or pro forma results.')
 +    stop=next((i for i in range(revenue_line+1,len(lines)) if re.search(
 +        r'consolidated\s+(?:balance\s+sheets?|statements?)|non.?gaap|pro\s+forma|reconciliation',lines[i],re.I)),len(lines))
-+    if any(re.match(r'^\s*total\s+revenues?\s*\|',s,re.I) for s in lines[statement:stop]):
-+        raise ValueError('A separate total revenue row makes the alternate label ambiguous.')
++    if any(re.match(r'^\s*(?:total|net|other)\s+revenues?\s*\|',s,re.I) for s in lines[statement:stop]):
++        raise ValueError('A separate revenue row makes the alternate label ambiguous.')
 +    eps_lines=[i for i in range(revenue_line+1,stop) if re.match(
 +        r'^\s*diluted\s+net\s+(?:income|earnings)\s+per\s+(?:common\s+)?share\s*\|',lines[i],re.I)]
 +    if len(eps_lines)!=1: raise ValueError('No unique GAAP diluted EPS row.')
@@ -485,7 +485,7 @@ index 37b7b03..e1c4500 100644
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..85d8993 100644
+index 07d25b9..7626b22 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -523,8 +523,8 @@ index 07d25b9..85d8993 100644
 +              if [m.group() for m in source_tokens[i:i+len(quote_tokens)]]==quote_tokens] if quote_tokens else []
 +        if len(hits)==1:
 +            i=hits[0];span=[source_tokens[i].start(),source_tokens[i+len(quote_tokens)-1].end()]
-+    if span and (original[:span[0]].rstrip().endswith(('(', '-', '−')) or
-+                 original[span[1]:].lstrip().startswith((')', '%'))):
++    if span and (original[:span[0]].rstrip(' \t|\u200b').endswith(('(', '-', '−', '–', '—')) or
++                 original[span[1]:].lstrip(' \t|\u200b').startswith((')', '%'))):
 +        return None
 +    exact=original[span[0]:span[1]] if span else ''
 +    return exact if direct_quote_matches(exact,original) else None
@@ -556,7 +556,7 @@ index 07d25b9..85d8993 100644
 +    if not span and quoted.endswith('.'):
 +        span=quote_token_span(joined,quoted[:-1],0,len(quoted)-1)
 +    if not span or span[0]>=len(rows[0]['quote']):return None
-+    if joined[:span[0]].rstrip().endswith(('(', '-', '−')) or joined[span[1]:].lstrip().startswith((')', '%')):
++    if joined[:span[0]].rstrip(' \t|\u200b').endswith(('(', '-', '−', '–', '—')) or joined[span[1]:].lstrip(' \t|\u200b').startswith((')', '%')):
 +        return None
 +    out=[];offset=0
 +    for row in rows:
@@ -643,8 +643,21 @@ index 07d25b9..85d8993 100644
              withheld=[]
              for part in output.get('parts',[]):
                  withheld.extend(c for c in part['claims'] if not peer_pe_supported(c,self.bundle.sources))
+diff --git a/roles/research_analyst.md b/roles/research_analyst.md
+index 344c8e8..6605c0b 100644
+--- a/roles/research_analyst.md
++++ b/roles/research_analyst.md
+@@ -20,7 +20,7 @@ For geographic descriptions, use the cited filing wording or list the
+ locations named in the cited passage. State a location count only if
+ the passage explicitly gives that count. Preserve the filing's
+ distinctions between countries, territories, and operating regions.
+-Label inferences and management expectations. Distinguish competitive claims made
++Label inferences and management expectations. Do not claim that a metric was caused by or reflects a driver unless the cited source explicitly supports that relationship; otherwise state the observations separately. Distinguish competitive claims made
+ by management from independently established facts. Cover strategic developments
+ in the Future Developments part; do not issue a Buy/Hold/Sell recommendation.
+ Use no calculator. metric_ids and calculation_ids must be empty.
 diff --git a/team_runtime.py b/team_runtime.py
-index 0c35db9..9826289 100644
+index 0c35db9..8e807bf 100644
 --- a/team_runtime.py
 +++ b/team_runtime.py
 @@ -23,6 +23,7 @@ from period_binding import PeriodResolver,quote_token_span,token_amount
@@ -677,7 +690,7 @@ index 0c35db9..9826289 100644
 +                    budget = request_budget(body)
 +                    budget['source_table_encoding'] = 'source_record_table_v2'
 +                    budget['original_input_tokens'] = original_tokens
-+                    audit(self.folder, name+'_model_input', {'packet': packed})
++                    audit(self.folder, name+'_model_input_dense', {'packet': packed})
              audit(self.folder,name+'_budget',budget)
              if not budget['fits']:
                  raise RuntimeError('Request exceeds the deployed context budget; no claims or evidence may be silently dropped.')
@@ -757,11 +770,39 @@ index 0b77299..dc42c96 100644
  class IntegrationBoundaryTests(unittest.TestCase):
   def test_skill_is_a_saved_file_and_numeric_recomputation_is_rejected(self):
    from test_research_roles import FixtureDesk
+diff --git a/test_live_failures.py b/test_live_failures.py
+index 97f1982..fb05e6e 100644
+--- a/test_live_failures.py
++++ b/test_live_failures.py
+@@ -52,6 +52,23 @@ class ApiBoundaryTests(unittest.TestCase):
+         self.assertEqual(raw['choices'][0]['message']['content'],json.dumps(self.result))
+         self.assertEqual(str(requests[0].url),BASE_URL+'/chat/completions')
+ 
++    def test_dense_fallback_preserves_both_model_inputs_and_makes_one_call(self):
++        client,requests=self.client(json.dumps(self.result))
++        calls=SingleCalls('fixture-key',self.folder,client=client)
++        packet=deepcopy(self.packet)
++        packet['context']={'business':[{'source_id':'10-K:L1','kind':'line','quote':'A'},
++                                       {'source_id':'10-K:L2','kind':'line','quote':'B'}]}
++        sizes=[{'fits':False,'estimated_input_tokens':70000},
++               {'fits':False,'estimated_input_tokens':60000},
++               {'fits':True,'estimated_input_tokens':48000}]
++        with patch('team_runtime.request_budget',side_effect=sizes):
++            self.assertEqual(calls.call(RESEARCH,packet,self.schema),self.result)
++        nodes=self.folder/'nodes'
++        self.assertTrue((nodes/'research_analyst_1_model_input.json').exists())
++        self.assertTrue((nodes/'research_analyst_1_model_input_dense.json').exists())
++        self.assertEqual(len(requests),1)
++        self.assertEqual(json.loads((nodes/'research_analyst_1_budget.json').read_text())['source_table_encoding'],'source_record_table_v2')
++
+     def test_invalid_json_preserves_raw_response_and_reports_parse_stage(self):
+         client,requests=self.client('not valid JSON')
+         calls=SingleCalls('fixture-key',self.folder,client=client)
 diff --git a/test_period_binding.py b/test_period_binding.py
-index 9475028..9e1bdbe 100644
+index 9475028..9a07164 100644
 --- a/test_period_binding.py
 +++ b/test_period_binding.py
-@@ -22,6 +22,18 @@ class PeriodBindingTests(unittest.TestCase):
+@@ -22,6 +22,30 @@ class PeriodBindingTests(unittest.TestCase):
          self.temp=tempfile.TemporaryDirectory();self.folder=Path(self.temp.name)
      def tearDown(self):self.temp.cleanup()
  
@@ -773,14 +814,26 @@ index 9475028..9e1bdbe 100644
 +        resolver=PeriodResolver({'10-K':heading+'\n'+line})
 +        numbers=list(re.finditer(r'\d+%',line))
 +        actual=[resolver.bind('10-K',2,m.group()[:-1],span=list(m.span())) for m in numbers]
-+        self.assertEqual([x['period_end'] for x in actual],['2026-07-31','2025-07-31','2024-07-31'])
++        self.assertEqual([x['period_end'] for x in actual],['2026-07-31',None,None])
++        self.assertEqual([x['status'] for x in actual],['resolved','unresolved','unresolved'])
 +        missing=PeriodResolver({'10-K':line})
 +        self.assertEqual(missing.bind('10-K',1,'79',span=list(numbers[0].span()))['status'],'unresolved')
++
++    def test_unrelated_percentage_list_cannot_bind_to_later_years(self):
++        import re
++        line=('Prior change was 5%, 4% but margins were 3%, 2% during fiscal '
++              '2026, 2025, respectively.')
++        resolver=PeriodResolver({'10-K':CALENDAR+'\n'+line})
++        values=list(re.finditer(r'\d+%',line))
++        first=resolver.bind('10-K',2,'5',span=list(values[0].span()))
++        self.assertNotEqual(first.get('method'),'paired percentages')
++        mapped=resolver.bind('10-K',2,'3',span=list(values[2].span()))
++        self.assertEqual(mapped['period_end'],'2026-08-30')
 +
      def compile(self,lines,quote=None,prose=None):
          self.lines=lines
          (self.folder/'10-K.txt').write_text('\n'.join(lines)+'\n')
-@@ -59,6 +71,17 @@ class PeriodBindingTests(unittest.TestCase):
+@@ -59,6 +83,17 @@ class PeriodBindingTests(unittest.TestCase):
          self.assertEqual([e['source']['period_start'] for e in entries],['2026-05-11','2025-05-12','2025-09-01','2024-09-02'])
          self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
  
@@ -907,7 +960,7 @@ index 55ae718..5d4e5ee 100644
          text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
          text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
 diff --git a/test_research_roles.py b/test_research_roles.py
-index ddd93ea..e75afe8 100644
+index ddd93ea..ee1923a 100644
 --- a/test_research_roles.py
 +++ b/test_research_roles.py
 @@ -12,7 +12,7 @@ from unittest.mock import patch
@@ -935,7 +988,7 @@ index ddd93ea..e75afe8 100644
      def setUp(self):
          self.temp = tempfile.TemporaryDirectory()
          self.folder = Path(self.temp.name)
-@@ -135,6 +144,48 @@ class RoleTests(unittest.TestCase):
+@@ -135,6 +144,49 @@ class RoleTests(unittest.TestCase):
          with self.assertRaises(ValueError):
              section_ranges('No recognizable section heading.', '7')
  
@@ -949,6 +1002,7 @@ index ddd93ea..e75afe8 100644
 +                         'Restaurant | | \u200b | (4.2) | %')
 +        self.assertIsNone(exact_source_presentation('Revenue | 12', 'Revenue | 1 | 2'))
 +        self.assertIsNone(exact_source_presentation('Loss | $ | 4.2', 'Loss | $ | (4.2)'))
++        self.assertIsNone(exact_source_presentation('Growth | 12', 'Growth | 12 | %'))
 +        self.assertIsNone(exact_source_presentation('year-on-year ... earnings fell',original))
 +        self.assertIsNone(exact_source_presentation('profit rose', 'profit rose; profit rose'))
 +        self.assertIsNone(exact_source_presentation('$0.30', 'loss of ($0.30)'))
