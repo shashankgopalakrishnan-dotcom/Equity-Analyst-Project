@@ -496,7 +496,7 @@ index 37b7b03..b85bd50 100644
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..318eb08 100644
+index 07d25b9..e74ad6b 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -516,7 +516,7 @@ index 07d25b9..318eb08 100644
          if match:
              headings.append((i, match[1].upper()))
      ranges = []
-@@ -343,6 +344,87 @@ def part_claims(output, title):
+@@ -343,6 +344,101 @@ def part_claims(output, title):
              for claim in part.get('claims', [])]
  
  
@@ -601,10 +601,24 @@ index 07d25b9..318eb08 100644
 +    return [key for key in before if key not in after]
 +
 +
++def unique_literal_line_correction(citation, sources, allowed):
++    """Repair an incorrect line ID only for one exact, allowed same-filing match."""
++    old=sources.get(citation.get('source_id'), {})
++    quote=citation.get('quote', '')
++    if (old.get('kind')!='line' or old.get('source_class')=='skill-output' or
++            not old.get('document') or not old.get('filing') or len(quote.strip())<12):
++        return None
++    matches=[key for key in allowed if key != citation.get('source_id') and
++             sources.get(key,{}).get('kind')=='line' and
++             sources[key].get('document')==old['document'] and sources[key].get('filing')==old['filing'] and
++             direct_quote_matches(quote,sources[key].get('quote',''))]
++    return {**citation,'source_id':matches[0]} if len(matches)==1 else None
++
++
  def check_claim(claim, sources, allowed, role):
      issues = []
      if not claim.get('text', '').strip() or not claim.get('evidence'):
-@@ -356,7 +438,7 @@ def check_claim(claim, sources, allowed, role):
+@@ -356,7 +452,7 @@ def check_claim(claim, sources, allowed, role):
          source = sources.get(key)
          if (key not in allowed or not source or not quote.strip()
                  or not direct_quote_matches(quote, source.get('quote', ''))
@@ -613,7 +627,7 @@ index 07d25b9..318eb08 100644
              issues.append('A quote is absent from the assigned source line or source record: ' + str(key))
          elif role == RESEARCH and source['kind'] != 'line':
              issues.append('Research claims must quote a document line.')
-@@ -440,7 +522,9 @@ class StrategyManager:
+@@ -440,7 +536,9 @@ class StrategyManager:
                  expected['format_rules'].extend([
                      'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
                      ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
@@ -624,7 +638,7 @@ index 07d25b9..318eb08 100644
                  expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                  expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
          if feedback and role in self.outputs:
-@@ -455,7 +539,58 @@ class StrategyManager:
+@@ -455,7 +553,65 @@ class StrategyManager:
          schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
          output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                   calculator=self.bundle.calculator if role == FINANCIAL else None)
@@ -650,6 +664,13 @@ index 07d25b9..318eb08 100644
 +                        original=source.get('quote',''); quoted=citation.get('quote','')
 +                        if source.get('kind')!='line' or not quoted or direct_quote_matches(quoted,original):
 +                            corrected.append(citation)
++                            continue
++                        allowed={key for group in self.plan[RESEARCH]['context'] for key in self.bundle.groups[group]}
++                        moved=unique_literal_line_correction(citation,self.bundle.sources,allowed)
++                        if moved:
++                            fixes.append({'source_id':citation['source_id'],'model_quote':quoted,
++                                          'corrected_source_id':moved['source_id']})
++                            corrected.append(moved)
 +                            continue
 +                        exact=exact_source_presentation(quoted,original)
 +                        if exact:
@@ -1013,7 +1034,7 @@ index 55ae718..5d4e5ee 100644
          text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
          text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
 diff --git a/test_research_roles.py b/test_research_roles.py
-index ddd93ea..a31ef88 100644
+index ddd93ea..46548c1 100644
 --- a/test_research_roles.py
 +++ b/test_research_roles.py
 @@ -12,7 +12,7 @@ from unittest.mock import patch
@@ -1041,7 +1062,7 @@ index ddd93ea..a31ef88 100644
      def setUp(self):
          self.temp = tempfile.TemporaryDirectory()
          self.folder = Path(self.temp.name)
-@@ -124,6 +133,35 @@ class RoleTests(unittest.TestCase):
+@@ -124,6 +133,47 @@ class RoleTests(unittest.TestCase):
      def tearDown(self):
          self.temp.cleanup()
  
@@ -1061,6 +1082,18 @@ index ddd93ea..a31ef88 100644
 +        manager.outputs[RESEARCH]['metric_ids']=['fact:subject:revenue:current']
 +        self.assertTrue(any('Research must not introduce metric IDs.' in v for v in manager.validation().values()))
 +
++    def test_unique_literal_line_correction_stays_in_assigned_filing(self):
++        from research_roles import unique_literal_line_correction
++        sources={'doc:L1':{'kind':'line','document':'doc','filing':'f','quote':'unrelated original line'},
++                 'doc:L2':{'kind':'line','document':'doc','filing':'f','quote':'a unique exact longer quoted passage'},
++                 'other:L3':{'kind':'line','document':'other','filing':'g','quote':'a unique exact longer quoted passage'}}
++        citation={'source_id':'doc:L1','quote':'unique exact longer quoted passage'}
++        self.assertEqual(unique_literal_line_correction(citation,sources,set(sources))['source_id'],'doc:L2')
++        self.assertIsNone(unique_literal_line_correction(citation,sources,{'doc:L1'}))
++        sources['doc:L4']={**sources['doc:L2']}
++        self.assertIsNone(unique_literal_line_correction(citation,sources,set(sources)))
++        self.assertIsNone(unique_literal_line_correction({**citation,'quote':'not present'},sources,set(sources)))
++
 +    def test_short_entire_source_line_may_close_wrapped_quote(self):
 +        from research_roles import sufficient_quote_length, split_wrapped_source_quote
 +        self.assertTrue(sufficient_quote_length('creation.', 'creation.”'))
@@ -1077,7 +1110,7 @@ index ddd93ea..a31ef88 100644
      def test_section_selection_avoids_contents_and_other_items(self):
          text = (self.folder / '10-K.txt').read_text()
          selected = [text.splitlines()[i] for i in section_ranges(text, '1')]
-@@ -135,6 +173,49 @@ class RoleTests(unittest.TestCase):
+@@ -135,6 +185,49 @@ class RoleTests(unittest.TestCase):
          with self.assertRaises(ValueError):
              section_ranges('No recognizable section heading.', '7')
  
