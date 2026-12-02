@@ -496,7 +496,7 @@ index 37b7b03..b85bd50 100644
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..5a2bdad 100644
+index 07d25b9..57bdf8a 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -507,7 +507,15 @@ index 07d25b9..5a2bdad 100644
  from quarterly_evidence import quarter_records, QUARTER_IDS
  from repair_context import compact_repair_packet
  
-@@ -80,7 +81,7 @@ def section_ranges(text, item):
+@@ -20,6 +21,7 @@ RESEARCH = 'Research Analyst'
+ FINANCIAL = 'Financial Analyst'
+ ADVISOR = 'Investment Advisor'
+ MANAGER = 'Strategy Manager'
++NUMBER_WORDS = re.compile(r'\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)\b', re.I)
+ PARTS = ['Overview', 'Market Positioning and Growth Outlook', 'Valuation Insights',
+          'Future Developments and Strategic Recommendations', 'Investment Recommendation']
+ OWNERS = {PARTS[0]: RESEARCH, PARTS[1]: RESEARCH, PARTS[2]: FINANCIAL,
+@@ -80,7 +82,7 @@ def section_ranges(text, item):
      lines = text.splitlines()
      headings = []
      for i, line in enumerate(lines):
@@ -516,7 +524,7 @@ index 07d25b9..5a2bdad 100644
          if match:
              headings.append((i, match[1].upper()))
      ranges = []
-@@ -343,6 +344,111 @@ def part_claims(output, title):
+@@ -343,12 +345,117 @@ def part_claims(output, title):
              for claim in part.get('claims', [])]
  
  
@@ -628,7 +636,15 @@ index 07d25b9..5a2bdad 100644
  def check_claim(claim, sources, allowed, role):
      issues = []
      if not claim.get('text', '').strip() or not claim.get('evidence'):
-@@ -356,7 +462,7 @@ def check_claim(claim, sources, allowed, role):
+         issues.append('Every claim needs text and a source quote.')
+-    if role == FINANCIAL and re.search(r'\d', claim.get('text', '')):
+-        issues.append('Put numbers in cited source records/metrics, not model-authored prose.')
++    if role == FINANCIAL and (re.search(r'\d', claim.get('text', '')) or NUMBER_WORDS.search(claim.get('text', ''))):
++        issues.append('Put all numbers, including spelled-out amounts, in cited source records/metrics, not model-authored prose.')
+     if role == FINANCIAL and not peer_pe_supported(claim,sources):
+         issues.append('Peer P/E comparison lacks cited Python P/E results with saved prices and annual diluted EPS for subject and peers.')
+     for citation in claim.get('evidence', []):
+@@ -356,7 +463,7 @@ def check_claim(claim, sources, allowed, role):
          source = sources.get(key)
          if (key not in allowed or not source or not quote.strip()
                  or not direct_quote_matches(quote, source.get('quote', ''))
@@ -637,9 +653,12 @@ index 07d25b9..5a2bdad 100644
              issues.append('A quote is absent from the assigned source line or source record: ' + str(key))
          elif role == RESEARCH and source['kind'] != 'line':
              issues.append('Research claims must quote a document line.')
-@@ -440,7 +546,9 @@ class StrategyManager:
+@@ -438,9 +545,11 @@ class StrategyManager:
+                 'Preserve valid claims and fix only the identified defects; do not discard the analysis.']
+             if role == FINANCIAL:
                  expected['format_rules'].extend([
-                     'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
+-                    'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
++                    'claim.text must contain no numbers in digits or words, including dates, years, amounts, percentages, and numbered labels. Put them only in evidence.quote and selected metric_ids.',
                      ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
 -                    'Every cited ratio source_id must also appear in that claim.calculation_ids.'])
 +                    'Every cited ratio source_id must also appear in that claim.calculation_ids, even when its value is unavailable.',
@@ -648,7 +667,7 @@ index 07d25b9..5a2bdad 100644
                  expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                  expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
          if feedback and role in self.outputs:
-@@ -455,7 +563,78 @@ class StrategyManager:
+@@ -455,7 +564,78 @@ class StrategyManager:
          schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
          output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                   calculator=self.bundle.calculator if role == FINANCIAL else None)
@@ -727,6 +746,27 @@ index 07d25b9..5a2bdad 100644
              withheld=[]
              for part in output.get('parts',[]):
                  withheld.extend(c for c in part['claims'] if not peer_pe_supported(c,self.bundle.sources))
+diff --git a/roles/financial_analyst.md b/roles/financial_analyst.md
+index a7ac8c0..6af2835 100644
+--- a/roles/financial_analyst.md
++++ b/roles/financial_analyst.md
+@@ -12,7 +12,7 @@ their exact dates and accession. The annual requirements apply only in annual
+ mode. Never annualize quarterly EPS, revenue, income or ratios. Missing facts
+ and disabled annual P/E/ROE remain unavailable. Every number must be
+ represented by a supplied metric_id or a verbatim cited source quote. Do not put
+-numeric literals in your claim text. The renderer supplies numerical values with
++numbers in your claim text, whether in digits or written as words. The renderer supplies numerical values with
+ filing, tag/line, period, unit and arithmetic. Never calculate, estimate a ratio,
+ convert units, round a value, or compute a valuation in the model. Use the graph
+ calculator results for supported extra ratios. Cite a ratio only if returned by Python,
+@@ -35,6 +35,6 @@ subject and peers. Peer operating margins or EPS alone do not support that claim
+ The prohibition on digits in claim.text includes years, dates and amounts. Keep
+ these in evidence.quote or metric_ids only. Copy record.quote literally, including
+ period fields and punctuation. On repair retain valid analysis, replace defective
+-quotes, and rewrite numeric prose in words without introducing new calculations.
++quotes, and remove numeric prose without introducing new calculations.
+ 
+ Fixed Flow protocol: the graph supplies context and selects the next node. This invocation is exactly one model call. Do not delegate or select a next node. The seven data tools and all allowed calculator results have already run in Python. Use only those returned ratios; no tool-call continuation or model arithmetic is allowed. State definitions explicitly. Select metrics by ID; Python supplies their values and arithmetic.
 diff --git a/roles/research_analyst.md b/roles/research_analyst.md
 index 344c8e8..6605c0b 100644
 --- a/roles/research_analyst.md
@@ -1057,7 +1097,7 @@ index 55ae718..5d4e5ee 100644
          text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
          text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
 diff --git a/test_research_roles.py b/test_research_roles.py
-index ddd93ea..2ff6248 100644
+index ddd93ea..11f816c 100644
 --- a/test_research_roles.py
 +++ b/test_research_roles.py
 @@ -12,7 +12,7 @@ from unittest.mock import patch
@@ -1069,10 +1109,19 @@ index ddd93ea..2ff6248 100644
  from test_equity_desk import fixture
  
  
-@@ -116,6 +116,15 @@ def quarter_claim(packet):
+@@ -116,6 +116,24 @@ def quarter_claim(packet):
  
  
  class RoleTests(unittest.TestCase):
++    def test_financial_claim_rejects_spelled_out_numbers(self):
++        source={'kind':'fact','quote':'Revenue is 123','source_id':'fact:a'}
++        claim={'text':'Revenue was one hundred twenty three dollars.',
++               'evidence':[{'source_id':'fact:a','quote':'Revenue is 123'}],'calculation_ids':[]}
++        issues=check_claim(claim,{'fact:a':source},{'fact:a'},FINANCIAL)
++        self.assertTrue(any('spelled-out' in issue for issue in issues))
++        claim['text']='Revenue increased relative to the comparable period.'
++        self.assertFalse(any('spelled-out' in issue for issue in check_claim(claim,{'fact:a':source},{'fact:a'},FINANCIAL)))
++
 +    def test_only_redundant_cited_fact_ids_are_normalized(self):
 +        sources={'fact:a':{'kind':'fact'}, 'quarter:a':{'kind':'quarter_fact'},
 +                 'ratio:a':{'kind':'ratio'}, 'ratio:missing':{'kind':'missing'},
@@ -1085,7 +1134,7 @@ index ddd93ea..2ff6248 100644
      def setUp(self):
          self.temp = tempfile.TemporaryDirectory()
          self.folder = Path(self.temp.name)
-@@ -124,6 +133,57 @@ class RoleTests(unittest.TestCase):
+@@ -124,6 +142,57 @@ class RoleTests(unittest.TestCase):
      def tearDown(self):
          self.temp.cleanup()
  
@@ -1143,7 +1192,7 @@ index ddd93ea..2ff6248 100644
      def test_section_selection_avoids_contents_and_other_items(self):
          text = (self.folder / '10-K.txt').read_text()
          selected = [text.splitlines()[i] for i in section_ranges(text, '1')]
-@@ -135,6 +195,49 @@ class RoleTests(unittest.TestCase):
+@@ -135,6 +204,49 @@ class RoleTests(unittest.TestCase):
          with self.assertRaises(ValueError):
              section_ranges('No recognizable section heading.', '7')
  
@@ -1193,6 +1242,15 @@ index ddd93ea..2ff6248 100644
      def test_incorporated_mda_is_limited_to_its_section(self):
          text = ('Financial report\nManagement’s Discussion and Analysis\n' +
                  'Management discusses operating results and liquidity, subject to execution risk.\n' * 4 +
+@@ -237,7 +349,7 @@ class RoleTests(unittest.TestCase):
+         self.assertTrue(repair['previous_draft_to_repair']['parts'])
+         self.assertTrue(any('literal' in rule for rule in repair['format_rules']))
+         financial = [p for r,p in calls.requests if r == FINANCIAL][-1]
+-        self.assertTrue(any('NO digits' in rule for rule in financial['expected_output']['format_rules']))
++        self.assertTrue(any('no numbers in digits or words' in rule for rule in financial['expected_output']['format_rules']))
+ 
+     def test_code_failures_cannot_be_overridden_and_invalid_claims_withheld(self):
+         calls = FakeCalls(invalid=True)
 diff --git a/source_table_context.py b/source_table_context.py
 new file mode 100644
 index 0000000..ab8bb08
