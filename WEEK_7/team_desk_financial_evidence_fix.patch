@@ -496,7 +496,7 @@ index 37b7b03..b85bd50 100644
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..080e1b9 100644
+index 07d25b9..318eb08 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -516,7 +516,7 @@ index 07d25b9..080e1b9 100644
          if match:
              headings.append((i, match[1].upper()))
      ranges = []
-@@ -343,6 +344,76 @@ def part_claims(output, title):
+@@ -343,6 +344,87 @@ def part_claims(output, title):
              for claim in part.get('claims', [])]
  
  
@@ -539,6 +539,17 @@ index 07d25b9..080e1b9 100644
 +        return None
 +    exact=original[span[0]:span[1]] if span else ''
 +    return exact if direct_quote_matches(exact,original) else None
++
++
++def sufficient_quote_length(quote, original):
++    """Allow an entire short source line, including a trailing typographic quote."""
++    value=quote.strip();line=original.strip()
++    if len(value)>=min(12,len(line)):return True
++    if len(value)<3 or value not in line:return False
++    index=line.find(value)
++    if index<0 or line.find(value,index+1)>=0:return False
++    remainder=line[:index]+line[index+len(value):]
++    return all(ch.isspace() or ch in '\"\'“”‘’' for ch in remainder)
 +
 +
 +def split_wrapped_source_quote(citation,sources):
@@ -574,7 +585,7 @@ index 07d25b9..080e1b9 100644
 +        start=max(span[0],offset);end=min(span[1],offset+len(row['quote']))
 +        if end>start:
 +            quote=joined[start:end].strip()
-+            if len(quote)<min(12,len(row['quote'].strip())) or not direct_quote_matches(quote,row['quote']):return None
++            if not sufficient_quote_length(quote,row['quote']) or not direct_quote_matches(quote,row['quote']):return None
 +            out.append({'source_id':row['source_id'],'quote':quote})
 +        offset+=len(row['quote'])+1
 +    return out if len(out)>1 else None
@@ -593,7 +604,16 @@ index 07d25b9..080e1b9 100644
  def check_claim(claim, sources, allowed, role):
      issues = []
      if not claim.get('text', '').strip() or not claim.get('evidence'):
-@@ -440,7 +511,9 @@ class StrategyManager:
+@@ -356,7 +438,7 @@ def check_claim(claim, sources, allowed, role):
+         source = sources.get(key)
+         if (key not in allowed or not source or not quote.strip()
+                 or not direct_quote_matches(quote, source.get('quote', ''))
+-                or len(quote.strip()) < min(12, len(source.get('quote', '').strip()))):
++                or not sufficient_quote_length(quote, source.get('quote', ''))):
+             issues.append('A quote is absent from the assigned source line or source record: ' + str(key))
+         elif role == RESEARCH and source['kind'] != 'line':
+             issues.append('Research claims must quote a document line.')
+@@ -440,7 +522,9 @@ class StrategyManager:
                  expected['format_rules'].extend([
                      'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
                      ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
@@ -604,7 +624,7 @@ index 07d25b9..080e1b9 100644
                  expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                  expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
          if feedback and role in self.outputs:
-@@ -455,7 +528,58 @@ class StrategyManager:
+@@ -455,7 +539,58 @@ class StrategyManager:
          schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
          output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                   calculator=self.bundle.calculator if role == FINANCIAL else None)
@@ -993,7 +1013,7 @@ index 55ae718..5d4e5ee 100644
          text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
          text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
 diff --git a/test_research_roles.py b/test_research_roles.py
-index ddd93ea..0562027 100644
+index ddd93ea..a31ef88 100644
 --- a/test_research_roles.py
 +++ b/test_research_roles.py
 @@ -12,7 +12,7 @@ from unittest.mock import patch
@@ -1021,7 +1041,7 @@ index ddd93ea..0562027 100644
      def setUp(self):
          self.temp = tempfile.TemporaryDirectory()
          self.folder = Path(self.temp.name)
-@@ -124,6 +133,22 @@ class RoleTests(unittest.TestCase):
+@@ -124,6 +133,35 @@ class RoleTests(unittest.TestCase):
      def tearDown(self):
          self.temp.cleanup()
  
@@ -1041,10 +1061,23 @@ index ddd93ea..0562027 100644
 +        manager.outputs[RESEARCH]['metric_ids']=['fact:subject:revenue:current']
 +        self.assertTrue(any('Research must not introduce metric IDs.' in v for v in manager.validation().values()))
 +
++    def test_short_entire_source_line_may_close_wrapped_quote(self):
++        from research_roles import sufficient_quote_length, split_wrapped_source_quote
++        self.assertTrue(sufficient_quote_length('creation.', 'creation.”'))
++        self.assertFalse(sufficient_quote_length('eat', 'great value'))
++        self.assertFalse(sufficient_quote_length('12', '12%'))
++        self.assertFalse(sufficient_quote_length('$12', '$12%'))
++        self.assertFalse(sufficient_quote_length('12.3', '(12.3)'))
++        rows={f'doc:L{i}':{'source_id':f'doc:L{i}','kind':'line','document':'doc','line':i,'filing':'fixture','quote':q}
++              for i,q in enumerate(['Looking ahead, we are confident','that our long-term plans support value','creation.”'],1)}
++        result=split_wrapped_source_quote({'source_id':'doc:L1','quote':'Looking ahead, we are confident that our long-term plans support value creation.'},rows)
++        self.assertEqual([x['source_id'] for x in result],['doc:L1','doc:L2','doc:L3'])
++        self.assertEqual(result[-1]['quote'],'creation.')
++
      def test_section_selection_avoids_contents_and_other_items(self):
          text = (self.folder / '10-K.txt').read_text()
          selected = [text.splitlines()[i] for i in section_ranges(text, '1')]
-@@ -135,6 +160,49 @@ class RoleTests(unittest.TestCase):
+@@ -135,6 +173,49 @@ class RoleTests(unittest.TestCase):
          with self.assertRaises(ValueError):
              section_ranges('No recognizable section heading.', '7')
  
