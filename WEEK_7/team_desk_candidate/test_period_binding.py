@@ -1,0 +1,291 @@
+"""Offline period-binding regressions, including the saved N00075 table pattern."""
+from copy import deepcopy
+import contextlib
+import io
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+
+from period_binding import PeriodResolver
+from team_runtime import ReportCompiler
+from desk_verifier import SavedEvidence,report_numbers,Verifier
+from test_desk_verifier import Replies
+
+CALENDAR=('References to 2026, 2025, and 2024 relate to the 52-week fiscal years '
+          'ended August 30, 2026, August 31, 2025, and September 1, 2024.')
+ROW='SG&A expenses as a percentage of net sales | 9.15 | % | | 9.25 | % | | 9.14 | %'
+
+
+class PeriodBindingTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.folder=Path(self.temp.name)
+    def tearDown(self):self.temp.cleanup()
+
+    def test_ordered_percentages_require_explicit_fiscal_heading(self):
+        import re
+        line=('We obtained 79%, 81%, and 81% of vehicles during fiscal '
+              '2026, 2025, and 2024, respectively, from insurers.')
+        heading='Comparison of Fiscal Years ended July 31, 2026, 2025 and 2024'
+        resolver=PeriodResolver({'10-K':heading+'\n'+line})
+        numbers=list(re.finditer(r'\d+%',line))
+        actual=[resolver.bind('10-K',2,m.group()[:-1],span=list(m.span())) for m in numbers]
+        self.assertEqual([x['period_end'] for x in actual],['2026-07-31',None,None])
+        self.assertEqual([x['status'] for x in actual],['resolved','unresolved','unresolved'])
+        missing=PeriodResolver({'10-K':line})
+        self.assertEqual(missing.bind('10-K',1,'79',span=list(numbers[0].span()))['status'],'unresolved')
+
+    def test_filing_explicitly_maps_each_fiscal_year_end(self):
+        import re
+        mapping=('The periods presented in our financial statements are the fiscal years ended '
+                 'July 31, 2026 (“2026”), August 01, 2025 (“2025”) and August 02, 2024 (“2024”), respectively.')
+        claim='Our restaurants generated approximately 81% of total revenue in 2026.'
+        resolver=PeriodResolver({'10-K':mapping+'\n'+claim})
+        result=resolver.bind('10-K',2,'81',span=list(re.search(r'81%',claim).span()))
+        self.assertEqual(result['period_end'],'2026-07-31')
+        self.assertEqual(resolver.calendars['10-K']['2025']['period_end'],'2025-08-01')
+        self.assertNotIn('2023',resolver.calendars['10-K'])
+        conflict=PeriodResolver({'10-K':mapping+'\n'+mapping.replace('July 31, 2026','July 30, 2026')})
+        self.assertNotIn('2026',conflict.calendars['10-K'])
+
+    def test_unrelated_percentage_list_cannot_bind_to_later_years(self):
+        import re
+        line=('Prior change was 5%, 4% but margins were 3%, 2% during fiscal '
+              '2026, 2025, respectively.')
+        resolver=PeriodResolver({'10-K':CALENDAR+'\n'+line})
+        values=list(re.finditer(r'\d+%',line))
+        first=resolver.bind('10-K',2,'5',span=list(values[0].span()))
+        self.assertNotEqual(first.get('method'),'paired percentages')
+        mapped=resolver.bind('10-K',2,'3',span=list(values[2].span()))
+        self.assertEqual(mapped['period_end'],'2026-08-30')
+
+    def compile(self,lines,quote=None,prose=None):
+        self.lines=lines
+        (self.folder/'10-K.txt').write_text('\n'.join(lines)+'\n')
+        self.record={'source_id':f'10-K:L{len(lines)}','kind':'line','document':'10-K','line':len(lines),
+                     'quote':lines[-1],'filing':'0000000001-26-000001','period_end':'2026-08-30'}
+        desk=SimpleNamespace(folder=lambda:self.folder)
+        bundle=SimpleNamespace(desk=desk,sources={},required_quarter_metrics=[])
+        compiler=ReportCompiler(SimpleNamespace(bundle=bundle))
+        rendered=compiler.prose(prose or quote or lines[-1],[self.record],source_quote=prose is None)
+        return rendered,report_numbers(rendered)
+
+    def test_n00075_reproduction_current_prior_and_older_columns(self):
+        rendered,entries=self.compile([CALENDAR,'| 2026 | | 2025 | | 2024',ROW])
+        self.assertEqual(self.record['period_end'],'2026-08-30') # Former shared filing period.
+        self.assertEqual([e['source']['period_end'] for e in entries],['2026-08-30','2025-08-31','2024-09-01'])
+        self.assertEqual([e['source']['column'] for e in entries],[0,1,2])
+        evidence=SavedEvidence(self.folder)
+        self.assertTrue(all(evidence.code_check(e)[0]=='correct' for e in entries))
+        self.assertEqual(entries[1]['value'],'9.25')
+        self.assertEqual([s['line'] for s in entries[1]['source']['period_evidence']],[1,2])
+
+    def test_same_number_in_two_year_columns_uses_original_offsets(self):
+        _,entries=self.compile([CALENDAR,'| 2026 | 2025','Revenue | 100 | 100'])
+        self.assertEqual([e['source']['period_end'] for e in entries],['2026-08-30','2025-08-31'])
+        self.assertNotEqual(entries[0]['source']['number_span'],entries[1]['source']['number_span'])
+        _,ambiguous=self.compile([CALENDAR,'| 2026 | 2025','Revenue | 100 | 100'],quote='100')
+        self.assertEqual(SavedEvidence(self.folder).code_check(ambiguous[0])[0],'unsupported')
+
+    def test_quarterly_and_annual_values_on_same_line_keep_distinct_durations(self):
+        lines=['| 16 Weeks Ended | 52 Weeks Ended',
+               '| August 30, 2026 | August 31, 2025 | August 30, 2026 | August 31, 2025',
+               'Revenue | 95,723 | 86,156 | 303,154 | 275,235']
+        _,entries=self.compile(lines)
+        self.assertEqual([e['source']['duration'] for e in entries],['16 weeks','16 weeks','52 weeks','52 weeks'])
+        self.assertEqual([e['source']['period_start'] for e in entries],['2026-05-11','2025-05-12','2025-09-01','2024-09-02'])
+        self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
+
+    def test_three_quarters_followed_by_two_year_to_date_columns(self):
+        headings=['| Three Months Ended | Nine Months Ended',
+                  '| October 31, 2026 | August 1, 2026 | November 1, 2025 | October 31, 2026 | November 1, 2025',
+                  'Revenue | 3155.2 | 2739.3 | 2074.5 | 8312.3 | 5975.9']
+        _,entries=self.compile(headings)
+        self.assertEqual([e['source']['duration'] for e in entries],['3 months']*3+['9 months']*2)
+        self.assertEqual([e['source']['period_end'] for e in entries],['2026-10-31','2026-08-01','2025-11-01','2026-10-31','2025-11-01'])
+        self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
+        _,bad=self.compile([headings[0],headings[1].replace('August 1, 2026','August 1, 2025'),headings[2]])
+        self.assertTrue(all(e['source']['period_binding']['status']=='unresolved' for e in bad))
+
+    def test_equal_quarter_and_annual_values_still_use_their_own_columns(self):
+        _,entries=self.compile(['| 16 Weeks Ended | 52 Weeks Ended',
+            '| August 30, 2026 | August 31, 2025 | August 30, 2026 | August 31, 2025',
+            'Revenue | 100 | 90 | 100 | 80'])
+        self.assertEqual(entries[0]['source']['duration'],'16 weeks')
+        self.assertEqual(entries[2]['source']['duration'],'52 weeks')
+
+    def test_missing_calendar_and_conflicting_headers_remain_unsupported(self):
+        cases=[['| 2026 | 2025','Revenue | 100 | 90'],
+               ['| Current | Prior','Revenue | 100 | 90'],
+               [CALENDAR,'| 2026 | 2025','| August 31, 2025 | August 30, 2026','Revenue | 100 | 90'],
+               ['| August 32, 2026 | August 31, 2025','Revenue | 100 | 90'],
+               ['| August 30, 2026 | August 30, 2026','Revenue | 100 | 90']]
+        for lines in cases:
+            with self.subTest(lines=lines):
+                _,entries=self.compile(lines)
+                self.assertTrue(all(e['source']['period_end'] is None for e in entries))
+                self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='unsupported' for e in entries))
+
+    def test_conflicting_fiscal_calendar_does_not_choose_one(self):
+        _,entries=self.compile([CALENDAR,CALENDAR.replace('August 31, 2025','September 1, 2025'),
+                               '| 2026 | 2025','Revenue | 100 | 90'])
+        self.assertEqual(entries[1]['source']['period_binding']['status'],'unresolved')
+        self.assertEqual(SavedEvidence(self.folder).code_check(entries[1])[0],'unsupported')
+
+    def test_relative_header_does_not_reuse_an_older_year_header(self):
+        _,entries=self.compile([CALENDAR,'| 2026 | 2025','Old revenue | 120 | 110',
+                               '| Current | Prior','New revenue | 100 | 90'])
+        self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='unsupported' for e in entries))
+
+    def test_year_only_quarter_does_not_inherit_fiscal_year_end(self):
+        _,entries=self.compile([CALENDAR,'| 16 Weeks Ended | 52 Weeks Ended',
+                               '| 2026 | 2025 | 2026 | 2025','Revenue | 100 | 90 | 400 | 350'])
+        self.assertTrue(all(e['source']['period_end'] is None for e in entries[:2]))
+        self.assertEqual(entries[2]['source']['period_end'],'2026-08-30')
+        self.assertEqual(entries[2]['source']['duration'],'52 weeks')
+
+    def test_explicit_filing_text_binds_current_and_prior_clauses(self):
+        _,entries=self.compile([CALENDAR,'Revenue was 120 during 2026 and 100 during 2025.'])
+        values={e['value']:e['source']['period_end'] for e in entries}
+        self.assertEqual(values['120'],'2026-08-30');self.assertEqual(values['100'],'2025-08-31')
+
+    def test_explicit_dates_need_no_filing_current_period_fallback(self):
+        _,entries=self.compile(['Balances were 500 at August 30, 2026 compared with 450 at August 31, 2025.'])
+        values={e['value']:e['source']['period_end'] for e in entries}
+        self.assertEqual(values['500'],'2026-08-30');self.assertEqual(values['450'],'2025-08-31')
+
+    def test_parallel_values_follow_their_explicit_dates(self):
+        _,entries=self.compile(['We operated 939, 914, and 890 warehouses at August 30, 2026, August 31, 2025, and September 1, 2024.'])
+        values={e['value']:e['source']['period_end'] for e in entries}
+        self.assertEqual([values[n] for n in ['939','914','890']],['2026-08-30','2025-08-31','2024-09-01'])
+
+    def test_genuine_wrong_period_annotation_and_duration_still_fail(self):
+        _,entries=self.compile([CALENDAR,'| 2026 | 2025 | 2024',ROW])
+        bad=deepcopy(entries[1]);bad['source']['period_end']='2026-08-30'
+        self.assertEqual(SavedEvidence(self.folder).code_check(bad)[0],'wrong')
+        bad=deepcopy(entries[0]);bad['source']['duration']='16 weeks'
+        self.assertEqual(SavedEvidence(self.folder).code_check(bad)[0],'wrong')
+
+    def test_genuine_wrong_period_in_claim_is_not_silently_corrected(self):
+        _,entries=self.compile([CALENDAR,'| 2026 | 2025 | 2024',ROW],prose='SG&A was 9.25% in fiscal 2026.')
+        target=next(e for e in entries if e['value']=='9.25')
+        self.assertEqual(target['source']['period_end'],'2025-08-31')
+        self.assertEqual(SavedEvidence(self.folder).code_check(target)[0],'wrong')
+
+    def test_wrong_annual_claim_about_quarter_value_with_same_end_date_fails(self):
+        _,entries=self.compile(['| 16 Weeks Ended | 52 Weeks Ended',
+            '| August 30, 2026 | August 31, 2025 | August 30, 2026 | August 31, 2025',
+            'Revenue | 95,723 | 86,156 | 303,154 | 275,235'],
+            prose='Revenue was 95,723 for the 52 weeks ended August 30, 2026.')
+        target=next(e for e in entries if e['value']=='95723')
+        self.assertEqual(target['source']['duration'],'16 weeks')
+        self.assertEqual(SavedEvidence(self.folder).code_check(target)[0],'wrong')
+
+    def test_explicit_claim_duration_is_unsupported_when_source_does_not_establish_it(self):
+        _,entries=self.compile(['| August 30, 2026 | August 31, 2025','Revenue | 100 | 90'],
+                              prose='Revenue was 100 for the 52 weeks ended August 30, 2026.')
+        target=next(e for e in entries if e['value']=='100')
+        self.assertEqual(SavedEvidence(self.folder).code_check(target)[0],'unsupported')
+
+    def test_model_approval_cannot_override_an_ambiguous_period(self):
+        rendered,_=self.compile(['| 2026 | 2025','Revenue | 100 | 90'])
+        (self.folder/'report.md').write_text('Filings read: fixture\nRun time: fixture\n'+rendered)
+        with contextlib.redirect_stdout(io.StringIO()): result=Verifier(self.folder,Replies()).run()
+        self.assertTrue(all(m['mark']=='unsupported' for m in result['marks']))
+
+    def test_model_wrong_mark_cannot_invent_an_ambiguous_period(self):
+        rendered,entries=self.compile(['| Current | Prior','Revenue | 100 | 90'])
+        (self.folder/'report.md').write_text('Filings read: fixture\nRun time: fixture\n'+rendered)
+        other='Revenue was 100 on December 31, 2025.'
+        (self.folder/'other.txt').write_text(other)
+        alternative={'kind':'line','document':'other','line':1,'quote':other,
+                     'filing':'0000000001-26-000001','period_end':'2025-12-31'}
+        self.assertEqual(SavedEvidence(self.folder).check_source('100',alternative)[0],'correct')
+        def reply(packet):
+            return {'checks':[{'id':key,'status':'wrong','reason':'Model assumes this is last year.',
+                'replacement':{'value':'100','source':alternative,'definition':'Assumed prior year'},
+                'ratio_replacement':None} for key in packet['expected_output']['number_ids']]}
+        with contextlib.redirect_stdout(io.StringIO()): result=Verifier(self.folder,Replies(reply)).run()
+        self.assertTrue(all(m['mark']=='unsupported' and m['semantic_status']=='wrong' and m['correction'] is None
+                            for m in result['marks']))
+
+    def test_year_only_period_is_not_invented_as_december_end(self):
+        _,entries=self.compile(['Revenue was 100 during 2025.'])
+        target=next(e for e in entries if e['value']=='100')
+        self.assertIsNone(target['source']['period_end'])
+        self.assertEqual(SavedEvidence(self.folder).code_check(target)[0],'unsupported')
+
+    def test_n00129_vs_does_not_assign_prior_year_to_current_rate(self):
+        source='• The effective tax rate in 2026 was 24.7%, compared to 25.1% in 2025;'
+        claim=('Net income grew 14 % to $9,226 million, or $20.76 per diluted share, '
+               'reflecting higher sales, lower effective tax rate (24.7 % vs 25.1 % in 2025) '
+               'and modest interest-expense growth.')
+        _,entries=self.compile([CALENDAR,source],prose=claim)
+        rates={e['value']:e for e in entries if e['value'] in ('24.7','25.1')}
+        self.assertEqual(rates['24.7']['source']['period_end'],'2026-08-30')
+        self.assertEqual(rates['25.1']['source']['period_end'],'2025-08-31')
+        evidence=SavedEvidence(self.folder)
+        for entry in rates.values():self.assertEqual(evidence.code_check(entry)[0],'correct')
+        # No FY2026 is asserted for 24.7 in this abbreviated claim. Do not infer
+        # one from the comparison's prior year; the filing establishes its FY.
+        claim_period=evidence.periods.claim_period('10-K',claim,'24.7')
+        self.assertEqual(claim_period['status'],'unresolved')
+        self.assertFalse(claim_period['explicit_period'])
+
+    def test_n00220_parallel_percentages_follow_paired_fiscal_years(self):
+        source=('As previously reported, we increased annual membership fees in the U.S. and Canada, '
+                'effective September 1, 2024. We account for membership fee revenue on a deferred basis, '
+                'recognized ratably over the one-year membership period. The fee income increase accounted '
+                'for approximately 30% and 40% of membership income growth during 2026 and 2025.')
+        _,entries=self.compile([CALENDAR,source],prose='Membership fees accounted for 30% of growth in 2026 and 40% in 2025.')
+        evidence=SavedEvidence(self.folder)
+        rates={e['value']:e for e in entries if e['value'] in ('30','40')}
+        self.assertEqual(rates['30']['source']['period_end'],'2026-08-30')
+        self.assertEqual(rates['40']['source']['period_end'],'2025-08-31')
+        for entry in rates.values():self.assertEqual(evidence.code_check(entry)[0],'correct')
+        # A persisted bad annotation must not be accepted after parser repair.
+        bad=deepcopy(rates['40']);bad['source']['period_end']='2026-08-30'
+        self.assertEqual(evidence.code_check(bad)[0],'wrong')
+
+    def test_two_rate_patterns_reject_explicitly_swapped_claim_years(self):
+        cases=[('• The effective tax rate in 2026 was 24.7%, compared to 25.1% in 2025;',
+                'The effective tax rate was 24.7% in 2025 vs 25.1% in 2026.',('24.7','25.1')),
+               ('The fee income increase accounted for approximately 30% and 40% of membership income growth during 2026 and 2025.',
+                'Membership fees accounted for 30% in 2025 and 40% in 2026.',('30','40'))]
+        for source,claim,values in cases:
+            with self.subTest(claim=claim):
+                _,entries=self.compile([CALENDAR,source],prose=claim)
+                for entry in entries:
+                    if entry['value'] in values:self.assertEqual(SavedEvidence(self.folder).code_check(entry)[0],'wrong')
+
+    def test_parallel_percentages_without_unique_calendar_stay_unsupported(self):
+        source='The increase accounted for 30% and 40% of growth during 2026 and 2025.'
+        _,entries=self.compile([source])
+        for entry in entries:
+            if entry['value'] in ('30','40'):self.assertEqual(SavedEvidence(self.folder).code_check(entry)[0],'unsupported')
+
+    def test_highlights_heading_binds_current_values_but_keeps_prior_comparison(self):
+        lines=[CALENDAR,'Highlights for 2026 include:',
+               '• Net sales increased 10% to $297,247, compared to $270,000 in 2025;']
+        _,entries=self.compile(lines)
+        values={e['value']:e for e in entries}
+        self.assertEqual(values['297247']['source']['period_end'],'2026-08-30')
+        self.assertEqual(values['270000']['source']['period_end'],'2025-08-31')
+        self.assertIn(2,[r['line'] for r in values['297247']['source']['period_evidence']])
+        for e in entries:self.assertEqual(SavedEvidence(self.folder).code_check(e)[0],'correct')
+
+    def test_highlights_heading_crosses_only_contiguous_bullets(self):
+        _,entries=self.compile([CALENDAR,'Highlights for 2026 include:',
+            '• Net sales increased 10%;','• Net income increased 14% to $9,226;'])
+        for e in entries:self.assertEqual(SavedEvidence(self.folder).code_check(e)[0],'correct')
+        _,entries=self.compile([CALENDAR,'Highlights for 2026 include:',
+            '• Net sales increased 10%;','Tariff Impacts','• Refunds totaled $184.'])
+        for e in entries:self.assertEqual(SavedEvidence(self.folder).code_check(e)[0],'unsupported')
+
+    def test_highlights_requires_calendar_and_rejects_explicit_swapped_claim(self):
+        _,entries=self.compile(['Highlights for 2026 include:','• Net income increased 14%.'])
+        self.assertEqual(SavedEvidence(self.folder).code_check(entries[0])[0],'unsupported')
+        _,entries=self.compile([CALENDAR,'Highlights for 2026 include:','• Net income increased 14%.'],
+                              prose='Net income increased 14% in fiscal 2025.')
+        target=next(e for e in entries if e['value']=='14')
+        self.assertEqual(SavedEvidence(self.folder).code_check(target)[0],'wrong')
