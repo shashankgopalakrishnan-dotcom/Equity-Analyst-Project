@@ -58,7 +58,7 @@ The documented local page opens at `http://127.0.0.1:8080`. A replay needs a com
 |---|---|---|---|---|---|
 | [enter actual date] | [name] | [command] | [yes/no] | [yes/no and details] | [actual result and permalink] |
 
-**Local clean-clone check, December 2:** An AI assistant cloned team commit `aa200e5`, created a new Python 3.12 virtual environment, installed `requirements_lab08.txt`, and ran both help commands. Using the user’s locally configured key, it started `.venv/bin/python -u -B desk.py CBRL --price 76.70 --output runs/live`; the Research Analyst hit the context-budget guard, so this is a failed end-to-end check. This was not run by a teammate and does not satisfy the pending teammate check. The run folder is local and no successful report permalink exists.
+**Local clean-clone check, December 2:** An AI assistant cloned team commit `aa200e5`, created a new Python 3.12 virtual environment, installed `requirements_lab08.txt`, and ran both help commands. Using the user’s locally configured key, it started `.venv/bin/python -u -B desk.py CBRL --price 76.70 --output runs/live`; the Research Analyst hit the context-budget guard, so this is a failed end-to-end check. This was not run by a teammate and does not satisfy the pending teammate check. The run folder is local and no successful report permalink exists. The proposed local patch was subsequently applied to that clone; 147 focused tests passed in its newly installed environment. A separate patched end-to-end run is in progress, and no passing result can be asserted yet.
 
 ## 2. Client recommendation and its limits
 
