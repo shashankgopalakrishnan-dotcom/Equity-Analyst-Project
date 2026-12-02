@@ -127,7 +127,7 @@ index 00bc2d3..249aaeb 100644
   lines+=['',data['limitations']]
   return '\n'.join(lines)+'\n'
 diff --git a/period_binding.py b/period_binding.py
-index e2e87c2..bb763bd 100644
+index e2e87c2..a033a1e 100644
 --- a/period_binding.py
 +++ b/period_binding.py
 @@ -9,7 +9,7 @@ import re
@@ -148,7 +148,7 @@ index e2e87c2..bb763bd 100644
          try:return datetime.strptime(text,fmt).date()
          except ValueError:pass
      raise ValueError('Unrecognized date')
-@@ -81,6 +81,16 @@ class PeriodResolver:
+@@ -81,6 +81,27 @@ class PeriodResolver:
          for document,lines in self.lines.items():
              mappings={}
              for index,line in enumerate(lines):
@@ -162,10 +162,21 @@ index e2e87c2..bb763bd 100644
 +                        except ValueError: continue
 +                        entry=period(end);entry['evidence']=[index+1]
 +                        mappings.setdefault(label,[]).append(entry)
++                # Some annual filings explicitly define each fiscal label next
++                # to its own actual end date. Never extrapolate a date to other years.
++                declared=re.search(r'periods\s+presented\s+in\s+our\s+financial\s+statements\s+are\s+the\s+fiscal\s+years\s+ended\s+([^.;]+)',line,re.I)
++                if declared:
++                    pairs=list(re.finditer(r'('+DATE.pattern+r')\s*\(\s*[“"\']?((?:19|20)\d{2})[”"\']?\s*\)',declared[1]))
++                    if len(pairs)>=2 and len({m[2] for m in pairs})==len(pairs):
++                        for pair in pairs:
++                            try: end=date_value(pair[1])
++                            except ValueError: continue
++                            entry=period(end);entry['evidence']=[index+1]
++                            mappings.setdefault(pair[2],[]).append(entry)
                  match=re.search(r'References\s+to\s+(.+?)\s+relate\s+to\s+(?:the\s+)?(?:(\d+)[- ]week\s+)?fiscal\s+years?\s+ended\s+(.+?)(?:\.|$)',line,re.I)
                  if not match:continue
                  labels=YEAR.findall(match[1]);dates=DATE.findall(match[3])
-@@ -140,6 +150,38 @@ class PeriodResolver:
+@@ -140,6 +161,38 @@ class PeriodResolver:
              text=lines[index]
              if '|' not in text:continue
              cells=[c.strip() for c in text.split('|') if c.strip()]
@@ -204,7 +215,7 @@ index e2e87c2..bb763bd 100644
              if any(re.fullmatch(r'(?:current|prior|previous|comparative|latest)(?:\s+(?:year|period|quarter))?',c,re.I) for c in cells):
                  return unresolved('Relative period labels do not establish absolute dates.','table')
              full=[DATE.fullmatch(c) for c in cells]
-@@ -201,6 +243,11 @@ class PeriodResolver:
+@@ -201,6 +254,11 @@ class PeriodResolver:
              elif len(durations)==count:n,unit=durations[column]
              elif len(durations)>1 and count==2*len(durations) and all(dates[i:i+2]==dates[:2] for i in range(0,count,2)):
                  n,unit=durations[column//2]
@@ -216,7 +227,7 @@ index e2e87c2..bb763bd 100644
              elif durations or len(set(dates))!=len(dates):
                  return unresolved('Repeated/mixed date columns lack an unambiguous duration mapping.','table')
              result=period(dates[column],n,unit)
-@@ -228,6 +275,22 @@ class PeriodResolver:
+@@ -228,6 +286,22 @@ class PeriodResolver:
      def text_period(self,document,line,token,text=None):
          original_text=text is None
          text=self.line(document,line) if text is None else text
@@ -485,7 +496,7 @@ index 37b7b03..b85bd50 100644
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..7626b22 100644
+index 07d25b9..080e1b9 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -593,11 +604,20 @@ index 07d25b9..7626b22 100644
                  expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                  expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
          if feedback and role in self.outputs:
-@@ -455,7 +528,49 @@ class StrategyManager:
+@@ -455,7 +528,58 @@ class StrategyManager:
          schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
          output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                   calculator=self.bundle.calculator if role == FINANCIAL else None)
 +        if role == RESEARCH:
++            # Only blank placeholders are removed; real selections remain visible
++            # to the Research-role prohibition. The raw response is preserved.
++            ids=output.get('metric_ids', [])
++            cleaned=[key for key in ids if key.strip()]
++            if cleaned != ids:
++                suffix='repair' if feedback else 'initial'
++                save_json(self.desk.folder()/f'research_empty_ids_{suffix}.json',
++                          {'removed_empty_placeholders':len(ids)-len(cleaned)})
++                output['metric_ids']=cleaned
 +            # Restore the exact original spelling only when the model's quote
 +            # maps uniquely to a source substring after presentation-only
 +            # whitespace/hyphen normalization. Keep the raw model response.
@@ -799,10 +819,10 @@ index 97f1982..fb05e6e 100644
          client,requests=self.client('not valid JSON')
          calls=SingleCalls('fixture-key',self.folder,client=client)
 diff --git a/test_period_binding.py b/test_period_binding.py
-index 9475028..9a07164 100644
+index 9475028..abbcbc0 100644
 --- a/test_period_binding.py
 +++ b/test_period_binding.py
-@@ -22,6 +22,30 @@ class PeriodBindingTests(unittest.TestCase):
+@@ -22,6 +22,43 @@ class PeriodBindingTests(unittest.TestCase):
          self.temp=tempfile.TemporaryDirectory();self.folder=Path(self.temp.name)
      def tearDown(self):self.temp.cleanup()
  
@@ -819,6 +839,19 @@ index 9475028..9a07164 100644
 +        missing=PeriodResolver({'10-K':line})
 +        self.assertEqual(missing.bind('10-K',1,'79',span=list(numbers[0].span()))['status'],'unresolved')
 +
++    def test_filing_explicitly_maps_each_fiscal_year_end(self):
++        import re
++        mapping=('The periods presented in our financial statements are the fiscal years ended '
++                 'July 31, 2026 (“2026”), August 01, 2025 (“2025”) and August 02, 2024 (“2024”), respectively.')
++        claim='Our restaurants generated approximately 81% of total revenue in 2026.'
++        resolver=PeriodResolver({'10-K':mapping+'\n'+claim})
++        result=resolver.bind('10-K',2,'81',span=list(re.search(r'81%',claim).span()))
++        self.assertEqual(result['period_end'],'2026-07-31')
++        self.assertEqual(resolver.calendars['10-K']['2025']['period_end'],'2025-08-01')
++        self.assertNotIn('2023',resolver.calendars['10-K'])
++        conflict=PeriodResolver({'10-K':mapping+'\n'+mapping.replace('July 31, 2026','July 30, 2026')})
++        self.assertNotIn('2026',conflict.calendars['10-K'])
++
 +    def test_unrelated_percentage_list_cannot_bind_to_later_years(self):
 +        import re
 +        line=('Prior change was 5%, 4% but margins were 3%, 2% during fiscal '
@@ -833,7 +866,7 @@ index 9475028..9a07164 100644
      def compile(self,lines,quote=None,prose=None):
          self.lines=lines
          (self.folder/'10-K.txt').write_text('\n'.join(lines)+'\n')
-@@ -59,6 +83,17 @@ class PeriodBindingTests(unittest.TestCase):
+@@ -59,6 +96,17 @@ class PeriodBindingTests(unittest.TestCase):
          self.assertEqual([e['source']['period_start'] for e in entries],['2026-05-11','2025-05-12','2025-09-01','2024-09-02'])
          self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
  
@@ -960,7 +993,7 @@ index 55ae718..5d4e5ee 100644
          text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
          text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
 diff --git a/test_research_roles.py b/test_research_roles.py
-index ddd93ea..ee1923a 100644
+index ddd93ea..0562027 100644
 --- a/test_research_roles.py
 +++ b/test_research_roles.py
 @@ -12,7 +12,7 @@ from unittest.mock import patch
@@ -988,7 +1021,30 @@ index ddd93ea..ee1923a 100644
      def setUp(self):
          self.temp = tempfile.TemporaryDirectory()
          self.folder = Path(self.temp.name)
-@@ -135,6 +144,49 @@ class RoleTests(unittest.TestCase):
+@@ -124,6 +133,22 @@ class RoleTests(unittest.TestCase):
+     def tearDown(self):
+         self.temp.cleanup()
+ 
++    def test_blank_research_metric_ids_are_ignored_but_real_ids_rejected(self):
++        class WithIds(FakeCalls):
++            def __init__(self, ids):
++                super().__init__(); self.ids=ids
++            def call(self, role, packet, schema, calculator=None):
++                output=super().call(role,packet,schema,calculator)
++                if role == RESEARCH: output['metric_ids']=self.ids.copy()
++                return output
++        manager=StrategyManager(self.desk,'fixture-key','fixture-model',calls=WithIds(['','  ']))
++        with contextlib.redirect_stdout(io.StringIO()): manager.run()
++        self.assertEqual(manager.outputs[RESEARCH]['metric_ids'],[])
++        self.assertTrue((self.folder/'research_empty_ids_initial.json').exists())
++        self.assertFalse(any('Research must not introduce metric IDs.' in v for v in manager.validation().values()))
++        manager.outputs[RESEARCH]['metric_ids']=['fact:subject:revenue:current']
++        self.assertTrue(any('Research must not introduce metric IDs.' in v for v in manager.validation().values()))
++
+     def test_section_selection_avoids_contents_and_other_items(self):
+         text = (self.folder / '10-K.txt').read_text()
+         selected = [text.splitlines()[i] for i in section_ranges(text, '1')]
+@@ -135,6 +160,49 @@ class RoleTests(unittest.TestCase):
          with self.assertRaises(ValueError):
              section_ranges('No recognizable section heading.', '7')
  
