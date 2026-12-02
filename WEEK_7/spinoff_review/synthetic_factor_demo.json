@@ -1,0 +1,49 @@
+{
+  "type": "FICTIONAL TEST DATA \u2014 NOT INVESTMENT EVIDENCE",
+  "inputs": "Alpha cap 1000, insider 5%; Beta cap 10000, insider 50%; both awards yes",
+  "baseline": [
+    {
+      "name": "Fictional Alpha",
+      "rank": 1,
+      "total": "70.0",
+      "factors": {
+        "market_cap": 50.0,
+        "insider_ownership": 0.0,
+        "equity_incentives": 20.0
+      }
+    },
+    {
+      "name": "Fictional Beta",
+      "rank": 2,
+      "total": "50.0",
+      "factors": {
+        "market_cap": 0.0,
+        "insider_ownership": 30.0,
+        "equity_incentives": 20.0
+      }
+    }
+  ],
+  "market_cap_weight_zero": [
+    {
+      "name": "Fictional Beta",
+      "rank": 1,
+      "total": "50.0",
+      "factors": {
+        "market_cap": 0.0,
+        "insider_ownership": 30.0,
+        "equity_incentives": 20.0
+      }
+    },
+    {
+      "name": "Fictional Alpha",
+      "rank": 2,
+      "total": "20.0",
+      "factors": {
+        "market_cap": 0.0,
+        "insider_ownership": 0.0,
+        "equity_incentives": 20.0
+      }
+    }
+  ],
+  "limitations": "Tests arithmetic and rank reversal only; actual registry remains incomplete."
+}
