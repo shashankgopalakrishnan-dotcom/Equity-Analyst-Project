@@ -1,0 +1,15 @@
+# Checkpoint 4 CBRL work in progress — December 2
+
+**No passing new live report has been committed as of this note.** CBRL's earnings [8-K](https://www.sec.gov/Archives/edgar/data/1067294/000110465926133605/0001104659-26-133605-index.html) was accepted December 2, 2026 at 07:28:56 ET. The 24-hour deadline is December 3 at 07:28:56 ET. Its 10-Q was accepted 09:47:38 ET on December 2, after the 8-K; reports using it must disclose their actual information cutoff.
+
+The first two attempts stopped with Manager or Verifier findings. A further attempt was started at 13:17 ET; inspect its saved status, Manager findings, verifier marks, worksheet, hook and source cutoffs before claiming completion. Do not publish a failed or incomplete output as a verified live report. The user's GitHub account still needs team-repository write access or a teammate to carry any completed work into the team repo.
+
+The updated parser distinguishes GAAP EPS from adjusted EPS, matches the 2026 and 2025 first-quarter statement dates, checks the rounded revenue narrative against the original table, and validates the period columns. In the saved release, revenue was $826.974m vs $797.188m and GAAP diluted EPS was $0.53; the code computed 3.736383% revenue growth and passed deterministic source checks. Human review is pending. `CBRL_SOURCE_REVIEW_DRAFT.md` includes checks and blank reviewer fields.
+
+The dated LSEG reference was $76.70 for December 1, the regular close before the filing. `CBRL_PRICE_PROVENANCE.md` explains duplicate rows, secondary-source corroboration and timestamp limits. The raw response and all API keys stay private. If provided as `--price`, the desk identifies the value as user-supplied; it does not establish the price date itself.
+
+An updated local worksheet conditionally produces a **provisional method comparison** when the saved selected 10-Q was accepted before the run, its issuer and recent period match, basic common shares are positive, issued preferred shares are explicitly zero, annual operands are present, and the supplied reference price is valid. It uses the team's existing 12%/10% capitalization assumptions, flags the basic share count and unverified price date, and does not call the result a forecast or trading recommendation. Working CBRL calculations and limitations are in `CBRL_WORKSHEET_INPUT_DRAFT.md`. The team's actual client decision and human audits remain pending.
+
+On the current local code, 135 focused offline tests passed, including checks for missing preferred evidence, conflicting share counts, negative cash flow, future or stale filings, and spinoff cases. External AI review identified accounting, date and source risks; the code was tightened in response, but that reviewer did not verify the revised code. The latest patch is for review and must not be represented as an independently approved team implementation.
+
+The patch was also applied to a separate clean clone and the same 135 tests passed there using the existing local Python environment. This is not a fresh dependency installation or a teammate-operated README demonstration.
