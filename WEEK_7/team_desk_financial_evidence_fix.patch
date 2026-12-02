@@ -496,7 +496,7 @@ index 37b7b03..b85bd50 100644
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..e74ad6b 100644
+index 07d25b9..5a2bdad 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -516,7 +516,7 @@ index 07d25b9..e74ad6b 100644
          if match:
              headings.append((i, match[1].upper()))
      ranges = []
-@@ -343,6 +344,101 @@ def part_claims(output, title):
+@@ -343,6 +344,111 @@ def part_claims(output, title):
              for claim in part.get('claims', [])]
  
  
@@ -601,6 +601,16 @@ index 07d25b9..e74ad6b 100644
 +    return [key for key in before if key not in after]
 +
 +
++def exact_ratio_label_correction(citation, source):
++    key=citation.get('source_id',''); arithmetic_text=source.get('arithmetic')
++    original=source.get('quote',''); model_quote=citation.get('quote','')
++    if (source.get('kind')=='ratio' and isinstance(arithmetic_text,str) and arithmetic_text
++        and original.endswith(arithmetic_text) and re.fullmatch(
++            re.escape(key.rsplit(':',1)[-1])+r':\s*'+re.escape(arithmetic_text),model_quote)):
++        return original
++    return None
++
++
 +def unique_literal_line_correction(citation, sources, allowed):
 +    """Repair an incorrect line ID only for one exact, allowed same-filing match."""
 +    old=sources.get(citation.get('source_id'), {})
@@ -618,7 +628,7 @@ index 07d25b9..e74ad6b 100644
  def check_claim(claim, sources, allowed, role):
      issues = []
      if not claim.get('text', '').strip() or not claim.get('evidence'):
-@@ -356,7 +452,7 @@ def check_claim(claim, sources, allowed, role):
+@@ -356,7 +462,7 @@ def check_claim(claim, sources, allowed, role):
          source = sources.get(key)
          if (key not in allowed or not source or not quote.strip()
                  or not direct_quote_matches(quote, source.get('quote', ''))
@@ -627,7 +637,7 @@ index 07d25b9..e74ad6b 100644
              issues.append('A quote is absent from the assigned source line or source record: ' + str(key))
          elif role == RESEARCH and source['kind'] != 'line':
              issues.append('Research claims must quote a document line.')
-@@ -440,7 +536,9 @@ class StrategyManager:
+@@ -440,7 +546,9 @@ class StrategyManager:
                  expected['format_rules'].extend([
                      'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
                      ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
@@ -638,7 +648,7 @@ index 07d25b9..e74ad6b 100644
                  expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                  expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
          if feedback and role in self.outputs:
-@@ -455,7 +553,65 @@ class StrategyManager:
+@@ -455,7 +563,78 @@ class StrategyManager:
          schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
          output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                   calculator=self.bundle.calculator if role == FINANCIAL else None)
@@ -690,6 +700,19 @@ index 07d25b9..e74ad6b 100644
 +                save_json(self.desk.folder()/f'research_quote_presentation_{suffix}.json',
 +                          {'method':'unique presentation-only source substring; raw model output retained', 'corrections':fixes})
          if role == FINANCIAL:
++            ratio_fixes=[]
++            for part in output.get('parts', []):
++                for claim in part.get('claims', []):
++                    for citation in claim.get('evidence', []):
++                        key=citation.get('source_id',''); source=self.bundle.sources.get(key,{})
++                        model_quote=citation.get('quote',''); original=exact_ratio_label_correction(citation,source)
++                        if original and model_quote != original:
++                            ratio_fixes.append({'source_id':key,'model_quote':model_quote,'exact_source_quote':original})
++                            citation['quote']=original
++            if ratio_fixes:
++                suffix='repair' if feedback else 'initial'
++                save_json(self.desk.folder()/f'financial_ratio_quote_{suffix}.json',
++                          {'method':'Exact ratio ID and identical saved arithmetic; only source label restored.', 'corrections':ratio_fixes})
 +            fixes=[]
 +            for part in output.get('parts', []):
 +                for claim in part.get('claims', []):
@@ -1034,7 +1057,7 @@ index 55ae718..5d4e5ee 100644
          text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
          text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
 diff --git a/test_research_roles.py b/test_research_roles.py
-index ddd93ea..46548c1 100644
+index ddd93ea..2ff6248 100644
 --- a/test_research_roles.py
 +++ b/test_research_roles.py
 @@ -12,7 +12,7 @@ from unittest.mock import patch
@@ -1062,7 +1085,7 @@ index ddd93ea..46548c1 100644
      def setUp(self):
          self.temp = tempfile.TemporaryDirectory()
          self.folder = Path(self.temp.name)
-@@ -124,6 +133,47 @@ class RoleTests(unittest.TestCase):
+@@ -124,6 +133,57 @@ class RoleTests(unittest.TestCase):
      def tearDown(self):
          self.temp.cleanup()
  
@@ -1081,6 +1104,16 @@ index ddd93ea..46548c1 100644
 +        self.assertFalse(any('Research must not introduce metric IDs.' in v for v in manager.validation().values()))
 +        manager.outputs[RESEARCH]['metric_ids']=['fact:subject:revenue:current']
 +        self.assertTrue(any('Research must not introduce metric IDs.' in v for v in manager.validation().values()))
++
++    def test_ratio_label_repair_requires_exact_arithmetic(self):
++        from research_roles import exact_ratio_label_correction
++        source={'kind':'ratio','arithmetic':'(10 / 8 - 1) * 100 = 25',
++                'quote':'Comparable prior-year growth: (10 / 8 - 1) * 100 = 25'}
++        c={'source_id':'ratio:subject:growth','quote':'growth: (10 / 8 - 1) * 100 = 25'}
++        self.assertEqual(exact_ratio_label_correction(c,source),source['quote'])
++        self.assertIsNone(exact_ratio_label_correction({**c,'quote':c['quote'].replace('= 25','= 20')},source))
++        self.assertIsNone(exact_ratio_label_correction({**c,'source_id':'ratio:subject:other'},source))
++        self.assertIsNone(exact_ratio_label_correction(c,{**source,'kind':'fact'}))
 +
 +    def test_unique_literal_line_correction_stays_in_assigned_filing(self):
 +        from research_roles import unique_literal_line_correction
@@ -1110,7 +1143,7 @@ index ddd93ea..46548c1 100644
      def test_section_selection_avoids_contents_and_other_items(self):
          text = (self.folder / '10-K.txt').read_text()
          selected = [text.splitlines()[i] for i in section_ranges(text, '1')]
-@@ -135,6 +185,49 @@ class RoleTests(unittest.TestCase):
+@@ -135,6 +195,49 @@ class RoleTests(unittest.TestCase):
          with self.assertRaises(ValueError):
              section_ranges('No recognizable section heading.', '7')
  
