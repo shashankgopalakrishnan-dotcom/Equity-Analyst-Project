@@ -485,7 +485,7 @@ index 37b7b03..e1c4500 100644
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..85ac3b4 100644
+index 07d25b9..85d8993 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -505,13 +505,24 @@ index 07d25b9..85ac3b4 100644
          if match:
              headings.append((i, match[1].upper()))
      ranges = []
-@@ -343,6 +344,65 @@ def part_claims(output, title):
+@@ -343,6 +344,76 @@ def part_claims(output, title):
              for claim in part.get('claims', [])]
  
  
 +def exact_source_presentation(quoted, original):
 +    """Return a unique exact source substring for presentation-only changes."""
 +    span=quote_token_span(original,quoted,0,len(quoted)) if quoted else None
++    if span is None and '|' in quoted and '|' in original:
++        # EDGAR tables insert empty cells and invisible formatting marks. Match
++        # the complete non-formatting token sequence, uniquely, then cite the
++        # exact original substring. Numeric signs and punctuation are tokens.
++        pattern=r'\d[\d,]*(?:\.\d+)?|[A-Za-z]+|[^\s|\u200b]'
++        source_tokens=list(re.finditer(pattern,original))
++        quote_tokens=[m.group() for m in re.finditer(pattern,quoted)]
++        hits=[i for i in range(len(source_tokens)-len(quote_tokens)+1)
++              if [m.group() for m in source_tokens[i:i+len(quote_tokens)]]==quote_tokens] if quote_tokens else []
++        if len(hits)==1:
++            i=hits[0];span=[source_tokens[i].start(),source_tokens[i+len(quote_tokens)-1].end()]
 +    if span and (original[:span[0]].rstrip().endswith(('(', '-', '−')) or
 +                 original[span[1]:].lstrip().startswith((')', '%'))):
 +        return None
@@ -571,7 +582,7 @@ index 07d25b9..85ac3b4 100644
  def check_claim(claim, sources, allowed, role):
      issues = []
      if not claim.get('text', '').strip() or not claim.get('evidence'):
-@@ -440,7 +500,9 @@ class StrategyManager:
+@@ -440,7 +511,9 @@ class StrategyManager:
                  expected['format_rules'].extend([
                      'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
                      ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
@@ -582,7 +593,7 @@ index 07d25b9..85ac3b4 100644
                  expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                  expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
          if feedback and role in self.outputs:
-@@ -455,7 +517,49 @@ class StrategyManager:
+@@ -455,7 +528,49 @@ class StrategyManager:
          schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
          output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                   calculator=self.bundle.calculator if role == FINANCIAL else None)
@@ -633,18 +644,18 @@ index 07d25b9..85ac3b4 100644
              for part in output.get('parts',[]):
                  withheld.extend(c for c in part['claims'] if not peer_pe_supported(c,self.bundle.sources))
 diff --git a/team_runtime.py b/team_runtime.py
-index 0c35db9..27dc39f 100644
+index 0c35db9..9826289 100644
 --- a/team_runtime.py
 +++ b/team_runtime.py
 @@ -23,6 +23,7 @@ from period_binding import PeriodResolver,quote_token_span,token_amount
  from quote_matching import quote_matches
  
  from purdue_api import settings as provider_settings, client_for, check_client_origin, request_parameters, request_budget
-+from source_table_context import pack_source_tables, unpack_source_tables
++from source_table_context import pack_source_tables, pack_dense_tables, unpack_source_tables
  
  ROLES = ROOT / 'roles'
  
-@@ -113,6 +114,16 @@ class SingleCalls:
+@@ -113,6 +114,25 @@ class SingleCalls:
          try:
              body=request_parameters(self.model,instructions,packet,schema,role=role)
              budget=request_budget(body)
@@ -658,6 +669,15 @@ index 0c35db9..27dc39f 100644
 +                budget['source_table_encoding'] = 'source_record_table_v1'
 +                budget['original_input_tokens'] = original_tokens
 +                audit(self.folder, name+'_model_input', {'packet': packed})
++                if not budget['fits']:
++                    packed = pack_dense_tables(packet)
++                    if json.dumps(unpack_source_tables(packed),sort_keys=True,ensure_ascii=False) != json.dumps(packet,sort_keys=True,ensure_ascii=False):
++                        raise ValueError('Dense source table packing did not preserve the original packet.')
++                    body = request_parameters(self.model,instructions,packed,schema,role=role)
++                    budget = request_budget(body)
++                    budget['source_table_encoding'] = 'source_record_table_v2'
++                    budget['original_input_tokens'] = original_tokens
++                    audit(self.folder, name+'_model_input', {'packet': packed})
              audit(self.folder,name+'_budget',budget)
              if not budget['fits']:
                  raise RuntimeError('Request exceeds the deployed context budget; no claims or evidence may be silently dropped.')
@@ -887,7 +907,7 @@ index 55ae718..5d4e5ee 100644
          text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
          text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
 diff --git a/test_research_roles.py b/test_research_roles.py
-index ddd93ea..54d4ad5 100644
+index ddd93ea..e75afe8 100644
 --- a/test_research_roles.py
 +++ b/test_research_roles.py
 @@ -12,7 +12,7 @@ from unittest.mock import patch
@@ -915,7 +935,7 @@ index ddd93ea..54d4ad5 100644
      def setUp(self):
          self.temp = tempfile.TemporaryDirectory()
          self.folder = Path(self.temp.name)
-@@ -135,6 +144,44 @@ class RoleTests(unittest.TestCase):
+@@ -135,6 +144,48 @@ class RoleTests(unittest.TestCase):
          with self.assertRaises(ValueError):
              section_ranges('No recognizable section heading.', '7')
  
@@ -925,6 +945,10 @@ index ddd93ea..54d4ad5 100644
 +        self.assertEqual(exact_source_presentation('year\u2011on\u2011year revenue was $20.76 million',original),
 +                         'year-on-year revenue was $20.76 million')
 +        self.assertIsNone(exact_source_presentation('year-on-year revenue was $21.76 million',original))
++        self.assertEqual(exact_source_presentation('Restaurant | | (4.2) | %', 'Restaurant | | \u200b | (4.2) | % | 3.5'),
++                         'Restaurant | | \u200b | (4.2) | %')
++        self.assertIsNone(exact_source_presentation('Revenue | 12', 'Revenue | 1 | 2'))
++        self.assertIsNone(exact_source_presentation('Loss | $ | 4.2', 'Loss | $ | (4.2)'))
 +        self.assertIsNone(exact_source_presentation('year-on-year ... earnings fell',original))
 +        self.assertIsNone(exact_source_presentation('profit rose', 'profit rose; profit rose'))
 +        self.assertIsNone(exact_source_presentation('$0.30', 'loss of ($0.30)'))
@@ -962,10 +986,10 @@ index ddd93ea..54d4ad5 100644
                  'Management discusses operating results and liquidity, subject to execution risk.\n' * 4 +
 diff --git a/source_table_context.py b/source_table_context.py
 new file mode 100644
-index 0000000..ea07799
+index 0000000..ab8bb08
 --- /dev/null
 +++ b/source_table_context.py
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,71 @@
 +"""Lossless tabular packing of repeated source records for model context."""
 +from copy import deepcopy
 +import json
@@ -999,25 +1023,53 @@ index 0000000..ea07799
 +def unpack_source_tables(packet):
 +    unpacked = deepcopy(packet)
 +    for group, table in unpacked.get('context', {}).items():
-+        if not isinstance(table, dict) or table.get('encoding') != 'source_record_table_v1':
++        if not isinstance(table, dict) or table.get('encoding') not in {'source_record_table_v1','source_record_table_v2'}:
 +            continue
 +        records = []
 +        for row in table['records']:
++            if table['encoding'] == 'source_record_table_v2':
++                fields = table.get('fields', [])
++                if not isinstance(fields, list) or len(fields) != len(set(fields)) or not isinstance(row, list) or len(row) != len(fields):
++                    raise ValueError('Invalid positional source table record')
++                row = dict(zip(fields, row))
 +            if not isinstance(row, dict) or set(row) & set(table['shared_fields']):
 +                raise ValueError('Invalid source table record')
 +            records.append({**table['shared_fields'], **row})
 +        unpacked['context'][group] = records
 +    unpacked['expected_output'].pop('source_record_table_rules', None)
 +    return unpacked
++
++
++def pack_dense_tables(packet):
++    """Pack uniform source-record tables into lossless positional rows."""
++    packed = pack_source_tables(packet)
++    for table in packed.get('context', {}).values():
++        if not isinstance(table, dict) or table.get('encoding') != 'source_record_table_v1':
++            continue
++        rows = table['records']
++        fields = list(rows[0]) if rows else []
++        if not fields or not all(set(row) == set(fields) for row in rows):
++            continue
++        table['encoding'] = 'source_record_table_v2'
++        table['fields'] = fields
++        table['records'] = [[row[key] for key in fields] for row in rows]
++    packed.setdefault('expected_output', {})['source_record_table_rules'] = (
++        'Some context groups are source record tables. Each has shared_fields and records. '
++        'In source_record_table_v1 each row is a dictionary. In source_record_table_v2 '
++        'each row is an array whose values correspond in order to the fields array. '
++        'Combine named row fields with shared_fields to recover the exact original record. '
++        'Cite each exact source_id beside its quote; never combine rows or invent fields. '
++        'All source records are retained.')
++    return packed
 diff --git a/test_source_table_context.py b/test_source_table_context.py
 new file mode 100644
-index 0000000..bf4874c
+index 0000000..9e50522
 --- /dev/null
 +++ b/test_source_table_context.py
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,51 @@
 +import unittest
 +
-+from source_table_context import pack_source_tables, unpack_source_tables
++from source_table_context import pack_source_tables, pack_dense_tables, unpack_source_tables
 +
 +
 +class SourceTableTests(unittest.TestCase):
@@ -1034,6 +1086,16 @@ index 0000000..bf4874c
 +        self.assertEqual(unpack_source_tables(packed), packet)
 +        self.assertEqual(repr(packet), original)
 +        self.assertEqual(len(packed['context']['mda']['records']), 3)
++
++    def test_dense_rows_round_trip_and_reject_malformed(self):
++        packet={'task':'retain all','context':{'mda':[
++          {'source_id':'a','kind':'line','quote':'one','document':'10-K'},
++          {'source_id':'b','kind':'line','quote':'two','document':'10-K'}]},'expected_output':{}}
++        packed=pack_dense_tables(packet)
++        self.assertEqual(packed['context']['mda']['encoding'],'source_record_table_v2')
++        self.assertEqual(unpack_source_tables(packed),packet)
++        packed['context']['mda']['records'][0].pop()
++        with self.assertRaises(ValueError):unpack_source_tables(packed)
 +
 +    def test_invalid_row_is_rejected(self):
 +        packet = {'context': {'mda': [{'source_id': 'x', 'kind': 'line', 'quote': 'a'}]},
