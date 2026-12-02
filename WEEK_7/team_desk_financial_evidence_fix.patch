@@ -127,7 +127,7 @@ index 00bc2d3..249aaeb 100644
   lines+=['',data['limitations']]
   return '\n'.join(lines)+'\n'
 diff --git a/period_binding.py b/period_binding.py
-index e2e87c2..59f9df6 100644
+index e2e87c2..c638736 100644
 --- a/period_binding.py
 +++ b/period_binding.py
 @@ -9,7 +9,7 @@ import re
@@ -204,7 +204,19 @@ index e2e87c2..59f9df6 100644
              if any(re.fullmatch(r'(?:current|prior|previous|comparative|latest)(?:\s+(?:year|period|quarter))?',c,re.I) for c in cells):
                  return unresolved('Relative period labels do not establish absolute dates.','table')
              full=[DATE.fullmatch(c) for c in cells]
-@@ -228,6 +270,22 @@ class PeriodResolver:
+@@ -201,6 +243,11 @@ class PeriodResolver:
+             elif len(durations)==count:n,unit=durations[column]
+             elif len(durations)>1 and count==2*len(durations) and all(dates[i:i+2]==dates[:2] for i in range(0,count,2)):
+                 n,unit=durations[column//2]
++            elif (count==5 and len(durations)==2 and durations==[(3,'month'),(9,'month')]
++                  and dates[0]>dates[1]>dates[2] and 350 <= (dates[0]-dates[2]).days <= 380
++                  and dates[3]==dates[0] and dates[4]==dates[2]):
++                # Three sequential quarter columns followed by current/prior YTD.
++                n,unit=durations[0 if column<3 else 1]
+             elif durations or len(set(dates))!=len(dates):
+                 return unresolved('Repeated/mixed date columns lack an unambiguous duration mapping.','table')
+             result=period(dates[column],n,unit)
+@@ -228,6 +275,22 @@ class PeriodResolver:
      def text_period(self,document,line,token,text=None):
          original_text=text is None
          text=self.line(document,line) if text is None else text
@@ -228,7 +240,7 @@ index e2e87c2..59f9df6 100644
              for name in ('shares','price','total'):
                  for index in (1,2):
 diff --git a/quarterly_evidence.py b/quarterly_evidence.py
-index 37b7b03..f68d73c 100644
+index 37b7b03..e1c4500 100644
 --- a/quarterly_evidence.py
 +++ b/quarterly_evidence.py
 @@ -5,8 +5,8 @@ supported. Missing or ambiguous evidence stays unavailable; annual facts are not
@@ -332,7 +344,7 @@ index 37b7b03..f68d73c 100644
  def date_value(text):
      for pattern in ('%B %d, %Y','%b %d, %Y'):
          try: return datetime.strptime(text,pattern).date()
-@@ -36,6 +105,76 @@ def date_value(text):
+@@ -36,6 +105,120 @@ def date_value(text):
      raise ValueError('Unrecognized explicit quarter date.')
  
  
@@ -406,10 +418,54 @@ index 37b7b03..f68d73c 100644
 +    return {r['source_id']:r for r in (a,b,e,g)}
 +
 +
++def sequential_quarters(lines, anchors, accession):
++    """GAAP table with current, previous and prior-year quarters and two YTD columns."""
++    starts=[i for i,line in enumerate(lines) if STATEMENT.search(line) and not re.search(r'non.?gaap|adjusted|pro\s+forma',line,re.I)]
++    choices=[]
++    for start in starts:
++        block=lines[start:start+12]
++        for j,line in enumerate(block):
++            if re.match(r'^\s*net\s+revenue\s*\|',line,re.I): choices.append((start,start+j))
++    if len(choices)!=1: raise ValueError('No unique GAAP statement net revenue.')
++    start,row=choices[0]; head=lines[start:row]
++    if re.search(r'non.?gaap|adjusted|pro\s+forma',' '.join(head),re.I): raise ValueError('Adjusted header.')
++    units=[start+i for i,x in enumerate(head) if re.search(r'in\s+millions,?\s+except\s+per\s+share',x,re.I)]
++    groups=[start+i for i,x in enumerate(head) if re.search(r'three\s+months\s+ended',x,re.I) and re.search(r'nine\s+months\s+ended',x,re.I)]
++    dates=[(start+i,DATES.findall(x)) for i,x in enumerate(head) if len(DATES.findall(x))==5]
++    if len(units)!=1 or len(groups)!=1 or len(dates)!=1: raise ValueError('Ambiguous statement headers.')
++    date_line, raw=dates[0]; ds=[date_value(x) for x in raw]
++    if not (ds[0]>ds[1]>ds[2] and 350 <= (ds[0]-ds[2]).days <= 380 and ds[3]==ds[0] and ds[4]==ds[2]):
++        raise ValueError('Cannot distinguish sequential and comparable quarter columns.')
++    stop=next((i for i in range(row+1,len(lines)) if re.search(r'consolidated\s+(?:balance\s+sheets?|statements?)|non.?gaap|reconciliation',lines[i],re.I)),len(lines))
++    eps_rows=[i for i in range(row+1,stop) if re.match(r'^\s*net\s+income\s+per\s+share\s*[—–-]\s*diluted\s*\|',lines[i],re.I)]
++    if len(eps_rows)!=1: raise ValueError('No unique diluted GAAP EPS.')
++    rev=values(lines[row]);eps=values(lines[eps_rows[0]])
++    if len(rev)!=5 or len(eps)!=5 or rev[2]<=0: raise ValueError('Incomplete statement cells.')
++    # A separately saved revenue-trend anchor must match all three quarter amounts.
++    if not any(re.match(r'^\s*total\s+net\s+revenue\s*\|',lines[i],re.I) and values(lines[i])[:3]==rev[:3] for i in anchors):
++        raise ValueError('Revenue trend does not confirm statement columns.')
++    def loc(i):return {'kind':'line','document':'earnings_release_99_1','line':i+1,'quote':lines[i],'filing':accession}
++    ev=[loc(i) for i in (start,units[0],groups[0],date_line)]
++    def rec(key,value,index,col,unit):
++        return {'source_id':key,'kind':'quarter_fact','value':numeric(value),
++                **{k:v for k,v in loc(index).items() if k!='kind'},'period_start':None,
++                'period_end':ds[col].isoformat(),'duration':'3 months',
++                'start_basis':'Start date not stated; retain explicit duration and end date.',
++                'unit':unit,'column':col,'period_evidence':deepcopy(ev),
++                'basis':'GAAP as reported; not adjusted.'}
++    a=rec(QUARTER_IDS[0],rev[0],row,0,'USD millions')
++    b=rec(QUARTER_IDS[1],rev[2],row,2,'USD millions')
++    e=rec(QUARTER_IDS[2],eps[0],eps_rows[0],0,'USD/share')
++    val,calc=arithmetic('(a / b - 1) * 100',[{'name':'a','value':a['value']},{'name':'b','value':b['value']}])
++    g={'source_id':QUARTER_IDS[3],'kind':'ratio','value':val,'quote':'Comparable prior-year quarter revenue growth: '+calc,
++       'arithmetic':calc,'inputs':[deepcopy(a),deepcopy(b)],'period_end':ds[0].isoformat()}
++    return {r['source_id']:r for r in (a,b,e,g)}
++
++
  def quarter_records(text, matches, accession, currency='USD'):
      records={key:{'source_id':key,'kind':'missing','value':None,
                    'quote':'Quarter evidence unavailable.'} for key in QUARTER_IDS}
-@@ -53,7 +192,15 @@ def quarter_records(text, matches, accession, currency='USD'):
+@@ -53,7 +236,17 @@ def quarter_records(text, matches, accession, currency='USD'):
          anchors=[original_anchor(e) for e in matches.get('revenue',[])]
          candidates={i for a in anchors for i in range(max(0,a-5),min(len(lines),a+6))
                      if re.match(r'^\s*total\s+revenues?\s*\|',lines[i],re.I)}
@@ -421,13 +477,15 @@ index 37b7b03..f68d73c 100644
 +                return shared_month_quarter(lines,alternative[0],eps_anchors,accession)
 +            if not candidates:
 +                eps_anchors=[original_anchor(e) for e in matches.get('diluted_eps',[])]
++                if any(re.match(r'^\s*total\s+net\s+revenue\s*\|',lines[i],re.I) for i in anchors):
++                    return sequential_quarters(lines,anchors,accession)
 +                return slash_quarter(lines,anchors,eps_anchors,accession)
 +            raise ValueError('No unique total-revenue row beside the saved Step 6 anchor.')
          revenue_line=candidates.pop()
          statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
          if statement<0: raise ValueError('No identifiable consolidated income statement.')
 diff --git a/research_roles.py b/research_roles.py
-index 07d25b9..a0a1f59 100644
+index 07d25b9..85ac3b4 100644
 --- a/research_roles.py
 +++ b/research_roles.py
 @@ -11,6 +11,7 @@ from datetime import date
@@ -447,7 +505,7 @@ index 07d25b9..a0a1f59 100644
          if match:
              headings.append((i, match[1].upper()))
      ranges = []
-@@ -343,6 +344,55 @@ def part_claims(output, title):
+@@ -343,6 +344,65 @@ def part_claims(output, title):
              for claim in part.get('claims', [])]
  
  
@@ -500,10 +558,20 @@ index 07d25b9..a0a1f59 100644
 +    return out if len(out)>1 else None
 +
 +
++def remove_redundant_nonratio_calculation_ids(claim, sources):
++    """Remove only known fact IDs already present as evidence; leave errors visible."""
++    cited = {entry.get('source_id') for entry in claim.get('evidence', [])}
++    before = list(claim.get('calculation_ids', []))
++    after = [key for key in before if not (key in cited and not key.startswith('ratio:') and
++             sources.get(key, {}).get('kind') in {'fact', 'quarter_fact', 'price', 'missing'})]
++    claim['calculation_ids'] = after
++    return [key for key in before if key not in after]
++
++
  def check_claim(claim, sources, allowed, role):
      issues = []
      if not claim.get('text', '').strip() or not claim.get('evidence'):
-@@ -440,7 +490,9 @@ class StrategyManager:
+@@ -440,7 +500,9 @@ class StrategyManager:
                  expected['format_rules'].extend([
                      'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
                      ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
@@ -514,7 +582,7 @@ index 07d25b9..a0a1f59 100644
                  expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
                  expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
          if feedback and role in self.outputs:
-@@ -455,6 +507,37 @@ class StrategyManager:
+@@ -455,7 +517,49 @@ class StrategyManager:
          schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
          output = self.calls.call(role, self.packet(role, titles, feedback), schema,
                                   calculator=self.bundle.calculator if role == FINANCIAL else None)
@@ -550,8 +618,20 @@ index 07d25b9..a0a1f59 100644
 +                save_json(self.desk.folder()/f'research_quote_presentation_{suffix}.json',
 +                          {'method':'unique presentation-only source substring; raw model output retained', 'corrections':fixes})
          if role == FINANCIAL:
++            fixes=[]
++            for part in output.get('parts', []):
++                for claim in part.get('claims', []):
++                    removed=remove_redundant_nonratio_calculation_ids(claim, self.bundle.sources)
++                    if removed:
++                        fixes.append({'part':part['title'], 'claim':claim['text'], 'removed_ids':removed})
++            if fixes:
++                suffix='repair' if feedback else 'initial'
++                save_json(self.desk.folder()/f'financial_id_normalization_{suffix}.json',
++                          {'method':'Remove only known non-ratio IDs already cited as evidence; no values or citations added.',
++                           'corrections':fixes})
              withheld=[]
              for part in output.get('parts',[]):
+                 withheld.extend(c for c in part['claims'] if not peer_pe_supported(c,self.bundle.sources))
 diff --git a/team_runtime.py b/team_runtime.py
 index 0c35db9..27dc39f 100644
 --- a/team_runtime.py
@@ -658,7 +738,7 @@ index 0b77299..dc42c96 100644
   def test_skill_is_a_saved_file_and_numeric_recomputation_is_rejected(self):
    from test_research_roles import FixtureDesk
 diff --git a/test_period_binding.py b/test_period_binding.py
-index 9475028..b3f67e0 100644
+index 9475028..9e1bdbe 100644
 --- a/test_period_binding.py
 +++ b/test_period_binding.py
 @@ -22,6 +22,18 @@ class PeriodBindingTests(unittest.TestCase):
@@ -680,8 +760,26 @@ index 9475028..b3f67e0 100644
      def compile(self,lines,quote=None,prose=None):
          self.lines=lines
          (self.folder/'10-K.txt').write_text('\n'.join(lines)+'\n')
+@@ -59,6 +71,17 @@ class PeriodBindingTests(unittest.TestCase):
+         self.assertEqual([e['source']['period_start'] for e in entries],['2026-05-11','2025-05-12','2025-09-01','2024-09-02'])
+         self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
+ 
++    def test_three_quarters_followed_by_two_year_to_date_columns(self):
++        headings=['| Three Months Ended | Nine Months Ended',
++                  '| October 31, 2026 | August 1, 2026 | November 1, 2025 | October 31, 2026 | November 1, 2025',
++                  'Revenue | 3155.2 | 2739.3 | 2074.5 | 8312.3 | 5975.9']
++        _,entries=self.compile(headings)
++        self.assertEqual([e['source']['duration'] for e in entries],['3 months']*3+['9 months']*2)
++        self.assertEqual([e['source']['period_end'] for e in entries],['2026-10-31','2026-08-01','2025-11-01','2026-10-31','2025-11-01'])
++        self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
++        _,bad=self.compile([headings[0],headings[1].replace('August 1, 2026','August 1, 2025'),headings[2]])
++        self.assertTrue(all(e['source']['period_binding']['status']=='unresolved' for e in bad))
++
+     def test_equal_quarter_and_annual_values_still_use_their_own_columns(self):
+         _,entries=self.compile(['| 16 Weeks Ended | 52 Weeks Ended',
+             '| August 30, 2026 | August 31, 2025 | August 30, 2026 | August 31, 2025',
 diff --git a/test_quarterly_evidence.py b/test_quarterly_evidence.py
-index 55ae718..6a5fb5a 100644
+index 55ae718..5d4e5ee 100644
 --- a/test_quarterly_evidence.py
 +++ b/test_quarterly_evidence.py
 @@ -4,6 +4,7 @@ import contextlib
@@ -692,7 +790,33 @@ index 55ae718..6a5fb5a 100644
  import tempfile
  import unittest
  
-@@ -51,6 +52,69 @@ class QuarterParserTests(unittest.TestCase):
+@@ -37,6 +38,25 @@ class QuarterParserTests(unittest.TestCase):
+         text=text or release_sample()
+         return quarter_records(text,matches or anchors(text),'0000000001-26-000003')
+ 
++    def test_three_sequential_quarters_use_same_quarter_prior_year(self):
++        from equity_desk import release_lines
++        text=('Condensed Consolidated Statements of Operations\n(Unaudited)\n'
++              '(In millions, except per share amounts)\n'
++              '| Three Months Ended | Nine Months Ended |\n'
++              '| October 31, 2026 | August 1, 2026 | November 1, 2025 | October 31, 2026 | November 1, 2025 |\n'
++              'Net revenue | 3155.2 | 2739.3 | 2074.5 | 8312.3 | 5975.9 |\n'
++              'Net income per share — diluted | 0.75 | 0.33 | 2.20 | 1.14 | 2.61 |\n'
++              'Quarterly Revenue Trend (Unaudited)\n'
++              'Total Net Revenue | 3155.2 | 2739.3 | 2074.5 | 52 | 15 |\n')
++        rows=quarter_records(text,release_lines(text),'0000000001-26-000003')
++        self.assertEqual([rows[k]['value'] for k in QUARTER_IDS[:3]],['3155.2','2074.5','0.75'])
++        self.assertEqual(rows[QUARTER_IDS[1]]['column'],2)
++        for altered in (text.replace('November 1, 2025 | October 31, 2026','October 1, 2025 | October 31, 2026'),
++                        text.replace('Total Net Revenue | 3155.2','Total Net Revenue | 3155.3'),
++                        text.replace('Condensed Consolidated Statements','Adjusted Consolidated Statements')):
++            out=quarter_records(altered,release_lines(altered),'0000000001-26-000003')
++            self.assertTrue(all(r['value'] is None for r in out.values()))
++
+     def test_actual_mixed_duration_pattern_uses_quarter_not_annual(self):
+         rows=self.parse();a,b,eps,growth=(rows[k] for k in QUARTER_IDS)
+         self.assertEqual([a['value'],b['value'],eps['value']],['95723','86156','6.75'])
+@@ -51,6 +71,69 @@ class QuarterParserTests(unittest.TestCase):
          self.assertIn(25,[s['line'] for s in eps['period_evidence']])
          self.assertEqual([i['value'] for i in growth['inputs']],['95723','86156'])
  
@@ -763,10 +887,35 @@ index 55ae718..6a5fb5a 100644
          text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
          text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
 diff --git a/test_research_roles.py b/test_research_roles.py
-index ddd93ea..f83b4b8 100644
+index ddd93ea..54d4ad5 100644
 --- a/test_research_roles.py
 +++ b/test_research_roles.py
-@@ -135,6 +135,44 @@ class RoleTests(unittest.TestCase):
+@@ -12,7 +12,7 @@ from unittest.mock import patch
+ import equity_desk
+ from research_roles import (ADVISOR, ADVISOR_SCHEMA, CATALOGUE, FINANCIAL, MANAGER, OWNERS,
+                             PARTS, RESEARCH, ModelCalls, SourceBundle, StrategyManager,
+-                            check_claim, exhibit_mda_ranges, section_ranges)
++                            check_claim, exhibit_mda_ranges, section_ranges, remove_redundant_nonratio_calculation_ids)
+ from test_equity_desk import fixture
+ 
+ 
+@@ -116,6 +116,15 @@ def quarter_claim(packet):
+ 
+ 
+ class RoleTests(unittest.TestCase):
++    def test_only_redundant_cited_fact_ids_are_normalized(self):
++        sources={'fact:a':{'kind':'fact'}, 'quarter:a':{'kind':'quarter_fact'},
++                 'ratio:a':{'kind':'ratio'}, 'ratio:missing':{'kind':'missing'},
++                 'fact:uncited':{'kind':'fact'}}
++        claim={'evidence':[{'source_id':k} for k in ('fact:a','quarter:a','ratio:a','ratio:missing')],
++               'calculation_ids':['fact:a','quarter:a','ratio:a','ratio:missing','fact:uncited','unknown']}
++        self.assertEqual(remove_redundant_nonratio_calculation_ids(claim,sources),['fact:a','quarter:a'])
++        self.assertEqual(claim['calculation_ids'],['ratio:a','ratio:missing','fact:uncited','unknown'])
++
+     def setUp(self):
+         self.temp = tempfile.TemporaryDirectory()
+         self.folder = Path(self.temp.name)
+@@ -135,6 +144,44 @@ class RoleTests(unittest.TestCase):
          with self.assertRaises(ValueError):
              section_ranges('No recognizable section heading.', '7')
  
