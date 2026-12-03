@@ -1,4 +1,14 @@
-# Restart here — Checkpoint 4 (Dec 2, 2026)
+# Restart here — Checkpoint 4 (Dec 3, 2026)
+
+## Latest state — Kroger live run
+
+The Kroger Q3 earnings release is filed and the latest desk run passes. SEC EDGAR records 8-K accession `0001104659-26-134087` as accepted **Dec. 3, 2026 at 07:04:21 ET**. The 24-hour deadline is **Dec. 4 at 07:04:21 ET**. The filing index and Exhibit 99.1 are linked in the report package. The run started **Dec. 3 at 10:33:46.460 ET**, before the first post-filing market close.
+
+Run `WEEK_7/fresh-readme-check/runs/live/KR_2026-12-03_10-33-46_460344-0500_fa2c4db9f6` finished `PASSED` / desk `completed`; Manager findings are empty; the independent Verifier marks all **23 of 23** numeric annotations correct; both code and semantic checks passed; and the worksheet view was generated. The report and worksheet are drafts for team review, not a team-approved client recommendation. The Advisor selected Hold based on comparable-quarter revenue growth of 2.997726%; the worksheet's $66.94/share is a user input with no saved dated close receipt, and annual owner cash flow, per-share value, and release-versus-price view are unavailable. Do not describe $66.94 as a verified market close or claim the view is supported by valuation.
+
+Code changes and 65 focused offline tests were run in the fresh Python 3.12 clone of team commit `aa200e5`. This clone's full Kroger command passed using the user's local key. It was run by the assistant, not by a teammate; the required teammate README demonstration remains pending. The shared team repository remains read-only to the user. Push the passing report/worksheet and this handoff to the user's own branch `checkpoint4-progress-20261201` before the 24-hour deadline, then record the actual report commit time, push time, and permalink here. Do not include `.env`, LSEG raw exports, or API output secrets.
+
+Remaining team actions: agree or revise the provisional client view; complete two independent human hand audits and sign them; each member writes their own contribution paragraph; have a teammate run the README from their own clean clone/key; review the updated spin-off registry and its still-incomplete real-data ranking comparison; team owner integrates accepted patches in the team repo and submits its permalink to Brightspace. See `WEEK_7/CHECKPOINT_4_PRODUCT_MANUAL_REVISED_DRAFT.md` and `WEEK_7/KR_LIVE_REPORT_DECISION_LOG.md`.
 
 No new passing live report has been committed. The latest Copart run `CPRT_2026-12-01_18-30-37_551726-0500_267be891c6` ended NEEDS_REVIEW with 34 unresolved numerical claims. Copart's 24-hour window expired Dec 2 at 06:30:40 ET. MRVL run `MRVL_2026-12-01_18-27-13_475810-0500_b2cc436872` failed after the Research Analyst response reached the model output limit; 61 numerical claims unresolved. MRVL earnings 8-K 0001104659-26-133339 was accepted Dec 1 at 16:06:11 ET; deadline Dec 2 at 16:06:11 ET. It has not produced a verified report or worksheet. A 10-Q accepted at 16:15:04 ET was used, so retain the actual as-of time. Do not claim a live report passed or a pre-filing decision.
 
