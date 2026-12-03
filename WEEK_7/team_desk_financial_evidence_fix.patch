@@ -1,0 +1,1387 @@
+diff --git a/equity_desk.py b/equity_desk.py
+index 034e4d9..6933b1e 100644
+--- a/equity_desk.py
++++ b/equity_desk.py
+@@ -353,6 +353,13 @@ def release_lines(text):
+             if re.search(r'\b(total|consolidated)\b', line, re.I):
+                 score += 20
+             if key == 'diluted_eps':
++                # Never prefer an explicitly adjusted row over an available
++                # GAAP row merely because of nearby table labels.
++                normalized=line.translate(str.maketrans({'\u2010':'-','\u2011':'-','\u2013':'-','\u2014':'-'}))
++                if re.search(r'\b(?:adjusted|non[ -]?gaap)\b',normalized,re.I):
++                    score -= 100
++                elif re.search(r'\bGAAP\b',normalized,re.I):
++                    score += 30
+                 # A consolidated EPS table may put "TOTAL" below "Assuming dilution".
+                 if re.search(r'\bTOTAL\b', ' '.join(lines[i:i+5]), re.I):
+                     score += 25
+@@ -374,6 +381,10 @@ def release_lines(text):
+                                     and len(s) < 400][-6:],
+                                 'context': lines[max(0, i-5):min(len(lines), i+5)]})
+     for key, candidates in matches.items():
++        if key == 'diluted_eps':
++            candidates = [c for c in candidates if not re.search(
++                r'\b(?:adjusted|non[ -]?gaap)\b',c['text'].translate(str.maketrans(
++                    {'\u2010':'-','\u2011':'-','\u2013':'-','\u2014':'-'})),re.I)]
+         # Earliest source line breaks equal scores; never fabricate a value.
+         matches[key] = [max(candidates, key=lambda c: (c['score'], -c['line']))] if candidates else []
+     return matches
+diff --git a/integrated_desk/parts.py b/integrated_desk/parts.py
+index c15f251..469bb2c 100644
+--- a/integrated_desk/parts.py
++++ b/integrated_desk/parts.py
+@@ -90,7 +90,7 @@ def import_team(root,source,shared,ticker):
+  source=Path(source).resolve();status=json.loads((source/'run_status.json').read_text())
+  if status['status']!='passed' or not status.get('semantic_completed'):raise ValueError('Saved team run is not a completed passing verification')
+  folder=Path(root)/'team';folder.mkdir(exist_ok=True)
+- for name in ['report.md','facts.json','verification_facts.json','quarterly_facts.json','companyfacts_raw.json','peers.json']+[p.name for p in source.glob('*.txt')]+[p.name for p in source.glob('peer_*_companyfacts_raw.json')]:
++ for name in ['report.md','facts.json','verification_facts.json','quarterly_facts.json','companyfacts_raw.json','selected_filings.json','run.json','peers.json']+[p.name for p in source.glob('*.txt')]+[p.name for p in source.glob('peer_*_companyfacts_raw.json')]:
+   if (source/name).is_file():shutil.copyfile(source/name,folder/name)
+  # Resolve metadata only, not filings or models. Verify-only runs retain their
+  # source_run pointer, so their originating ticker can be checked explicitly.
+diff --git a/integrated_desk/worksheet.py b/integrated_desk/worksheet.py
+index 00bc2d3..249aaeb 100644
+--- a/integrated_desk/worksheet.py
++++ b/integrated_desk/worksheet.py
+@@ -1,5 +1,6 @@
+ """Pipeline consumer: read saved team files only. No network, model, or SEC client."""
+ import json
++from datetime import date, datetime
+ from decimal import Decimal
+ from pathlib import Path
+ from .storage import put
+@@ -39,14 +40,55 @@ def compute(team,rules,spinoff):
+  # fetches additional filings or treats a configured method input as a fact.
+  for name in ('insider_purchases','median_daily_dollar_volume','per_share_value','release_view'):
+   result['unavailable'][name]='Required reviewed inputs are not present in the saved team output.'
++ result['unavailable']['per_share_value']='Requires a recent same-issuer 10-Q accepted before the run, positive basic shares, an explicit zero issued-preferred fact, annual cash-flow operands, and a non-spinoff case.'
++ result['unavailable']['release_view']='Requires the supported per-share calculation and a positive user-supplied reference price; the desk does not verify that price date.'
+  aux=json.loads((team/'verification_facts.json').read_text()) if (team/'verification_facts.json').exists() else {}
+- price=aux.get('user_price')
++ price=aux.get('user_price');valid_price=None
+  if price is not None:
+   value=Decimal(str(price))
+   if value.is_finite() and value>0:
++   valid_price=value
+    result['inputs']['user_price_USD_per_share']=str(value);result['sources']['user_price_USD_per_share']={'kind':'user_input','file':'team/verification_facts.json','unit':'USD/share'}
+- else:result['unavailable']['market_close']='No saved closing price and trading date. A user-supplied price is not relabeled as a market close.'
+- result['limitations']='Saved-input worksheet only. Missing separation, ownership and liquidity evidence is not estimated. Cash-flow capitalization is not equity value or a recommendation.'
++ result['unavailable']['market_close']='No saved dated market-close receipt in this worksheet. A user-supplied price is not relabeled as a market close.'
++ # Only produce the limited comparison when the selected 10-Q itself supplies
++ # both the period-end share count and an explicit zero issued-preferred count.
++ # A user input is a reference price; it is never relabeled as a market close.
++ selected=team/'selected_filings.json'
++ if mode=='annual' and spinoff is None and selected.exists() and (team/'companyfacts_raw.json').exists() and (team/'run.json').exists() and (team/'company.json').exists():
++  filings=json.loads(selected.read_text());q=filings.get('10-Q',{});acc=q.get('accessionNumber');end=q.get('reportDate')
++  raw=json.loads((team/'companyfacts_raw.json').read_text());gaap=raw.get('facts',{}).get('us-gaap',{})
++  run=json.loads((team/'run.json').read_text());identity=json.loads((team/'company.json').read_text())
++  eligible=False
++  try:
++   run_at=datetime.fromisoformat(run['run_time'].replace('Z','+00:00'));accepted=datetime.fromisoformat(q['acceptanceDateTime'].replace('Z','+00:00'))
++   period_end=date.fromisoformat(end);annual_end=date.fromisoformat(facts['current_period']['end'])
++   eligible=(run_at.utcoffset() is not None and accepted.utcoffset() is not None and accepted<=run_at and
++             0<=(run_at.date()-period_end).days<=150 and annual_end<=period_end and
++             int(raw['cik'])==int(identity['cik']))
++  except (KeyError,TypeError,ValueError,OverflowError):pass
++  def instant(tag):
++   rows=[r for r in gaap.get(tag,{}).get('units',{}).get('shares',[]) if r.get('accn')==acc and r.get('end')==end and not r.get('start') and r.get('form') in ('10-Q','10-Q/A')]
++   vals={str(r['val']) for r in rows if r.get('val') is not None}
++   return Decimal(next(iter(vals))) if len(vals)==1 else None
++  shares=instant('CommonStockSharesOutstanding');preferred=instant('PreferredStockSharesIssued')
++  if eligible and acc and end and shares is not None and shares>0 and preferred==0:
++   for name,value,tag in [('common_shares',shares,'CommonStockSharesOutstanding'),('preferred_shares_issued',preferred,'PreferredStockSharesIssued')]:
++    result['inputs'][name]=str(value);result['sources'][name]={'file':'team/companyfacts_raw.json','tag':'us-gaap:'+tag,'accession':acc,'start':None,'end':end,'unit':'shares'}
++   if all(k+'_cash_flow_capitalization' in result['calculations'] for k in ('low','mid')):
++    for key in ('low','mid'):
++     total=Decimal(result['calculations'][key+'_cash_flow_capitalization']['value']);v=total/shares
++     result['calculations'][key+'_value_per_share']={'value':str(v),'unit':'USD/share','arithmetic':f'{total} / {shares} = {v}', 'inputs':[key+'_cash_flow_capitalization','common_shares']}
++    result['unavailable'].pop('per_share_value',None)
++    if valid_price is not None:
++     low=Decimal(result['calculations']['low_value_per_share']['value']);reference=valid_price;discount=Decimal(str(rules['minimum_discount']))
++     if not 0<=discount<1:raise ValueError('Minimum discount must be between zero and one')
++     threshold=low*(1-discount)
++     result['calculations']['entry_threshold']={'value':str(threshold),'unit':'USD/share','arithmetic':f'{low} * (1 - {discount}) = {threshold}','inputs':['low_value_per_share','minimum_discount'], 'method_source':'inputs/worksheet_rules.json'}
++     result['view']={'status':'provisional','comparison':'less' if low<reference else 'more' if low>reference else 'equal',
++                     'entry_threshold_met':reference<=threshold,'reference':'user-supplied price; date and market source not verified by desk',
++                     'share_date':end,'share_filing':acc,'annual_end':facts['current_period']['end']}
++     result['unavailable'].pop('release_view',None)
++ result['limitations']='Saved-input worksheet only. Missing separation, ownership and liquidity evidence is not estimated. The illustrative method treats net income plus depreciation less capex as a post-interest common-equity proxy; this assumption requires review. It omits working-capital changes, net borrowing, dilution, noncontrolling interests, growth and other adjustments. The share count is basic, not diluted. Cash is not added and debt is not deducted a second time under this method. It is not a full valuation, forecast, or recommendation.'
+  return result
+ 
+ def render(data):
+@@ -65,6 +107,15 @@ def render(data):
+   else:lines.append(f"- {name}: {value} {s['unit']} [source: {s['file']}; {s['tag']}; accession={s['accession']}; start={s.get('start')}; end={s['end']}]")
+  lines+=['','### Python calculations','']
+  for name,row in data['calculations'].items():lines.append(f"- {name}: {row['arithmetic']} {row['unit']}")
++ if 'view' in data:
++  view=data['view'];comparison={'less':'less than','more':'greater than','equal':'equal to'}[view['comparison']]
++  lines+=['','### Provisional worksheet view','',
++    f"The low-case value is {comparison} the user-supplied reference price. "
++    f"The stated entry threshold is {'met' if view['entry_threshold_met'] else 'not met'}. "
++    'This is a conditional method comparison, not a forecast or a trading recommendation. '
++    f"Annual inputs end {view['annual_end']}; basic shares are dated {view['share_date']} "
++    f"and come from filing {view['share_filing']}. "
++    'The desk has not independently verified the reference price date or market source.']
+  lines+=['','### Unavailable inputs','']+[f'- {name}: unavailable — {reason}' for name,reason in data['unavailable'].items()]
+  lines+=['',data['limitations']]
+  return '\n'.join(lines)+'\n'
+diff --git a/period_binding.py b/period_binding.py
+index e2e87c2..a033a1e 100644
+--- a/period_binding.py
++++ b/period_binding.py
+@@ -9,7 +9,7 @@ import re
+ from quote_matching import paired_year_sentences
+ 
+ TOKEN=re.compile(r'(?<!\w)[-−]?\$?\d[\d,]*(?:\.\d+)?%?')
+-DATE=re.compile(r'\b(?:[A-Z][a-z]+\s+\d{1,2},\s+\d{4}|\d{4}-\d{2}-\d{2})\b')
++DATE=re.compile(r'\b(?:[A-Z][a-z]+\s+\d{1,2},\s+\d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{2,4})\b')
+ YEAR=re.compile(r'\b(?:19|20)\d{2}\b')
+ WORDS={'three':3,'six':6,'nine':9,'twelve':12,'thirteen':13,'fourteen':14,'sixteen':16,'seventeen':17}
+ DURATION=re.compile(r'\b(\d+|'+ '|'.join(WORDS)+r')[\s-]+(weeks?|months?)(?:\s+ended)?\b',re.I)
+@@ -28,7 +28,7 @@ def token_amount(match,text):
+ 
+ 
+ def date_value(text):
+-    for fmt in ('%B %d, %Y','%b %d, %Y','%Y-%m-%d'):
++    for fmt in ('%B %d, %Y','%b %d, %Y','%Y-%m-%d','%m/%d/%Y','%m/%d/%y'):
+         try:return datetime.strptime(text,fmt).date()
+         except ValueError:pass
+     raise ValueError('Unrecognized date')
+@@ -81,6 +81,27 @@ class PeriodResolver:
+         for document,lines in self.lines.items():
+             mappings={}
+             for index,line in enumerate(lines):
++                # Explicit month/day shared by a series of fiscal-year labels.
++                # Only accept a self-contained heading, not ordinary prose.
++                header=re.fullmatch(r'\s*Comparison\s+of\s+Fiscal\s+Years\s+ended\s+'
++                    r'([A-Za-z]+)\s+(\d{1,2}),\s*((?:19|20)\d{2}(?:\s*,?\s*(?:and\s+)?(?:19|20)\d{2})+)\s*',line,re.I)
++                if header:
++                    for label in YEAR.findall(header[3])[:1]:
++                        try: end=date_value(f'{header[1]} {header[2]}, {label}')
++                        except ValueError: continue
++                        entry=period(end);entry['evidence']=[index+1]
++                        mappings.setdefault(label,[]).append(entry)
++                # Some annual filings explicitly define each fiscal label next
++                # to its own actual end date. Never extrapolate a date to other years.
++                declared=re.search(r'periods\s+presented\s+in\s+our\s+financial\s+statements\s+are\s+the\s+fiscal\s+years\s+ended\s+([^.;]+)',line,re.I)
++                if declared:
++                    pairs=list(re.finditer(r'('+DATE.pattern+r')\s*\(\s*[“"\']?((?:19|20)\d{2})[”"\']?\s*\)',declared[1]))
++                    if len(pairs)>=2 and len({m[2] for m in pairs})==len(pairs):
++                        for pair in pairs:
++                            try: end=date_value(pair[1])
++                            except ValueError: continue
++                            entry=period(end);entry['evidence']=[index+1]
++                            mappings.setdefault(pair[2],[]).append(entry)
+                 match=re.search(r'References\s+to\s+(.+?)\s+relate\s+to\s+(?:the\s+)?(?:(\d+)[- ]week\s+)?fiscal\s+years?\s+ended\s+(.+?)(?:\.|$)',line,re.I)
+                 if not match:continue
+                 labels=YEAR.findall(match[1]);dates=DATE.findall(match[3])
+@@ -140,6 +161,38 @@ class PeriodResolver:
+             text=lines[index]
+             if '|' not in text:continue
+             cells=[c.strip() for c in text.split('|') if c.strip()]
++            if (len(cells)==3 and all(DATE.fullmatch(c) for c in cells[:2])
++                    and re.fullmatch(r'(?:percentage|%)\s*change',cells[2],re.I)):
++                if count!=3 or column>=2:
++                    return unresolved('Change column has no standalone period.','table')
++                earlier=next((j for j in range(index-1,max(-1,index-4),-1)
++                              if lines[j].replace('|','').strip()),None)
++                if earlier is None or not re.search(r'\bfirst\s+quarter\s+ended\b',lines[earlier],re.I):
++                    return unresolved('Dates lack an explicit first-quarter heading.','table')
++                dates=[date_value(c) for c in cells[:2]]
++                if not 350<=(dates[0]-dates[1]).days<=380:
++                    return unresolved('Dates do not identify comparable fiscal quarters.','table')
++                return {'status':'resolved','method':'table',**period(dates[column]),
++                        'column':column,'number_span':list(span),'evidence':[earlier+1,index+1]}
++            # A common income statement uses one shared month/day heading and
++            # two year columns followed by a percentage-change column. The
++            # percentage is not a third reporting period.
++            if (len(cells)==3 and all(YEAR.fullmatch(c) for c in cells[:2])
++                    and re.fullmatch(r'%\s*change',cells[2],re.I)):
++                if count!=3 or column>=2:
++                    return unresolved('Percentage change column has no standalone period.','table')
++                heading=None
++                for j in range(index-1,max(-1,index-4),-1):
++                    heading=re.search(r'three\s+months\s+ended\s+([A-Za-z]+)\s+(\d{1,2})\s*,?',lines[j],re.I)
++                    if heading: break
++                    if lines[j].replace('|','').strip(): break
++                if not heading:
++                    return unresolved('Year columns have no shared quarter-end month and day.','table')
++                dates=[date_value(f'{heading[1]} {heading[2]}, {year}') for year in cells[:2]]
++                if not 350 <= (dates[0]-dates[1]).days <= 380:
++                    return unresolved('Year columns are not comparable prior-year periods.','table')
++                return {'status':'resolved','method':'table',**period(dates[column],3,'month'),
++                        'column':column,'number_span':list(span),'evidence':[j+1,index+1]}
+             if any(re.fullmatch(r'(?:current|prior|previous|comparative|latest)(?:\s+(?:year|period|quarter))?',c,re.I) for c in cells):
+                 return unresolved('Relative period labels do not establish absolute dates.','table')
+             full=[DATE.fullmatch(c) for c in cells]
+@@ -201,6 +254,11 @@ class PeriodResolver:
+             elif len(durations)==count:n,unit=durations[column]
+             elif len(durations)>1 and count==2*len(durations) and all(dates[i:i+2]==dates[:2] for i in range(0,count,2)):
+                 n,unit=durations[column//2]
++            elif (count==5 and len(durations)==2 and durations==[(3,'month'),(9,'month')]
++                  and dates[0]>dates[1]>dates[2] and 350 <= (dates[0]-dates[2]).days <= 380
++                  and dates[3]==dates[0] and dates[4]==dates[2]):
++                # Three sequential quarter columns followed by current/prior YTD.
++                n,unit=durations[0 if column<3 else 1]
+             elif durations or len(set(dates))!=len(dates):
+                 return unresolved('Repeated/mixed date columns lack an unambiguous duration mapping.','table')
+             result=period(dates[column],n,unit)
+@@ -228,6 +286,22 @@ class PeriodResolver:
+     def text_period(self,document,line,token,text=None):
+         original_text=text is None
+         text=self.line(document,line) if text is None else text
++        # Explicit ordered percentages and ordered fiscal years, tied by the
++        # word "respectively"; never infer a missing fiscal-year calendar.
++        paired=re.compile(r'(?P<values>\d+(?:\.\d+)?\s*%(?:\s*,\s*(?:and\s+)?\d+(?:\.\d+)?\s*%)+)'
++            r'[^.%;]{0,220}?\bduring\s+fiscal\s+(?P<years>(?:19|20)\d{2}(?:\s*,\s*(?:and\s+)?(?:19|20)\d{2})+)'
++            r'\s*,?\s*respectively\b',re.I)
++        for item in paired.finditer(text):
++            vals=list(TOKEN.finditer(text,item.start('values'),item.end('values')))
++            yrs=list(YEAR.finditer(text,item.start('years'),item.end('years')))
++            if len(vals)!=len(yrs):continue
++            for position,year in enumerate(yrs):
++                if token.span() not in (vals[position].span(),year.span()):continue
++                entry=self.calendars.get(document,{}).get(year[0])
++                if not entry:return unresolved('Paired fiscal year lacks an explicit fiscal calendar.','paired percentages')
++                return {'status':'resolved','method':'paired percentages',
++                        **{k:v for k,v in entry.items() if k!='evidence'},
++                        'number_span':list(token.span()),'evidence':sorted(set([line]+entry['evidence']))}
+         for paired in paired_year_sentences(text):
+             for name in ('shares','price','total'):
+                 for index in (1,2):
+diff --git a/quarterly_evidence.py b/quarterly_evidence.py
+index 37b7b03..b85bd50 100644
+--- a/quarterly_evidence.py
++++ b/quarterly_evidence.py
+@@ -5,8 +5,8 @@ supported. Missing or ambiguous evidence stays unavailable; annual facts are not
+ inputs. Monetary values retain the table's scale, without model conversions.
+ """
+ from copy import deepcopy
+-from datetime import datetime, timedelta
+-from decimal import Decimal, InvalidOperation
++from datetime import date, datetime, timedelta
++from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+ import re
+ 
+ from desk_verifier import arithmetic, numeric
+@@ -17,18 +17,87 @@ WORDS = {'three':3, 'six':6, 'nine':9, 'twelve':12, 'thirteen':13,
+          'fourteen':14, 'sixteen':16, 'seventeen':17, 'fifty-two':52, 'fifty-three':53}
+ DURATION = re.compile(r'\b(\d+|'+ '|'.join(WORDS)+r')\s+(weeks?|months?)\s+ended\b',re.I)
+ DATES = re.compile(r'\b[A-Za-z]+\s+\d{1,2},\s+\d{4}\b')
+-STATEMENT = re.compile(r'consolidated\s+statements?\s+of\s+(?:income|operations|earnings)',re.I)
++STATEMENT = re.compile(r'consolidated\s+(?:statements?\s+of\s+(?:income|operations|earnings)|income\s+statements?)',re.I)
+ 
+ 
+ def values(line):
++    line=re.sub(r'\(\s*(\$?\s*\d[\d,]*(?:\.\d+)?)\s*\|\s*\)',r'(\1)',line)
+     result=[]
+     for cell in line.split('|')[1:]:
+         cell=cell.strip().replace('$','').replace(',','').replace('−','-').strip()
+-        if re.fullmatch(r'\(?-?\d+(?:\.\d+)?\)?',cell):
++        if re.fullmatch(r'(?:-?\d+(?:\.\d+)?|\(\d+(?:\.\d+)?\))',cell):
+             result.append(Decimal('-'+cell[1:-1] if cell.startswith('(') and cell.endswith(')') else cell))
+     return result
+ 
+ 
++def slash_quarter(lines, revenue_anchors, eps_anchors, accession):
++    """Parse an explicit first-quarter income statement with two dated columns."""
++    headings=[i for i,s in enumerate(lines) if STATEMENT.search(s) and
++              not re.search(r'non.?gaap|adjusted|pro\s+forma',s,re.I)]
++    candidates=[]
++    for start in headings:
++        stop=next((i for i in range(start+1,len(lines)) if re.search(
++            r'consolidated\s+(?:balance\s+sheets?|statements?|income\s+statement)|non.?gaap|reconciliation|^\s*weighted\s+average\s+shares',lines[i],re.I)),len(lines))
++        found=[i for i in range(start+1,stop) if re.match(r'^\s*total\s+revenues?\s*\|',lines[i],re.I)]
++        for i in found:
++            candidates.append((start,stop,i))
++    if len(candidates)!=1:raise ValueError('No unique GAAP income-statement total revenue row.')
++    start,stop,revenue_line=candidates[0]
++    header=lines[start:revenue_line]
++    unit=[start+i for i,s in enumerate(header) if re.search(r'in\s+thousands,?\s+except.*per\s+share',s,re.I)]
++    quarter=[start+i for i,s in enumerate(header) if re.search(r'first\s+quarter\s+ended',s,re.I)]
++    date_heads=[]
++    for i,s in enumerate(header):
++        cells=[v.strip() for v in s.split('|') if v.strip()]
++        if len(cells)==3 and all(re.fullmatch(r'\d{1,2}/\d{1,2}/\d{2,4}',v) for v in cells[:2]) and re.fullmatch(r'(?:percentage|%)\s*change',cells[2],re.I):
++            date_heads.append((start+i,cells[:2]))
++    if len(unit)!=1 or len(quarter)!=1 or len(date_heads)!=1 or re.search(r'adjusted|non.?gaap|pro\s+forma',' '.join(header),re.I):
++        raise ValueError('Quarter statement, scale, or date headings are ambiguous.')
++    date_line,labels=date_heads[0]
++    def parse_date(s):
++        return datetime.strptime(s,'%m/%d/%Y' if len(s.split('/')[-1])==4 else '%m/%d/%y').date()
++    current,prior=map(parse_date,labels)
++    if not 350<=(current-prior).days<=380:raise ValueError('Quarter dates are not comparable prior-year periods.')
++    eps_rows=[i for i in range(revenue_line+1,stop) if re.match(
++        r'^\s*earnings\s*\(loss\)\s*per\s*share\s*[–-]\s*diluted\s*:',lines[i],re.I)]
++    if len(eps_rows)!=1:raise ValueError('No unique GAAP diluted EPS row in the same statement.')
++    rev,eps=values(lines[revenue_line]),values(lines[eps_rows[0]])
++    if len(rev)!=3 or len(eps)!=3 or rev[1]<=0:raise ValueError('Statement columns are incomplete.')
++    # The statement rounds its change to the nearest whole percentage point.
++    if abs((rev[0]/rev[1]-1)*100-rev[2])>Decimal('0.51'):
++        raise ValueError('Revenue percentage does not reconcile with statement amounts.')
++    if not any(not re.search(r'non[\s\-\u2010\u2011\u2013\u2014]?gaap|adjusted',lines[i],re.I) and
++               re.search(r'\bGAAP\s+earnings\s+per\s+diluted\s+share\s+were\s+\$\s*'+re.escape(str(eps[0]))+r'(?![\d.])',lines[i],re.I)
++               for i in eps_anchors):
++        raise ValueError('GAAP diluted EPS is not confirmed by the saved anchor.')
++    # Require the saved narrative anchor to reconcile with the table after
++    # converting its displayed USD thousands to its stated rounded millions.
++    anchored=False
++    for i in revenue_anchors:
++        if re.search(r'adjusted|non.?gaap|pro\s+forma',lines[i],re.I):continue
++        m=re.search(r'total\s+revenue\s+(?:was|were|of)\s+\$\s*(\d+(?:\.\d+)?)\s+million\b',lines[i],re.I)
++        if not m:continue
++        places=len(m[1].split('.')[1]) if '.' in m[1] else 0
++        quantum=Decimal(1).scaleb(-places)
++        anchored|=(rev[0]/1000).quantize(quantum,rounding=ROUND_HALF_UP)==Decimal(m[1])
++    if not anchored:raise ValueError('Statement revenue does not reconcile with the saved narrative anchor.')
++    def loc(i):return {'kind':'line','document':'earnings_release_99_1','line':i+1,'quote':lines[i],'filing':accession}
++    evidence=[loc(i) for i in (start,unit[0],quarter[0],date_line)]
++    def rec(key,value,row,end,col,units):
++        return {'source_id':key,'kind':'quarter_fact','value':numeric(value),
++            **{k:v for k,v in loc(row).items() if k!='kind'},'period_start':None,
++            'period_end':end.isoformat(),'duration':None,'start_basis':'First-quarter end date as stated; start not inferred.',
++            'unit':units,'column':col,'period_evidence':deepcopy(evidence),
++            'basis':'GAAP as reported; not adjusted.'+(' Unaudited.' if any(re.search(r'unaudited',s,re.I) for s in header) else '')}
++    a=rec(QUARTER_IDS[0],rev[0],revenue_line,current,0,'USD thousands')
++    b=rec(QUARTER_IDS[1],rev[1],revenue_line,prior,1,'USD thousands')
++    e=rec(QUARTER_IDS[2],eps[0],eps_rows[0],current,0,'USD/share')
++    value,calc=arithmetic('(a / b - 1) * 100',[{'name':'a','value':a['value']},{'name':'b','value':b['value']}])
++    g={'source_id':QUARTER_IDS[3],'kind':'ratio','value':value,'quote':'Comparable prior-year quarter revenue growth: '+calc,
++       'arithmetic':calc,'inputs':[deepcopy(a),deepcopy(b)],'period_end':current.isoformat()}
++    return {r['source_id']:r for r in (a,b,e,g)}
++
++
+ def date_value(text):
+     for pattern in ('%B %d, %Y','%b %d, %Y'):
+         try: return datetime.strptime(text,pattern).date()
+@@ -36,6 +105,120 @@ def date_value(text):
+     raise ValueError('Unrecognized explicit quarter date.')
+ 
+ 
++def shared_month_quarter(lines, revenue_line, eps_anchors, accession):
++    """Read a two-year income table with a shared month/day and % change column.
++
++    This intentionally supports only an unambiguous, anchored GAAP layout.
++    The original narrative must independently state the current quarter end and
++    diluted EPS. No filing text is changed or inferred from a different period.
++    """
++    statement = max((i for i in range(revenue_line) if STATEMENT.search(lines[i])), default=-1)
++    if (statement < 0 or revenue_line-statement>30 or
++            re.search(r'adjusted|non.?gaap|pro\s+forma|supplemental',
++                      ' '.join(lines[max(0,statement-1):revenue_line]), re.I)):
++        raise ValueError('No unadjusted consolidated income statement.')
++    headers = lines[statement:revenue_line]
++    unit = [statement+i for i,s in enumerate(headers) if re.search(r'in\s+thousands.*except\s+per\s+share',s,re.I)]
++    periods = [(statement+i,re.search(r'three\s+months\s+ended\s+([A-Za-z]+)\s+(\d{1,2})',s,re.I))
++               for i,s in enumerate(headers)]
++    periods = [(i,m) for i,m in periods if m]
++    years = []
++    for i,s in enumerate(headers):
++        cells=[cell.strip() for cell in s.split('|') if cell.strip()]
++        if len(cells)==3 and all(re.fullmatch(r'20\d{2}',cell) for cell in cells[:2]) and re.fullmatch(r'%\s*change',cells[2],re.I):
++            years.append((statement+i,cells[:2]))
++    if len(unit)!=1 or len(periods)!=1 or len(years)!=1 or len(years[0][1])!=2:
++        raise ValueError('Shared-date quarter headers or units are ambiguous.')
++    period_line, match = periods[0]; year_line, yy = years[0]
++    current=date_value(f'{match[1]} {match[2]}, {yy[0]}')
++    prior=date_value(f'{match[1]} {match[2]}, {yy[1]}')
++    if not 350 <= (current-prior).days <= 380:
++        raise ValueError('Shared-date columns are not comparable prior-year quarters.')
++    narrative=[i for i in eps_anchors if re.search(
++        rf'three\s+months\s+ended\s+{re.escape(match[1])}\s+{match[2]},\s*{yy[0]}',lines[i],re.I)]
++    if len(narrative)!=1: raise ValueError('Quarter end is not independently stated in the anchored release narrative.')
++    if re.search(r'adjusted|non.?gaap|pro\s+forma',lines[narrative[0]],re.I):
++        raise ValueError('GAAP EPS anchor is mixed with adjusted or pro forma results.')
++    stop=next((i for i in range(revenue_line+1,len(lines)) if re.search(
++        r'consolidated\s+(?:balance\s+sheets?|statements?)|non.?gaap|pro\s+forma|reconciliation',lines[i],re.I)),len(lines))
++    if any(re.match(r'^\s*(?:total|net|other)\s+revenues?\s*\|',s,re.I) for s in lines[statement:stop]):
++        raise ValueError('A separate revenue row makes the alternate label ambiguous.')
++    eps_lines=[i for i in range(revenue_line+1,stop) if re.match(
++        r'^\s*diluted\s+net\s+(?:income|earnings)\s+per\s+(?:common\s+)?share\s*\|',lines[i],re.I)]
++    if len(eps_lines)!=1: raise ValueError('No unique GAAP diluted EPS row.')
++    eps_line=eps_lines[0]
++    revenue, eps = values(lines[revenue_line]), values(lines[eps_line])
++    if len(revenue)!=3 or len(eps) not in (2,3) or revenue[1]<=0:
++        raise ValueError('Expected two values and one change column.')
++    if abs((revenue[0]/revenue[1]-1)*100-revenue[2])>Decimal('0.11'):
++        raise ValueError('Revenue change column does not reconcile to its amounts.')
++    quoted=re.search(r'diluted\s+earnings\s+per\s+share.*?\$\s*(\d+(?:\.\d+)?)\s+compared\s+to\s+\$\s*(\d+(?:\.\d+)?)',lines[narrative[0]],re.I)
++    if not quoted or [Decimal(quoted[1]),Decimal(quoted[2])] != eps[:2]:
++        raise ValueError('Diluted EPS does not reconcile with the anchored GAAP narrative.')
++    def loc(i):
++        return {'kind':'line','document':'earnings_release_99_1','line':i+1,'quote':lines[i],'filing':accession}
++    evidence=[loc(i) for i in (statement,unit[0],period_line,year_line,narrative[0])]
++    def record(key, val, idx, period, column, measurement):
++        return {'source_id':key,'kind':'quarter_fact','value':numeric(val),
++                **{k:v for k,v in loc(idx).items() if k!='kind'},'period_start':None,
++                'period_end':period.isoformat(),'duration':'3 months',
++                'start_basis':'Start date not stated; retain the explicit duration and end date.',
++                'unit':measurement,'column':column,'period_evidence':deepcopy(evidence),
++                'basis':'GAAP as reported; not adjusted.' +
++                        (' Unaudited.' if any(re.search(r'unaudited',s,re.I) for s in headers) else '')}
++    a=record(QUARTER_IDS[0],revenue[0],revenue_line,current,0,'USD thousands')
++    b=record(QUARTER_IDS[1],revenue[1],revenue_line,prior,1,'USD thousands')
++    e=record(QUARTER_IDS[2],eps[0],eps_line,current,0,'USD/share')
++    val,calc=arithmetic('(a / b - 1) * 100',[{'name':'a','value':a['value']},{'name':'b','value':b['value']}])
++    g={'source_id':QUARTER_IDS[3],'kind':'ratio','value':val,'quote':'Comparable prior-year quarter revenue growth: '+calc,
++       'arithmetic':calc,'inputs':[deepcopy(a),deepcopy(b)],'period_end':current.isoformat()}
++    return {r['source_id']:r for r in (a,b,e,g)}
++
++
++def sequential_quarters(lines, anchors, accession):
++    """GAAP table with current, previous and prior-year quarters and two YTD columns."""
++    starts=[i for i,line in enumerate(lines) if STATEMENT.search(line) and not re.search(r'non.?gaap|adjusted|pro\s+forma',line,re.I)]
++    choices=[]
++    for start in starts:
++        block=lines[start:start+12]
++        for j,line in enumerate(block):
++            if re.match(r'^\s*net\s+revenue\s*\|',line,re.I): choices.append((start,start+j))
++    if len(choices)!=1: raise ValueError('No unique GAAP statement net revenue.')
++    start,row=choices[0]; head=lines[start:row]
++    if re.search(r'non.?gaap|adjusted|pro\s+forma',' '.join(head),re.I): raise ValueError('Adjusted header.')
++    units=[start+i for i,x in enumerate(head) if re.search(r'in\s+millions,?\s+except\s+per\s+share',x,re.I)]
++    groups=[start+i for i,x in enumerate(head) if re.search(r'three\s+months\s+ended',x,re.I) and re.search(r'nine\s+months\s+ended',x,re.I)]
++    dates=[(start+i,DATES.findall(x)) for i,x in enumerate(head) if len(DATES.findall(x))==5]
++    if len(units)!=1 or len(groups)!=1 or len(dates)!=1: raise ValueError('Ambiguous statement headers.')
++    date_line, raw=dates[0]; ds=[date_value(x) for x in raw]
++    if not (ds[0]>ds[1]>ds[2] and 350 <= (ds[0]-ds[2]).days <= 380 and ds[3]==ds[0] and ds[4]==ds[2]):
++        raise ValueError('Cannot distinguish sequential and comparable quarter columns.')
++    stop=next((i for i in range(row+1,len(lines)) if re.search(r'consolidated\s+(?:balance\s+sheets?|statements?)|non.?gaap|reconciliation',lines[i],re.I)),len(lines))
++    eps_rows=[i for i in range(row+1,stop) if re.match(r'^\s*net\s+income\s+per\s+share\s*[—–-]\s*diluted\s*\|',lines[i],re.I)]
++    if len(eps_rows)!=1: raise ValueError('No unique diluted GAAP EPS.')
++    rev=values(lines[row]);eps=values(lines[eps_rows[0]])
++    if len(rev)!=5 or len(eps)!=5 or rev[2]<=0: raise ValueError('Incomplete statement cells.')
++    # A separately saved revenue-trend anchor must match all three quarter amounts.
++    if not any(re.match(r'^\s*total\s+net\s+revenue\s*\|',lines[i],re.I) and values(lines[i])[:3]==rev[:3] for i in anchors):
++        raise ValueError('Revenue trend does not confirm statement columns.')
++    def loc(i):return {'kind':'line','document':'earnings_release_99_1','line':i+1,'quote':lines[i],'filing':accession}
++    ev=[loc(i) for i in (start,units[0],groups[0],date_line)]
++    def rec(key,value,index,col,unit):
++        return {'source_id':key,'kind':'quarter_fact','value':numeric(value),
++                **{k:v for k,v in loc(index).items() if k!='kind'},'period_start':None,
++                'period_end':ds[col].isoformat(),'duration':'3 months',
++                'start_basis':'Start date not stated; retain explicit duration and end date.',
++                'unit':unit,'column':col,'period_evidence':deepcopy(ev),
++                'basis':'GAAP as reported; not adjusted.'}
++    a=rec(QUARTER_IDS[0],rev[0],row,0,'USD millions')
++    b=rec(QUARTER_IDS[1],rev[2],row,2,'USD millions')
++    e=rec(QUARTER_IDS[2],eps[0],eps_rows[0],0,'USD/share')
++    val,calc=arithmetic('(a / b - 1) * 100',[{'name':'a','value':a['value']},{'name':'b','value':b['value']}])
++    g={'source_id':QUARTER_IDS[3],'kind':'ratio','value':val,'quote':'Comparable prior-year quarter revenue growth: '+calc,
++       'arithmetic':calc,'inputs':[deepcopy(a),deepcopy(b)],'period_end':ds[0].isoformat()}
++    return {r['source_id']:r for r in (a,b,e,g)}
++
++
+ def quarter_records(text, matches, accession, currency='USD'):
+     records={key:{'source_id':key,'kind':'missing','value':None,
+                   'quote':'Quarter evidence unavailable.'} for key in QUARTER_IDS}
+@@ -53,7 +236,17 @@ def quarter_records(text, matches, accession, currency='USD'):
+         anchors=[original_anchor(e) for e in matches.get('revenue',[])]
+         candidates={i for a in anchors for i in range(max(0,a-5),min(len(lines),a+6))
+                     if re.match(r'^\s*total\s+revenues?\s*\|',lines[i],re.I)}
+-        if len(candidates)!=1: raise ValueError('No unique total-revenue row beside the saved Step 6 anchor.')
++        if len(candidates)!=1:
++            alternative=[i for i in anchors if re.match(r'^\s*total\s+service\s+revenues?\s+and\s+vehicle\s+sales\s*\|',lines[i],re.I)]
++            if not candidates and len(alternative)==1:
++                eps_anchors=[original_anchor(e) for e in matches.get('diluted_eps',[])]
++                return shared_month_quarter(lines,alternative[0],eps_anchors,accession)
++            if not candidates:
++                eps_anchors=[original_anchor(e) for e in matches.get('diluted_eps',[])]
++                if any(re.match(r'^\s*total\s+net\s+revenue\s*\|',lines[i],re.I) for i in anchors):
++                    return sequential_quarters(lines,anchors,accession)
++                return slash_quarter(lines,anchors,eps_anchors,accession)
++            raise ValueError('No unique total-revenue row beside the saved Step 6 anchor.')
+         revenue_line=candidates.pop()
+         statement=max((i for i in range(revenue_line) if STATEMENT.search(lines[i])),default=-1)
+         if statement<0: raise ValueError('No identifiable consolidated income statement.')
+diff --git a/research_roles.py b/research_roles.py
+index 07d25b9..57bdf8a 100644
+--- a/research_roles.py
++++ b/research_roles.py
+@@ -11,6 +11,7 @@ from datetime import date
+ import json
+ import re
+ from quote_matching import quote_matches, direct_quote_matches
++from period_binding import quote_token_span
+ from quarterly_evidence import quarter_records, QUARTER_IDS
+ from repair_context import compact_repair_packet
+ 
+@@ -20,6 +21,7 @@ RESEARCH = 'Research Analyst'
+ FINANCIAL = 'Financial Analyst'
+ ADVISOR = 'Investment Advisor'
+ MANAGER = 'Strategy Manager'
++NUMBER_WORDS = re.compile(r'\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)\b', re.I)
+ PARTS = ['Overview', 'Market Positioning and Growth Outlook', 'Valuation Insights',
+          'Future Developments and Strategic Recommendations', 'Investment Recommendation']
+ OWNERS = {PARTS[0]: RESEARCH, PARTS[1]: RESEARCH, PARTS[2]: FINANCIAL,
+@@ -80,7 +82,7 @@ def section_ranges(text, item):
+     lines = text.splitlines()
+     headings = []
+     for i, line in enumerate(lines):
+-        match = re.match(r'^\W*item\s+(\d{1,2}[A-C]?)\b', line, re.I)
++        match = re.match(r'^\W*i\s*t\s*e\s*m\s+(\d{1,2}[A-C]?)\b', line, re.I)
+         if match:
+             headings.append((i, match[1].upper()))
+     ranges = []
+@@ -343,12 +345,117 @@ def part_claims(output, title):
+             for claim in part.get('claims', [])]
+ 
+ 
++def exact_source_presentation(quoted, original):
++    """Return a unique exact source substring for presentation-only changes."""
++    span=quote_token_span(original,quoted,0,len(quoted)) if quoted else None
++    if span is None and '|' in quoted and '|' in original:
++        # EDGAR tables insert empty cells and invisible formatting marks. Match
++        # the complete non-formatting token sequence, uniquely, then cite the
++        # exact original substring. Numeric signs and punctuation are tokens.
++        pattern=r'\d[\d,]*(?:\.\d+)?|[A-Za-z]+|[^\s|\u200b]'
++        source_tokens=list(re.finditer(pattern,original))
++        quote_tokens=[m.group() for m in re.finditer(pattern,quoted)]
++        hits=[i for i in range(len(source_tokens)-len(quote_tokens)+1)
++              if [m.group() for m in source_tokens[i:i+len(quote_tokens)]]==quote_tokens] if quote_tokens else []
++        if len(hits)==1:
++            i=hits[0];span=[source_tokens[i].start(),source_tokens[i+len(quote_tokens)-1].end()]
++    if span and (original[:span[0]].rstrip(' \t|\u200b').endswith(('(', '-', '−', '–', '—')) or
++                 original[span[1]:].lstrip(' \t|\u200b').startswith((')', '%'))):
++        return None
++    exact=original[span[0]:span[1]] if span else ''
++    return exact if direct_quote_matches(exact,original) else None
++
++
++def sufficient_quote_length(quote, original):
++    """Allow an entire short source line, including a trailing typographic quote."""
++    value=quote.strip();line=original.strip()
++    if len(value)>=min(12,len(line)):return True
++    if len(value)<3 or value not in line:return False
++    index=line.find(value)
++    if index<0 or line.find(value,index+1)>=0:return False
++    remainder=line[:index]+line[index+len(value):]
++    return all(ch.isspace() or ch in '\"\'“”‘’' for ch in remainder)
++
++
++def split_wrapped_source_quote(citation,sources):
++    """Split a unique contiguous quotation across up to three saved lines.
++
++    This changes source presentation only: every returned quotation is a
++    literal excerpt from its own adjacent line in the same saved filing.
++    """
++    key=citation.get('source_id','');quoted=citation.get('quote','')
++    source=sources.get(key,{})
++    if source.get('kind')!='line' or source.get('source_class')=='skill-output' or not quoted:
++        return None
++    document=source.get('document');line=source.get('line');filing=source.get('filing')
++    if not document or not isinstance(line,int) or not filing:return None
++    rows=[]
++    for i in range(3):
++        item=sources.get(f'{document}:L{line+i}',{})
++        if (item.get('kind')!='line' or item.get('document')!=document or
++                item.get('line')!=line+i or item.get('filing')!=filing):break
++        rows.append(item)
++    if len(rows)<2:return None
++    joined='\n'.join(row['quote'] for row in rows)
++    span=quote_token_span(joined,quoted,0,len(quoted))
++    # Models sometimes append a sentence-ending period outside an otherwise
++    # complete wrapped quotation. Do not remove decimal or interior punctuation.
++    if not span and quoted.endswith('.'):
++        span=quote_token_span(joined,quoted[:-1],0,len(quoted)-1)
++    if not span or span[0]>=len(rows[0]['quote']):return None
++    if joined[:span[0]].rstrip(' \t|\u200b').endswith(('(', '-', '−', '–', '—')) or joined[span[1]:].lstrip(' \t|\u200b').startswith((')', '%')):
++        return None
++    out=[];offset=0
++    for row in rows:
++        start=max(span[0],offset);end=min(span[1],offset+len(row['quote']))
++        if end>start:
++            quote=joined[start:end].strip()
++            if not sufficient_quote_length(quote,row['quote']) or not direct_quote_matches(quote,row['quote']):return None
++            out.append({'source_id':row['source_id'],'quote':quote})
++        offset+=len(row['quote'])+1
++    return out if len(out)>1 else None
++
++
++def remove_redundant_nonratio_calculation_ids(claim, sources):
++    """Remove only known fact IDs already present as evidence; leave errors visible."""
++    cited = {entry.get('source_id') for entry in claim.get('evidence', [])}
++    before = list(claim.get('calculation_ids', []))
++    after = [key for key in before if not (key in cited and not key.startswith('ratio:') and
++             sources.get(key, {}).get('kind') in {'fact', 'quarter_fact', 'price', 'missing'})]
++    claim['calculation_ids'] = after
++    return [key for key in before if key not in after]
++
++
++def exact_ratio_label_correction(citation, source):
++    key=citation.get('source_id',''); arithmetic_text=source.get('arithmetic')
++    original=source.get('quote',''); model_quote=citation.get('quote','')
++    if (source.get('kind')=='ratio' and isinstance(arithmetic_text,str) and arithmetic_text
++        and original.endswith(arithmetic_text) and re.fullmatch(
++            re.escape(key.rsplit(':',1)[-1])+r':\s*'+re.escape(arithmetic_text),model_quote)):
++        return original
++    return None
++
++
++def unique_literal_line_correction(citation, sources, allowed):
++    """Repair an incorrect line ID only for one exact, allowed same-filing match."""
++    old=sources.get(citation.get('source_id'), {})
++    quote=citation.get('quote', '')
++    if (old.get('kind')!='line' or old.get('source_class')=='skill-output' or
++            not old.get('document') or not old.get('filing') or len(quote.strip())<12):
++        return None
++    matches=[key for key in allowed if key != citation.get('source_id') and
++             sources.get(key,{}).get('kind')=='line' and
++             sources[key].get('document')==old['document'] and sources[key].get('filing')==old['filing'] and
++             direct_quote_matches(quote,sources[key].get('quote',''))]
++    return {**citation,'source_id':matches[0]} if len(matches)==1 else None
++
++
+ def check_claim(claim, sources, allowed, role):
+     issues = []
+     if not claim.get('text', '').strip() or not claim.get('evidence'):
+         issues.append('Every claim needs text and a source quote.')
+-    if role == FINANCIAL and re.search(r'\d', claim.get('text', '')):
+-        issues.append('Put numbers in cited source records/metrics, not model-authored prose.')
++    if role == FINANCIAL and (re.search(r'\d', claim.get('text', '')) or NUMBER_WORDS.search(claim.get('text', ''))):
++        issues.append('Put all numbers, including spelled-out amounts, in cited source records/metrics, not model-authored prose.')
+     if role == FINANCIAL and not peer_pe_supported(claim,sources):
+         issues.append('Peer P/E comparison lacks cited Python P/E results with saved prices and annual diluted EPS for subject and peers.')
+     for citation in claim.get('evidence', []):
+@@ -356,7 +463,7 @@ def check_claim(claim, sources, allowed, role):
+         source = sources.get(key)
+         if (key not in allowed or not source or not quote.strip()
+                 or not direct_quote_matches(quote, source.get('quote', ''))
+-                or len(quote.strip()) < min(12, len(source.get('quote', '').strip()))):
++                or not sufficient_quote_length(quote, source.get('quote', ''))):
+             issues.append('A quote is absent from the assigned source line or source record: ' + str(key))
+         elif role == RESEARCH and source['kind'] != 'line':
+             issues.append('Research claims must quote a document line.')
+@@ -438,9 +545,11 @@ class StrategyManager:
+                 'Preserve valid claims and fix only the identified defects; do not discard the analysis.']
+             if role == FINANCIAL:
+                 expected['format_rules'].extend([
+-                    'claim.text must contain NO digits, including dates, years, amounts, percentages, or numbered labels. Put them only in evidence.quote and selected metric_ids.',
++                    'claim.text must contain no numbers in digits or words, including dates, years, amounts, percentages, and numbered labels. Put them only in evidence.quote and selected metric_ids.',
+                     ('Explain quarter and separately labeled year-to-date performance, peers and definitions in words; no annualization. Python renders all numerical metrics and arithmetic.' if getattr(self.desk.args,'mode','annual')=='quarterly' else 'Explain annual performance, quarter, peers and definitions in words; Python renders all numerical metrics and arithmetic.'),
+-                    'Every cited ratio source_id must also appear in that claim.calculation_ids.'])
++                    'Every cited ratio source_id must also appear in that claim.calculation_ids, even when its value is unavailable.',
++                    'calculation_ids accepts only IDs beginning ratio:. Never put fact:, quarter:, price:, or input: IDs in calculation_ids; cite those only in evidence and select required IDs in metric_ids.',
++                    'For each cited ratio copy its record.quote exactly once. Do not append a second equals sign, a restated answer, extra digits, a unit, or an unavailable explanation. The Python renderer supplies the result.'])
+                 expected['required_quarter_metric_ids']=self.bundle.required_quarter_metrics
+                 expected['format_rules'].append('Cite every required quarter metric in the Valuation Insights claims: latest total revenue, comparable prior-year quarter total revenue, Python quarter growth, and GAAP diluted EPS. Keep these separate from annual facts. Peer operating margins and EPS alone cannot support a peer P/E comparison.')
+         if feedback and role in self.outputs:
+@@ -455,7 +564,78 @@ class StrategyManager:
+         schema = ADVISOR_SCHEMA if role == ADVISOR else analyst_schema(titles)
+         output = self.calls.call(role, self.packet(role, titles, feedback), schema,
+                                  calculator=self.bundle.calculator if role == FINANCIAL else None)
++        if role == RESEARCH:
++            # Only blank placeholders are removed; real selections remain visible
++            # to the Research-role prohibition. The raw response is preserved.
++            ids=output.get('metric_ids', [])
++            cleaned=[key for key in ids if key.strip()]
++            if cleaned != ids:
++                suffix='repair' if feedback else 'initial'
++                save_json(self.desk.folder()/f'research_empty_ids_{suffix}.json',
++                          {'removed_empty_placeholders':len(ids)-len(cleaned)})
++                output['metric_ids']=cleaned
++            # Restore the exact original spelling only when the model's quote
++            # maps uniquely to a source substring after presentation-only
++            # whitespace/hyphen normalization. Keep the raw model response.
++            fixes=[]
++            for part in output.get('parts', []):
++                for claim in part.get('claims', []):
++                    corrected=[]
++                    for citation in claim.get('evidence', []):
++                        source=self.bundle.sources.get(citation.get('source_id'),{})
++                        original=source.get('quote',''); quoted=citation.get('quote','')
++                        if source.get('kind')!='line' or not quoted or direct_quote_matches(quoted,original):
++                            corrected.append(citation)
++                            continue
++                        allowed={key for group in self.plan[RESEARCH]['context'] for key in self.bundle.groups[group]}
++                        moved=unique_literal_line_correction(citation,self.bundle.sources,allowed)
++                        if moved:
++                            fixes.append({'source_id':citation['source_id'],'model_quote':quoted,
++                                          'corrected_source_id':moved['source_id']})
++                            corrected.append(moved)
++                            continue
++                        exact=exact_source_presentation(quoted,original)
++                        if exact:
++                            fixes.append({'source_id':citation['source_id'], 'model_quote':quoted,
++                                          'exact_source_quote':exact})
++                            corrected.append({**citation,'quote':exact})
++                        else:
++                            parts=split_wrapped_source_quote(citation,self.bundle.sources)
++                            if parts:
++                                fixes.append({'source_id':citation['source_id'],'model_quote':quoted,
++                                              'split_exact_source_quotes':parts})
++                                corrected.extend(parts)
++                            else:corrected.append(citation)
++                    claim['evidence']=corrected
++            if fixes:
++                suffix='repair' if feedback else 'initial'
++                save_json(self.desk.folder()/f'research_quote_presentation_{suffix}.json',
++                          {'method':'unique presentation-only source substring; raw model output retained', 'corrections':fixes})
+         if role == FINANCIAL:
++            ratio_fixes=[]
++            for part in output.get('parts', []):
++                for claim in part.get('claims', []):
++                    for citation in claim.get('evidence', []):
++                        key=citation.get('source_id',''); source=self.bundle.sources.get(key,{})
++                        model_quote=citation.get('quote',''); original=exact_ratio_label_correction(citation,source)
++                        if original and model_quote != original:
++                            ratio_fixes.append({'source_id':key,'model_quote':model_quote,'exact_source_quote':original})
++                            citation['quote']=original
++            if ratio_fixes:
++                suffix='repair' if feedback else 'initial'
++                save_json(self.desk.folder()/f'financial_ratio_quote_{suffix}.json',
++                          {'method':'Exact ratio ID and identical saved arithmetic; only source label restored.', 'corrections':ratio_fixes})
++            fixes=[]
++            for part in output.get('parts', []):
++                for claim in part.get('claims', []):
++                    removed=remove_redundant_nonratio_calculation_ids(claim, self.bundle.sources)
++                    if removed:
++                        fixes.append({'part':part['title'], 'claim':claim['text'], 'removed_ids':removed})
++            if fixes:
++                suffix='repair' if feedback else 'initial'
++                save_json(self.desk.folder()/f'financial_id_normalization_{suffix}.json',
++                          {'method':'Remove only known non-ratio IDs already cited as evidence; no values or citations added.',
++                           'corrections':fixes})
+             withheld=[]
+             for part in output.get('parts',[]):
+                 withheld.extend(c for c in part['claims'] if not peer_pe_supported(c,self.bundle.sources))
+diff --git a/roles/financial_analyst.md b/roles/financial_analyst.md
+index a7ac8c0..6af2835 100644
+--- a/roles/financial_analyst.md
++++ b/roles/financial_analyst.md
+@@ -12,7 +12,7 @@ their exact dates and accession. The annual requirements apply only in annual
+ mode. Never annualize quarterly EPS, revenue, income or ratios. Missing facts
+ and disabled annual P/E/ROE remain unavailable. Every number must be
+ represented by a supplied metric_id or a verbatim cited source quote. Do not put
+-numeric literals in your claim text. The renderer supplies numerical values with
++numbers in your claim text, whether in digits or written as words. The renderer supplies numerical values with
+ filing, tag/line, period, unit and arithmetic. Never calculate, estimate a ratio,
+ convert units, round a value, or compute a valuation in the model. Use the graph
+ calculator results for supported extra ratios. Cite a ratio only if returned by Python,
+@@ -35,6 +35,6 @@ subject and peers. Peer operating margins or EPS alone do not support that claim
+ The prohibition on digits in claim.text includes years, dates and amounts. Keep
+ these in evidence.quote or metric_ids only. Copy record.quote literally, including
+ period fields and punctuation. On repair retain valid analysis, replace defective
+-quotes, and rewrite numeric prose in words without introducing new calculations.
++quotes, and remove numeric prose without introducing new calculations.
+ 
+ Fixed Flow protocol: the graph supplies context and selects the next node. This invocation is exactly one model call. Do not delegate or select a next node. The seven data tools and all allowed calculator results have already run in Python. Use only those returned ratios; no tool-call continuation or model arithmetic is allowed. State definitions explicitly. Select metrics by ID; Python supplies their values and arithmetic.
+diff --git a/roles/research_analyst.md b/roles/research_analyst.md
+index 344c8e8..6605c0b 100644
+--- a/roles/research_analyst.md
++++ b/roles/research_analyst.md
+@@ -20,7 +20,7 @@ For geographic descriptions, use the cited filing wording or list the
+ locations named in the cited passage. State a location count only if
+ the passage explicitly gives that count. Preserve the filing's
+ distinctions between countries, territories, and operating regions.
+-Label inferences and management expectations. Distinguish competitive claims made
++Label inferences and management expectations. Do not claim that a metric was caused by or reflects a driver unless the cited source explicitly supports that relationship; otherwise state the observations separately. Distinguish competitive claims made
+ by management from independently established facts. Cover strategic developments
+ in the Future Developments part; do not issue a Buy/Hold/Sell recommendation.
+ Use no calculator. metric_ids and calculation_ids must be empty.
+diff --git a/team_runtime.py b/team_runtime.py
+index 0c35db9..8e807bf 100644
+--- a/team_runtime.py
++++ b/team_runtime.py
+@@ -23,6 +23,7 @@ from period_binding import PeriodResolver,quote_token_span,token_amount
+ from quote_matching import quote_matches
+ 
+ from purdue_api import settings as provider_settings, client_for, check_client_origin, request_parameters, request_budget
++from source_table_context import pack_source_tables, pack_dense_tables, unpack_source_tables
+ 
+ ROLES = ROOT / 'roles'
+ 
+@@ -113,6 +114,25 @@ class SingleCalls:
+         try:
+             body=request_parameters(self.model,instructions,packet,schema,role=role)
+             budget=request_budget(body)
++            if role == RESEARCH and not budget['fits']:
++                packed = pack_source_tables(packet)
++                if json.dumps(unpack_source_tables(packed),sort_keys=True,ensure_ascii=False) != json.dumps(packet,sort_keys=True,ensure_ascii=False):
++                    raise ValueError('Source table packing did not preserve the original packet.')
++                original_tokens = budget['estimated_input_tokens']
++                body = request_parameters(self.model,instructions,packed,schema,role=role)
++                budget = request_budget(body)
++                budget['source_table_encoding'] = 'source_record_table_v1'
++                budget['original_input_tokens'] = original_tokens
++                audit(self.folder, name+'_model_input', {'packet': packed})
++                if not budget['fits']:
++                    packed = pack_dense_tables(packet)
++                    if json.dumps(unpack_source_tables(packed),sort_keys=True,ensure_ascii=False) != json.dumps(packet,sort_keys=True,ensure_ascii=False):
++                        raise ValueError('Dense source table packing did not preserve the original packet.')
++                    body = request_parameters(self.model,instructions,packed,schema,role=role)
++                    budget = request_budget(body)
++                    budget['source_table_encoding'] = 'source_record_table_v2'
++                    budget['original_input_tokens'] = original_tokens
++                    audit(self.folder, name+'_model_input_dense', {'packet': packed})
+             audit(self.folder,name+'_budget',budget)
+             if not budget['fits']:
+                 raise RuntimeError('Request exceeds the deployed context budget; no claims or evidence may be silently dropped.')
+diff --git a/test_equity_desk.py b/test_equity_desk.py
+index 52cbafa..1489f29 100644
+--- a/test_equity_desk.py
++++ b/test_equity_desk.py
+@@ -153,6 +153,16 @@ class FilingTests(unittest.TestCase):
+         self.assertEqual(result['text'], 'Assuming dilution')
+         self.assertIn('TOTAL | $3.00', result['context'])
+ 
++    def test_release_prefers_gaap_diluted_eps_to_adjacent_adjusted_row(self):
++        text=('First Quarter Ended\n'
++              'GAAP earnings (loss) per share – diluted | $ | 0.53 | $ | (1.10 | )\n'
++              'Adjusted 1 earnings (loss) per share – diluted | $ | 0.60 | $ | (0.74 | )\n')
++        result=desk.release_lines(text)['diluted_eps'][0]
++        self.assertTrue(result['text'].startswith('GAAP'))
++        only_adjusted='First quarter\nAdjusted earnings per diluted share were $0.60.\n'
++        self.assertEqual(desk.release_lines(only_adjusted)['diluted_eps'],[])
++        self.assertEqual(desk.release_lines('First quarter\n| non‑GAAP diluted EPS | 0.60 |\n')['diluted_eps'],[])
++
+     def test_item_202_verified_in_document_not_only_metadata(self):
+         class Response:
+             def __init__(self, text):
+diff --git a/test_integrated_desk.py b/test_integrated_desk.py
+index 0b77299..dc42c96 100644
+--- a/test_integrated_desk.py
++++ b/test_integrated_desk.py
+@@ -105,6 +105,50 @@ class DeskTests(unittest.TestCase):
+   folder=self.p/'team';team_files(folder);rules=json.loads((Path(__file__).parent/'worksheet_rules.json').read_text());data=worksheet.compute(folder,rules,None)
+   self.assertEqual(data['calculations']['owner_cash_flow']['value'],'9');self.assertEqual(data['calculations']['owner_cash_flow']['arithmetic'],'12 + 5 - 8 = 9')
+ 
++ def test_provisional_view_requires_exact_shares_zero_preferred_and_price(self):
++  folder=self.p/'team';team_files(folder);raw=json.loads((folder/'companyfacts_raw.json').read_text())
++  q={'end':'2026-03-31','accn':'quarter','form':'10-Q'}
++  for tag,value in [('CommonStockSharesOutstanding',10),('PreferredStockSharesIssued',0)]:
++   raw['facts']['us-gaap'][tag]={'units':{'shares':[{**q,'val':value}]}}
++  put(folder/'companyfacts_raw.json',raw);put(folder/'selected_filings.json',{'10-Q':{'accessionNumber':'quarter','reportDate':'2026-03-31','acceptanceDateTime':'2026-05-01T12:00:00Z'}})
++  put(folder/'run.json',{'run_time':'2026-05-02T12:00:00+00:00','ticker':'TEST'})
++  put(folder/'verification_facts.json',{'user_price':10})
++  rules=json.loads((Path(__file__).parent/'worksheet_rules.json').read_text());data=worksheet.compute(folder,rules,None)
++  self.assertEqual(data['calculations']['low_value_per_share']['value'],'7.5')
++  self.assertEqual(data['calculations']['entry_threshold']['value'],'6.000')
++  self.assertEqual(data['view']['comparison'],'less');self.assertFalse(data['view']['entry_threshold_met'])
++  self.assertIn('not independently verified',worksheet.render(data))
++  self.assertEqual(data['view']['share_date'],'2026-03-31')
++  self.assertNotIn('view',worksheet.compute(folder,rules,{'facts':{}}))
++  put(folder/'verification_facts.json',{'user_price':0})
++  self.assertNotIn('view',worksheet.compute(folder,rules,None))
++  put(folder/'verification_facts.json',{'user_price':10})
++  facts=json.loads((folder/'facts.json').read_text());negative=deepcopy(facts)
++  negative['concepts']['net_income']['current']['val']=-100;put(folder/'facts.json',negative)
++  self.assertNotIn('view',worksheet.compute(folder,rules,None));put(folder/'facts.json',facts)
++  bad_identity=deepcopy(raw);bad_identity['cik']=99;put(folder/'companyfacts_raw.json',bad_identity)
++  self.assertNotIn('view',worksheet.compute(folder,rules,None))
++  conflicting=deepcopy(raw);conflicting['facts']['us-gaap']['CommonStockSharesOutstanding']['units']['shares'].append({**q,'val':11})
++  put(folder/'companyfacts_raw.json',conflicting)
++  self.assertNotIn('view',worksheet.compute(folder,rules,None))
++  put(folder/'companyfacts_raw.json',raw)
++  raw['facts']['us-gaap'].pop('PreferredStockSharesIssued');put(folder/'companyfacts_raw.json',raw)
++  self.assertNotIn('view',worksheet.compute(folder,rules,None))
++
++ def test_provisional_view_rejects_future_stale_or_spinoff_inputs(self):
++  folder=self.p/'team';team_files(folder);raw=json.loads((folder/'companyfacts_raw.json').read_text())
++  for tag,value in [('CommonStockSharesOutstanding',10),('PreferredStockSharesIssued',0)]:
++   raw['facts']['us-gaap'][tag]={'units':{'shares':[{'end':'2026-03-31','accn':'quarter','form':'10-Q','val':value}]}}
++  put(folder/'companyfacts_raw.json',raw);put(folder/'verification_facts.json',{'user_price':10})
++  put(folder/'run.json',{'run_time':'2026-05-02T12:00:00+00:00','ticker':'TEST'})
++  rules=json.loads((Path(__file__).parent/'worksheet_rules.json').read_text())
++  for selected in [ {'reportDate':'2026-03-31','acceptanceDateTime':'2026-05-03T12:00:00Z'},
++                    {'reportDate':'2025-03-31','acceptanceDateTime':'2026-05-01T12:00:00Z'} ]:
++   put(folder/'selected_filings.json',{'10-Q':{'accessionNumber':'quarter',**selected}})
++   self.assertNotIn('view',worksheet.compute(folder,rules,None))
++  put(folder/'selected_filings.json',{'10-Q':{'accessionNumber':'quarter','reportDate':'2026-03-31','acceptanceDateTime':'2026-05-01T12:00:00Z'}})
++  self.assertNotIn('view',worksheet.compute(folder,rules,{'facts':{}}))
++
+ class IntegrationBoundaryTests(unittest.TestCase):
+  def test_skill_is_a_saved_file_and_numeric_recomputation_is_rejected(self):
+   from test_research_roles import FixtureDesk
+diff --git a/test_live_failures.py b/test_live_failures.py
+index 97f1982..fb05e6e 100644
+--- a/test_live_failures.py
++++ b/test_live_failures.py
+@@ -52,6 +52,23 @@ class ApiBoundaryTests(unittest.TestCase):
+         self.assertEqual(raw['choices'][0]['message']['content'],json.dumps(self.result))
+         self.assertEqual(str(requests[0].url),BASE_URL+'/chat/completions')
+ 
++    def test_dense_fallback_preserves_both_model_inputs_and_makes_one_call(self):
++        client,requests=self.client(json.dumps(self.result))
++        calls=SingleCalls('fixture-key',self.folder,client=client)
++        packet=deepcopy(self.packet)
++        packet['context']={'business':[{'source_id':'10-K:L1','kind':'line','quote':'A'},
++                                       {'source_id':'10-K:L2','kind':'line','quote':'B'}]}
++        sizes=[{'fits':False,'estimated_input_tokens':70000},
++               {'fits':False,'estimated_input_tokens':60000},
++               {'fits':True,'estimated_input_tokens':48000}]
++        with patch('team_runtime.request_budget',side_effect=sizes):
++            self.assertEqual(calls.call(RESEARCH,packet,self.schema),self.result)
++        nodes=self.folder/'nodes'
++        self.assertTrue((nodes/'research_analyst_1_model_input.json').exists())
++        self.assertTrue((nodes/'research_analyst_1_model_input_dense.json').exists())
++        self.assertEqual(len(requests),1)
++        self.assertEqual(json.loads((nodes/'research_analyst_1_budget.json').read_text())['source_table_encoding'],'source_record_table_v2')
++
+     def test_invalid_json_preserves_raw_response_and_reports_parse_stage(self):
+         client,requests=self.client('not valid JSON')
+         calls=SingleCalls('fixture-key',self.folder,client=client)
+diff --git a/test_period_binding.py b/test_period_binding.py
+index 9475028..abbcbc0 100644
+--- a/test_period_binding.py
++++ b/test_period_binding.py
+@@ -22,6 +22,43 @@ class PeriodBindingTests(unittest.TestCase):
+         self.temp=tempfile.TemporaryDirectory();self.folder=Path(self.temp.name)
+     def tearDown(self):self.temp.cleanup()
+ 
++    def test_ordered_percentages_require_explicit_fiscal_heading(self):
++        import re
++        line=('We obtained 79%, 81%, and 81% of vehicles during fiscal '
++              '2026, 2025, and 2024, respectively, from insurers.')
++        heading='Comparison of Fiscal Years ended July 31, 2026, 2025 and 2024'
++        resolver=PeriodResolver({'10-K':heading+'\n'+line})
++        numbers=list(re.finditer(r'\d+%',line))
++        actual=[resolver.bind('10-K',2,m.group()[:-1],span=list(m.span())) for m in numbers]
++        self.assertEqual([x['period_end'] for x in actual],['2026-07-31',None,None])
++        self.assertEqual([x['status'] for x in actual],['resolved','unresolved','unresolved'])
++        missing=PeriodResolver({'10-K':line})
++        self.assertEqual(missing.bind('10-K',1,'79',span=list(numbers[0].span()))['status'],'unresolved')
++
++    def test_filing_explicitly_maps_each_fiscal_year_end(self):
++        import re
++        mapping=('The periods presented in our financial statements are the fiscal years ended '
++                 'July 31, 2026 (“2026”), August 01, 2025 (“2025”) and August 02, 2024 (“2024”), respectively.')
++        claim='Our restaurants generated approximately 81% of total revenue in 2026.'
++        resolver=PeriodResolver({'10-K':mapping+'\n'+claim})
++        result=resolver.bind('10-K',2,'81',span=list(re.search(r'81%',claim).span()))
++        self.assertEqual(result['period_end'],'2026-07-31')
++        self.assertEqual(resolver.calendars['10-K']['2025']['period_end'],'2025-08-01')
++        self.assertNotIn('2023',resolver.calendars['10-K'])
++        conflict=PeriodResolver({'10-K':mapping+'\n'+mapping.replace('July 31, 2026','July 30, 2026')})
++        self.assertNotIn('2026',conflict.calendars['10-K'])
++
++    def test_unrelated_percentage_list_cannot_bind_to_later_years(self):
++        import re
++        line=('Prior change was 5%, 4% but margins were 3%, 2% during fiscal '
++              '2026, 2025, respectively.')
++        resolver=PeriodResolver({'10-K':CALENDAR+'\n'+line})
++        values=list(re.finditer(r'\d+%',line))
++        first=resolver.bind('10-K',2,'5',span=list(values[0].span()))
++        self.assertNotEqual(first.get('method'),'paired percentages')
++        mapped=resolver.bind('10-K',2,'3',span=list(values[2].span()))
++        self.assertEqual(mapped['period_end'],'2026-08-30')
++
+     def compile(self,lines,quote=None,prose=None):
+         self.lines=lines
+         (self.folder/'10-K.txt').write_text('\n'.join(lines)+'\n')
+@@ -59,6 +96,17 @@ class PeriodBindingTests(unittest.TestCase):
+         self.assertEqual([e['source']['period_start'] for e in entries],['2026-05-11','2025-05-12','2025-09-01','2024-09-02'])
+         self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
+ 
++    def test_three_quarters_followed_by_two_year_to_date_columns(self):
++        headings=['| Three Months Ended | Nine Months Ended',
++                  '| October 31, 2026 | August 1, 2026 | November 1, 2025 | October 31, 2026 | November 1, 2025',
++                  'Revenue | 3155.2 | 2739.3 | 2074.5 | 8312.3 | 5975.9']
++        _,entries=self.compile(headings)
++        self.assertEqual([e['source']['duration'] for e in entries],['3 months']*3+['9 months']*2)
++        self.assertEqual([e['source']['period_end'] for e in entries],['2026-10-31','2026-08-01','2025-11-01','2026-10-31','2025-11-01'])
++        self.assertTrue(all(SavedEvidence(self.folder).code_check(e)[0]=='correct' for e in entries))
++        _,bad=self.compile([headings[0],headings[1].replace('August 1, 2026','August 1, 2025'),headings[2]])
++        self.assertTrue(all(e['source']['period_binding']['status']=='unresolved' for e in bad))
++
+     def test_equal_quarter_and_annual_values_still_use_their_own_columns(self):
+         _,entries=self.compile(['| 16 Weeks Ended | 52 Weeks Ended',
+             '| August 30, 2026 | August 31, 2025 | August 30, 2026 | August 31, 2025',
+diff --git a/test_quarterly_evidence.py b/test_quarterly_evidence.py
+index 55ae718..5d4e5ee 100644
+--- a/test_quarterly_evidence.py
++++ b/test_quarterly_evidence.py
+@@ -4,6 +4,7 @@ import contextlib
+ import io
+ import json
+ from pathlib import Path
++from types import SimpleNamespace
+ import tempfile
+ import unittest
+ 
+@@ -37,6 +38,25 @@ class QuarterParserTests(unittest.TestCase):
+         text=text or release_sample()
+         return quarter_records(text,matches or anchors(text),'0000000001-26-000003')
+ 
++    def test_three_sequential_quarters_use_same_quarter_prior_year(self):
++        from equity_desk import release_lines
++        text=('Condensed Consolidated Statements of Operations\n(Unaudited)\n'
++              '(In millions, except per share amounts)\n'
++              '| Three Months Ended | Nine Months Ended |\n'
++              '| October 31, 2026 | August 1, 2026 | November 1, 2025 | October 31, 2026 | November 1, 2025 |\n'
++              'Net revenue | 3155.2 | 2739.3 | 2074.5 | 8312.3 | 5975.9 |\n'
++              'Net income per share — diluted | 0.75 | 0.33 | 2.20 | 1.14 | 2.61 |\n'
++              'Quarterly Revenue Trend (Unaudited)\n'
++              'Total Net Revenue | 3155.2 | 2739.3 | 2074.5 | 52 | 15 |\n')
++        rows=quarter_records(text,release_lines(text),'0000000001-26-000003')
++        self.assertEqual([rows[k]['value'] for k in QUARTER_IDS[:3]],['3155.2','2074.5','0.75'])
++        self.assertEqual(rows[QUARTER_IDS[1]]['column'],2)
++        for altered in (text.replace('November 1, 2025 | October 31, 2026','October 1, 2025 | October 31, 2026'),
++                        text.replace('Total Net Revenue | 3155.2','Total Net Revenue | 3155.3'),
++                        text.replace('Condensed Consolidated Statements','Adjusted Consolidated Statements')):
++            out=quarter_records(altered,release_lines(altered),'0000000001-26-000003')
++            self.assertTrue(all(r['value'] is None for r in out.values()))
++
+     def test_actual_mixed_duration_pattern_uses_quarter_not_annual(self):
+         rows=self.parse();a,b,eps,growth=(rows[k] for k in QUARTER_IDS)
+         self.assertEqual([a['value'],b['value'],eps['value']],['95723','86156','6.75'])
+@@ -51,6 +71,69 @@ class QuarterParserTests(unittest.TestCase):
+         self.assertIn(25,[s['line'] for s in eps['period_evidence']])
+         self.assertEqual([i['value'] for i in growth['inputs']],['95723','86156'])
+ 
++    def test_explicit_quarter_dates_and_gaap_eps_not_adjusted(self):
++        from equity_desk import release_lines
++        text=('First quarter fiscal results\n'
++              '| · | Total revenue was $827.0 million, an increase of 3.7% versus prior year.\n'
++              '| · | GAAP earnings per diluted share were $0.53 compared to a loss of ($1.10) in the prior year.\n'
++              'CONDENSED CONSOLIDATED INCOME STATEMENT\n(Unaudited)\n'
++              '(In thousands, except share and per share amounts,\npercentages and ratios)\n'
++              '| First Quarter Ended |\n| 10/30/26 | 10/31/25 | Percentage Change |\n'
++              'Total revenue | $ | 826,974 | $ | 797,188 | 4 | %\n'
++              'Earnings (loss) per share – Diluted: | $ | 0.53 | $ | (1.10 | ) | 148 |\n'
++              'Weighted average shares:\n')
++        rows=quarter_records(text,release_lines(text),'0000000001-26-000003')
++        self.assertEqual([rows[k]['value'] for k in QUARTER_IDS],['826974','797188','0.53','3.736383'])
++        self.assertEqual(rows[QUARTER_IDS[0]]['period_end'],'2026-10-30')
++        self.assertEqual(rows[QUARTER_IDS[1]]['period_end'],'2025-10-31')
++        from equity_desk import save_json
++        with tempfile.TemporaryDirectory() as folder:
++            p=Path(folder);(p/'earnings_release_99_1.txt').write_text(text)
++            save_json(p/'verification_facts.json',{'documents':{'earnings_release_99_1':'0000000001-26-000003'}})
++            compiler=ReportCompiler(SimpleNamespace(bundle=SimpleNamespace(sources=rows,required_quarter_metrics=list(QUARTER_IDS))))
++            entries=report_numbers('\n'.join(compiler.metric(r) for r in rows.values()))
++            self.assertEqual(len(entries),4)
++            self.assertTrue(all(SavedEvidence(p).code_check(entry)[0]=='correct' for entry in entries))
++        for modified in (text.replace('826,974 | $ | 797,188 | 4 | %','826,974 | $ | 797,188 | 40 | %'),
++                         text.replace('GAAP earnings per diluted share were $0.53','GAAP earnings per diluted share were $0.60'),
++                         text.replace('GAAP earnings per diluted share were $0.53','non-GAAP earnings per diluted share were $0.53'),
++                         text.replace('$827.0 million','$900.0 million'),
++                         text.replace('CONDENSED CONSOLIDATED INCOME STATEMENT','ADJUSTED CONSOLIDATED INCOME STATEMENT')):
++            out=quarter_records(modified,release_lines(modified),'0000000001-26-000003')
++            self.assertTrue(all(r['value'] is None for r in out.values()))
++
++    def test_shared_month_and_change_column_are_bound_to_two_quarters(self):
++        text = ('For the three months ended October 31, 2026, fully diluted earnings per share was $0.35 compared to $0.41 last year.\n'
++                'Consolidated Statements of Income\n(In thousands, except per share amounts)\n'
++                '| Three Months Ended October 31, |\n| 2026 | 2025 | % Change |\n'
++                'Total service revenues and vehicle sales | 1,210,944 | 1,155,030 | 4.8 | %\n'
++                'Diluted net income per common share | 0.35 | 0.41 | (14.6 | )%')
++        lines=text.splitlines()
++        anchors={'revenue':[{'line':6,'text':lines[5]}], 'diluted_eps':[{'line':1,'text':lines[0]}]}
++        rows=self.parse(text,anchors)
++        self.assertEqual([rows[k]['value'] for k in QUARTER_IDS[:3]],['1210944','1155030','0.35'])
++        self.assertEqual(rows[QUARTER_IDS[0]]['period_end'],'2026-10-31')
++        self.assertEqual(rows[QUARTER_IDS[1]]['period_end'],'2025-10-31')
++        self.assertEqual(rows[QUARTER_IDS[0]]['unit'],'USD thousands')
++        from equity_desk import save_json
++        from types import SimpleNamespace
++        with tempfile.TemporaryDirectory() as folder:
++            p=Path(folder)
++            (p/'earnings_release_99_1.txt').write_text(text)
++            save_json(p/'verification_facts.json',{'documents':{'earnings_release_99_1':'0000000001-26-000003'}})
++            compiler=ReportCompiler(SimpleNamespace(bundle=SimpleNamespace(sources=rows,required_quarter_metrics=list(QUARTER_IDS))))
++            entries=report_numbers('\n'.join(compiler.metric(r) for r in rows.values()))
++            self.assertEqual(len(entries),4)
++            self.assertTrue(all(SavedEvidence(p).code_check(entry)[0]=='correct' for entry in entries))
++        changed=text.replace('was $0.35 compared','was $0.36 compared')
++        bad={'revenue':[{'line':6,'text':changed.splitlines()[5]}], 'diluted_eps':[{'line':1,'text':changed.splitlines()[0]}]}
++        self.assertTrue(all(r['value'] is None for r in self.parse(changed,bad).values()))
++        for changed in (text.replace('4.8 | %','40.8 | %'),
++                        text.replace('Consolidated Statements of Income','Adjusted Consolidated Statements of Income'),
++                        text.replace('2026 | 2025 | % Change','% Change | 2026 | 2025')):
++            bad={'revenue':[{'line':6,'text':changed.splitlines()[5]}], 'diluted_eps':[{'line':1,'text':changed.splitlines()[0]}]}
++            self.assertTrue(all(r['value'] is None for r in self.parse(changed,bad).values()))
++
+     def test_annual_first_column_is_not_mistaken_for_quarter(self):
+         text=release_sample().replace('16 Weeks Ended | | 52 Weeks Ended','52 Weeks Ended | | 16 Weeks Ended')
+         text=text.replace('95,723 | | | 86,156 | | | 303,154 | | | 275,235','303,154 | | | 275,235 | | | 95,723 | | | 86,156')
+diff --git a/test_research_roles.py b/test_research_roles.py
+index ddd93ea..11f816c 100644
+--- a/test_research_roles.py
++++ b/test_research_roles.py
+@@ -12,7 +12,7 @@ from unittest.mock import patch
+ import equity_desk
+ from research_roles import (ADVISOR, ADVISOR_SCHEMA, CATALOGUE, FINANCIAL, MANAGER, OWNERS,
+                             PARTS, RESEARCH, ModelCalls, SourceBundle, StrategyManager,
+-                            check_claim, exhibit_mda_ranges, section_ranges)
++                            check_claim, exhibit_mda_ranges, section_ranges, remove_redundant_nonratio_calculation_ids)
+ from test_equity_desk import fixture
+ 
+ 
+@@ -116,6 +116,24 @@ def quarter_claim(packet):
+ 
+ 
+ class RoleTests(unittest.TestCase):
++    def test_financial_claim_rejects_spelled_out_numbers(self):
++        source={'kind':'fact','quote':'Revenue is 123','source_id':'fact:a'}
++        claim={'text':'Revenue was one hundred twenty three dollars.',
++               'evidence':[{'source_id':'fact:a','quote':'Revenue is 123'}],'calculation_ids':[]}
++        issues=check_claim(claim,{'fact:a':source},{'fact:a'},FINANCIAL)
++        self.assertTrue(any('spelled-out' in issue for issue in issues))
++        claim['text']='Revenue increased relative to the comparable period.'
++        self.assertFalse(any('spelled-out' in issue for issue in check_claim(claim,{'fact:a':source},{'fact:a'},FINANCIAL)))
++
++    def test_only_redundant_cited_fact_ids_are_normalized(self):
++        sources={'fact:a':{'kind':'fact'}, 'quarter:a':{'kind':'quarter_fact'},
++                 'ratio:a':{'kind':'ratio'}, 'ratio:missing':{'kind':'missing'},
++                 'fact:uncited':{'kind':'fact'}}
++        claim={'evidence':[{'source_id':k} for k in ('fact:a','quarter:a','ratio:a','ratio:missing')],
++               'calculation_ids':['fact:a','quarter:a','ratio:a','ratio:missing','fact:uncited','unknown']}
++        self.assertEqual(remove_redundant_nonratio_calculation_ids(claim,sources),['fact:a','quarter:a'])
++        self.assertEqual(claim['calculation_ids'],['ratio:a','ratio:missing','fact:uncited','unknown'])
++
+     def setUp(self):
+         self.temp = tempfile.TemporaryDirectory()
+         self.folder = Path(self.temp.name)
+@@ -124,6 +142,57 @@ class RoleTests(unittest.TestCase):
+     def tearDown(self):
+         self.temp.cleanup()
+ 
++    def test_blank_research_metric_ids_are_ignored_but_real_ids_rejected(self):
++        class WithIds(FakeCalls):
++            def __init__(self, ids):
++                super().__init__(); self.ids=ids
++            def call(self, role, packet, schema, calculator=None):
++                output=super().call(role,packet,schema,calculator)
++                if role == RESEARCH: output['metric_ids']=self.ids.copy()
++                return output
++        manager=StrategyManager(self.desk,'fixture-key','fixture-model',calls=WithIds(['','  ']))
++        with contextlib.redirect_stdout(io.StringIO()): manager.run()
++        self.assertEqual(manager.outputs[RESEARCH]['metric_ids'],[])
++        self.assertTrue((self.folder/'research_empty_ids_initial.json').exists())
++        self.assertFalse(any('Research must not introduce metric IDs.' in v for v in manager.validation().values()))
++        manager.outputs[RESEARCH]['metric_ids']=['fact:subject:revenue:current']
++        self.assertTrue(any('Research must not introduce metric IDs.' in v for v in manager.validation().values()))
++
++    def test_ratio_label_repair_requires_exact_arithmetic(self):
++        from research_roles import exact_ratio_label_correction
++        source={'kind':'ratio','arithmetic':'(10 / 8 - 1) * 100 = 25',
++                'quote':'Comparable prior-year growth: (10 / 8 - 1) * 100 = 25'}
++        c={'source_id':'ratio:subject:growth','quote':'growth: (10 / 8 - 1) * 100 = 25'}
++        self.assertEqual(exact_ratio_label_correction(c,source),source['quote'])
++        self.assertIsNone(exact_ratio_label_correction({**c,'quote':c['quote'].replace('= 25','= 20')},source))
++        self.assertIsNone(exact_ratio_label_correction({**c,'source_id':'ratio:subject:other'},source))
++        self.assertIsNone(exact_ratio_label_correction(c,{**source,'kind':'fact'}))
++
++    def test_unique_literal_line_correction_stays_in_assigned_filing(self):
++        from research_roles import unique_literal_line_correction
++        sources={'doc:L1':{'kind':'line','document':'doc','filing':'f','quote':'unrelated original line'},
++                 'doc:L2':{'kind':'line','document':'doc','filing':'f','quote':'a unique exact longer quoted passage'},
++                 'other:L3':{'kind':'line','document':'other','filing':'g','quote':'a unique exact longer quoted passage'}}
++        citation={'source_id':'doc:L1','quote':'unique exact longer quoted passage'}
++        self.assertEqual(unique_literal_line_correction(citation,sources,set(sources))['source_id'],'doc:L2')
++        self.assertIsNone(unique_literal_line_correction(citation,sources,{'doc:L1'}))
++        sources['doc:L4']={**sources['doc:L2']}
++        self.assertIsNone(unique_literal_line_correction(citation,sources,set(sources)))
++        self.assertIsNone(unique_literal_line_correction({**citation,'quote':'not present'},sources,set(sources)))
++
++    def test_short_entire_source_line_may_close_wrapped_quote(self):
++        from research_roles import sufficient_quote_length, split_wrapped_source_quote
++        self.assertTrue(sufficient_quote_length('creation.', 'creation.”'))
++        self.assertFalse(sufficient_quote_length('eat', 'great value'))
++        self.assertFalse(sufficient_quote_length('12', '12%'))
++        self.assertFalse(sufficient_quote_length('$12', '$12%'))
++        self.assertFalse(sufficient_quote_length('12.3', '(12.3)'))
++        rows={f'doc:L{i}':{'source_id':f'doc:L{i}','kind':'line','document':'doc','line':i,'filing':'fixture','quote':q}
++              for i,q in enumerate(['Looking ahead, we are confident','that our long-term plans support value','creation.”'],1)}
++        result=split_wrapped_source_quote({'source_id':'doc:L1','quote':'Looking ahead, we are confident that our long-term plans support value creation.'},rows)
++        self.assertEqual([x['source_id'] for x in result],['doc:L1','doc:L2','doc:L3'])
++        self.assertEqual(result[-1]['quote'],'creation.')
++
+     def test_section_selection_avoids_contents_and_other_items(self):
+         text = (self.folder / '10-K.txt').read_text()
+         selected = [text.splitlines()[i] for i in section_ranges(text, '1')]
+@@ -135,6 +204,49 @@ class RoleTests(unittest.TestCase):
+         with self.assertRaises(ValueError):
+             section_ranges('No recognizable section heading.', '7')
+ 
++    def test_presentation_only_quote_repair_does_not_change_numbers_or_join_passages(self):
++        from research_roles import exact_source_presentation
++        original='The year-on-year revenue was $20.76 million; earnings fell.'
++        self.assertEqual(exact_source_presentation('year\u2011on\u2011year revenue was $20.76 million',original),
++                         'year-on-year revenue was $20.76 million')
++        self.assertIsNone(exact_source_presentation('year-on-year revenue was $21.76 million',original))
++        self.assertEqual(exact_source_presentation('Restaurant | | (4.2) | %', 'Restaurant | | \u200b | (4.2) | % | 3.5'),
++                         'Restaurant | | \u200b | (4.2) | %')
++        self.assertIsNone(exact_source_presentation('Revenue | 12', 'Revenue | 1 | 2'))
++        self.assertIsNone(exact_source_presentation('Loss | $ | 4.2', 'Loss | $ | (4.2)'))
++        self.assertIsNone(exact_source_presentation('Growth | 12', 'Growth | 12 | %'))
++        self.assertIsNone(exact_source_presentation('year-on-year ... earnings fell',original))
++        self.assertIsNone(exact_source_presentation('profit rose', 'profit rose; profit rose'))
++        self.assertIsNone(exact_source_presentation('$0.30', 'loss of ($0.30)'))
++
++    def test_wrapped_quote_uses_exact_adjacent_filing_lines(self):
++        from research_roles import split_wrapped_source_quote
++        sources={
++            'release:L1':{'source_id':'release:L1','kind':'line','document':'release','line':1,'filing':'abc',
++                          'quote':'Comparable restaurant sales increased 5.8%, and comparable retail sales'},
++            'release:L2':{'source_id':'release:L2','kind':'line','document':'release','line':2,'filing':'abc',
++                          'quote':'increased 6.0% versus the prior year quarter.'}}
++        quote='Comparable restaurant sales increased 5.8%, and comparable retail sales increased 6.0% versus the prior year quarter.'
++        result=split_wrapped_source_quote({'source_id':'release:L1','quote':quote},sources)
++        self.assertEqual([r['source_id'] for r in result],['release:L1','release:L2'])
++        self.assertEqual(result[1]['quote'],'increased 6.0% versus the prior year quarter.')
++        sources['release:L2']['quote']='increased 6.0% versus the prior year quarter'
++        punct=split_wrapped_source_quote({'source_id':'release:L1','quote':quote},sources)
++        self.assertEqual(punct[1]['quote'],'increased 6.0% versus the prior year quarter')
++        sources['release:L2']['quote']+='.'
++        self.assertIsNone(split_wrapped_source_quote({'source_id':'release:L1','quote':quote.replace('6.0%','9.0%')},sources))
++        sources['release:L2']['filing']='other'
++        self.assertIsNone(split_wrapped_source_quote({'source_id':'release:L1','quote':quote},sources))
++
++    def test_split_item_headings_select_mda_and_stop_at_market_risk(self):
++        text = ('Item 7. Contents\nItem 7A. Contents\n'
++                'It em 7. Management discussion\n' + 'Operating discussion. ' * 12 +
++                '\nIte m 7A. Market risk\nRisk details.\nIt em 8. Statements')
++        lines = text.splitlines()
++        selected = [lines[i] for i in section_ranges(text, '7')]
++        self.assertEqual(selected[0], 'It em 7. Management discussion')
++        self.assertNotIn('Ite m 7A. Market risk', selected)
++
+     def test_incorporated_mda_is_limited_to_its_section(self):
+         text = ('Financial report\nManagement’s Discussion and Analysis\n' +
+                 'Management discusses operating results and liquidity, subject to execution risk.\n' * 4 +
+@@ -237,7 +349,7 @@ class RoleTests(unittest.TestCase):
+         self.assertTrue(repair['previous_draft_to_repair']['parts'])
+         self.assertTrue(any('literal' in rule for rule in repair['format_rules']))
+         financial = [p for r,p in calls.requests if r == FINANCIAL][-1]
+-        self.assertTrue(any('NO digits' in rule for rule in financial['expected_output']['format_rules']))
++        self.assertTrue(any('no numbers in digits or words' in rule for rule in financial['expected_output']['format_rules']))
+ 
+     def test_code_failures_cannot_be_overridden_and_invalid_claims_withheld(self):
+         calls = FakeCalls(invalid=True)
+diff --git a/source_table_context.py b/source_table_context.py
+new file mode 100644
+index 0000000..ab8bb08
+--- /dev/null
++++ b/source_table_context.py
+@@ -0,0 +1,71 @@
++"""Lossless tabular packing of repeated source records for model context."""
++from copy import deepcopy
++import json
++
++RULE = ('Some context groups are encoded as source_record_table objects. Each group has '
++        'shared_fields and records. Each record is a dictionary with its own source_id '
++        'and quote; its complete original fields are the union of shared_fields and '
++        'that dictionary. Cite the exact source_id value next to its quote, never the '
++        'word source_id or quote. Do not combine rows or invent absent fields. '
++        'All source records are retained.')
++
++
++def pack_source_tables(packet):
++    packed = deepcopy(packet)
++    for group, records in packed.get('context', {}).items():
++        if not (isinstance(records, list) and records and all(
++                isinstance(row, dict) and 'source_id' in row and 'kind' in row for row in records)):
++            continue
++        shared = {key: value for key, value in records[0].items()
++                  if key in ('kind', 'document', 'filing', 'filing_period_end') and
++                  all(key in record and json.dumps(record[key],sort_keys=True)==json.dumps(value,sort_keys=True)
++                      for record in records)}
++        rows = [{key: value for key, value in record.items() if key not in shared}
++                for record in records]
++        packed['context'][group] = {'encoding': 'source_record_table_v1',
++                                    'shared_fields': shared, 'records': rows}
++    packed.setdefault('expected_output', {})['source_record_table_rules'] = RULE
++    return packed
++
++
++def unpack_source_tables(packet):
++    unpacked = deepcopy(packet)
++    for group, table in unpacked.get('context', {}).items():
++        if not isinstance(table, dict) or table.get('encoding') not in {'source_record_table_v1','source_record_table_v2'}:
++            continue
++        records = []
++        for row in table['records']:
++            if table['encoding'] == 'source_record_table_v2':
++                fields = table.get('fields', [])
++                if not isinstance(fields, list) or len(fields) != len(set(fields)) or not isinstance(row, list) or len(row) != len(fields):
++                    raise ValueError('Invalid positional source table record')
++                row = dict(zip(fields, row))
++            if not isinstance(row, dict) or set(row) & set(table['shared_fields']):
++                raise ValueError('Invalid source table record')
++            records.append({**table['shared_fields'], **row})
++        unpacked['context'][group] = records
++    unpacked['expected_output'].pop('source_record_table_rules', None)
++    return unpacked
++
++
++def pack_dense_tables(packet):
++    """Pack uniform source-record tables into lossless positional rows."""
++    packed = pack_source_tables(packet)
++    for table in packed.get('context', {}).values():
++        if not isinstance(table, dict) or table.get('encoding') != 'source_record_table_v1':
++            continue
++        rows = table['records']
++        fields = list(rows[0]) if rows else []
++        if not fields or not all(set(row) == set(fields) for row in rows):
++            continue
++        table['encoding'] = 'source_record_table_v2'
++        table['fields'] = fields
++        table['records'] = [[row[key] for key in fields] for row in rows]
++    packed.setdefault('expected_output', {})['source_record_table_rules'] = (
++        'Some context groups are source record tables. Each has shared_fields and records. '
++        'In source_record_table_v1 each row is a dictionary. In source_record_table_v2 '
++        'each row is an array whose values correspond in order to the fields array. '
++        'Combine named row fields with shared_fields to recover the exact original record. '
++        'Cite each exact source_id beside its quote; never combine rows or invent fields. '
++        'All source records are retained.')
++    return packed
+diff --git a/test_source_table_context.py b/test_source_table_context.py
+new file mode 100644
+index 0000000..9e50522
+--- /dev/null
++++ b/test_source_table_context.py
+@@ -0,0 +1,51 @@
++import unittest
++
++from source_table_context import pack_source_tables, pack_dense_tables, unpack_source_tables
++
++
++class SourceTableTests(unittest.TestCase):
++    def test_roundtrip_preserves_distinct_records_and_missing_fields(self):
++        packet = {'task': 'Read both periods', 'context': {
++            'mda': [{'source_id': '10-K:L7', 'kind': 'line', 'quote': 'Revenue $12 million',
++                     'period_end': '2026-09-30', 'unit': None},
++                    {'source_id': '10-K:L8', 'kind': 'line', 'quote': 'Prior $9 million',
++                     'period_end': '2025-09-30'},
++                    {'source_id': '10-K:L9', 'kind': 'line', 'quote': '', 'unit': 'USD'}],
++            'other': ['keep', 'this']}, 'expected_output': {'parts': ['Overview']}}
++        original = repr(packet)
++        packed = pack_source_tables(packet)
++        self.assertEqual(unpack_source_tables(packed), packet)
++        self.assertEqual(repr(packet), original)
++        self.assertEqual(len(packed['context']['mda']['records']), 3)
++
++    def test_dense_rows_round_trip_and_reject_malformed(self):
++        packet={'task':'retain all','context':{'mda':[
++          {'source_id':'a','kind':'line','quote':'one','document':'10-K'},
++          {'source_id':'b','kind':'line','quote':'two','document':'10-K'}]},'expected_output':{}}
++        packed=pack_dense_tables(packet)
++        self.assertEqual(packed['context']['mda']['encoding'],'source_record_table_v2')
++        self.assertEqual(unpack_source_tables(packed),packet)
++        packed['context']['mda']['records'][0].pop()
++        with self.assertRaises(ValueError):unpack_source_tables(packed)
++
++    def test_invalid_row_is_rejected(self):
++        packet = {'context': {'mda': [{'source_id': 'x', 'kind': 'line', 'quote': 'a'}]},
++                  'expected_output': {}}
++        packed = pack_source_tables(packet)
++        packed['context']['mda']['records'][0]['kind'] = 'forged'
++        with self.assertRaises(ValueError):
++            unpack_source_tables(packed)
++
++    def test_boolean_and_numeric_values_are_not_coalesced(self):
++        packet={'context':{'rows':[{'source_id':'a','kind':'line','quote':'a','filing_period_end':True},
++                                   {'source_id':'b','kind':'line','quote':'b','filing_period_end':1}]},
++                'expected_output':{}}
++        packed=pack_source_tables(packet)
++        self.assertNotIn('filing_period_end',packed['context']['rows']['shared_fields'])
++        rows=unpack_source_tables(packed)['context']['rows']
++        self.assertIs(type(rows[0]['filing_period_end']),bool)
++        self.assertIs(type(rows[1]['filing_period_end']),int)
++
++
++if __name__ == '__main__':
++    unittest.main()

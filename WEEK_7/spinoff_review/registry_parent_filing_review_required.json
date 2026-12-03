@@ -1,0 +1,773 @@
+{
+  "names": [
+    {
+      "cik": "2067876",
+      "name": "Versant Media Group, Inc.",
+      "registration_date": "2025-09-18",
+      "registration_source": {
+        "filing": "0001193125-25-306792",
+        "form": "10-12B/A",
+        "document": "https://www.sec.gov/Archives/edgar/data/2067876/000119312525306792/0001193125-25-306792-index.html",
+        "section": "Form index and filing folder",
+        "quote": "Information statement absent from inspected documents",
+        "line": null
+      },
+      "information_statement": true,
+      "facts": {
+        "parent_name": null,
+        "parent_cik": null,
+        "distribution_ratio": {
+          "value": "one share of Versant common stock for every twenty-five shares of Comcast common stock, Comcast will distribute approximately 144,150,019 shares of Versant Class A common stock and approximately 377,775 shares of Versant Class B common stock to Comcast shareholders",
+          "sources": [
+            {
+              "filing": "0001193125-25-306792",
+              "form": "10-12B/A",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000119312525306792/d894612dex991.htm",
+              "section": "SUMMARY OF THE SEPARATION",
+              "line": 280,
+              "quote": "Based on the approximately 3,603,750,474 shares of Comcast Class A common stock and 9,444,375 shares of Comcast Class B common stock outstanding on November 21, 2025, and applying the distribution ratio of one share of Versant common stock for every twenty-five shares of Comcast common stock, Comcast will distribute approximately 144,150,019 shares of Versant Class A common stock and approximately 377,775 shares of Versant Class B common stock to Comcast shareholders.",
+              "filing_date": "2025-12-03",
+              "cik": "2067876"
+            }
+          ]
+        },
+        "record_date": {
+          "value": "2025-12-16",
+          "sources": [
+            {
+              "filing": "0001193125-25-306792",
+              "form": "10-12B/A",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000119312525306792/d894612dex991.htm",
+              "section": "QUESTIONS AND ANSWERS ABOUT THE SEPARATION",
+              "line": 200,
+              "quote": "A: The record date for the Distribution is December 16, 2025, and ownership will be determined as of the close of business on that date. When we refer to the record date in this information statement, we are referring to that time and date.",
+              "filing_date": "2025-12-03",
+              "cik": "2067876"
+            }
+          ]
+        },
+        "distribution_date": {
+          "value": "2026-01-02",
+          "sources": [
+            {
+              "filing": "0001193125-25-306792",
+              "form": "10-12B/A",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000119312525306792/d894612dex991.htm",
+              "section": "SUMMARY OF THE SEPARATION",
+              "line": 278,
+              "quote": "Distribution Date The Distribution Date is January 2, 2026.",
+              "filing_date": "2025-12-03",
+              "cik": "2067876"
+            }
+          ]
+        },
+        "shares_at_separation": null,
+        "insider_percent": null,
+        "equity_awards": null,
+        "ticker": {
+          "value": "VSNT",
+          "sources": [
+            {
+              "filing": "0000950103-26-000080",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000095010326000080/dp239186_ex9901.htm",
+              "section": "The spin-off establishes VERSANT as an industry-changing independent media company uniquely positioned to accelerate transformation",
+              "line": 6,
+              "quote": "Shares begin trading on Nasdaq under the ticker symbol VSNT",
+              "filing_date": "2026-01-05",
+              "cik": "2067876"
+            },
+            {
+              "filing": "0000950103-26-000080",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000095010326000080/dp239186_ex9901.htm",
+              "section": "The spin-off establishes VERSANT as an industry-changing independent media company uniquely positioned to accelerate transformation",
+              "line": 7,
+              "quote": "New York, NY \u2013 January 5, 2026 \u2013 VERSANT (Nasdaq: VSNT) today announced the completion of its spin-off from Comcast (Nasdaq: CMCSA). VERSANT will commence trading today on the Nasdaq Stock Market under the ticker symbol VSNT.",
+              "filing_date": "2026-01-05",
+              "cik": "2067876"
+            }
+          ]
+        },
+        "calendar": {
+          "value": "NASDAQ",
+          "sources": [
+            {
+              "filing": "0000950103-26-000080",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000095010326000080/dp239186_ex9901.htm",
+              "section": "VERSANT BEGINS TRADING ON NASDAQ TODAY AS INDEPENDENT COMPANY FOLLOWING COMPLETION OF COMCAST SPIN-OFF",
+              "line": 3,
+              "quote": "VERSANT BEGINS TRADING ON NASDAQ TODAY AS INDEPENDENT COMPANY FOLLOWING COMPLETION OF COMCAST SPIN-OFF",
+              "filing_date": "2026-01-05",
+              "cik": "2067876"
+            },
+            {
+              "filing": "0000950103-26-000080",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000095010326000080/dp239186_ex0201.htm",
+              "section": "W I T N E S S E T H:",
+              "line": 372,
+              "quote": "Section 2.01. Information Statement; Listing . Prior to the Distribution Time, Comcast shall mail (or shall have mailed) the Information Statement to the holders of Comcast Common Stock as of the Record Date. At or prior to the Distribution Time, Comcast and SpinCo shall take (or shall have taken) all such actions as may be necessary or appropriate under the securities or blue sky laws of states or other political subdivisions of the United States and shall use commercially reasonable efforts to comply with all applicable foreign securities laws in connection with the transactions contemplated by this Agreement and the Ancillary Agreements. Prior to the Distribution Time, SpinCo shall prepare, file and pursue (or shall have prepared, filed and pursued) an application to permit listing of the SpinCo Class A Common Stock on NASDAQ and shall give NASDAQ advance notice of the Record Date in compliance with Rule 10b-17 under the Exchange Act.",
+              "filing_date": "2026-01-05",
+              "cik": "2067876"
+            },
+            {
+              "filing": "0000950103-26-000080",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000095010326000080/dp239186_ex0201.htm",
+              "section": "W I T N E S S E T H:",
+              "line": 424,
+              "quote": "(vi) the SpinCo Class A Common Stock to be delivered in the Distribution shall have been approved for listing on NASDAQ, subject to official notice of issuance;",
+              "filing_date": "2026-01-05",
+              "cik": "2067876"
+            }
+          ]
+        },
+        "us_listing": {
+          "value": true,
+          "sources": [
+            {
+              "filing": "0000950103-26-000080",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000095010326000080/dp239186_ex9901.htm",
+              "section": "VERSANT BEGINS TRADING ON NASDAQ TODAY AS INDEPENDENT COMPANY FOLLOWING COMPLETION OF COMCAST SPIN-OFF",
+              "line": 3,
+              "quote": "VERSANT BEGINS TRADING ON NASDAQ TODAY AS INDEPENDENT COMPANY FOLLOWING COMPLETION OF COMCAST SPIN-OFF",
+              "filing_date": "2026-01-05",
+              "cik": "2067876"
+            },
+            {
+              "filing": "0000950103-26-000080",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000095010326000080/dp239186_ex0201.htm",
+              "section": "W I T N E S S E T H:",
+              "line": 372,
+              "quote": "Section 2.01. Information Statement; Listing . Prior to the Distribution Time, Comcast shall mail (or shall have mailed) the Information Statement to the holders of Comcast Common Stock as of the Record Date. At or prior to the Distribution Time, Comcast and SpinCo shall take (or shall have taken) all such actions as may be necessary or appropriate under the securities or blue sky laws of states or other political subdivisions of the United States and shall use commercially reasonable efforts to comply with all applicable foreign securities laws in connection with the transactions contemplated by this Agreement and the Ancillary Agreements. Prior to the Distribution Time, SpinCo shall prepare, file and pursue (or shall have prepared, filed and pursued) an application to permit listing of the SpinCo Class A Common Stock on NASDAQ and shall give NASDAQ advance notice of the Record Date in compliance with Rule 10b-17 under the Exchange Act.",
+              "filing_date": "2026-01-05",
+              "cik": "2067876"
+            },
+            {
+              "filing": "0000950103-26-000080",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2067876/000095010326000080/dp239186_ex0201.htm",
+              "section": "W I T N E S S E T H:",
+              "line": 424,
+              "quote": "(vi) the SpinCo Class A Common Stock to be delivered in the Distribution shall have been approved for listing on NASDAQ, subject to official notice of issuance;",
+              "filing_date": "2026-01-05",
+              "cik": "2067876"
+            }
+          ]
+        }
+      },
+      "parent_distribution": null,
+      "trading_evidence": {
+        "value": "2026-01-05",
+        "sources": [
+          {
+            "filing": "0000950103-26-000115",
+            "form": "4",
+            "document": "https://data.sec.gov/submissions/CIK0002067876.json",
+            "section": "Own EDGAR filing index",
+            "line": null,
+            "quote": "2067876 | 4 | 2026-01-05",
+            "filing_date": "2026-01-05"
+          }
+        ]
+      },
+      "listing_evidence": {
+        "value": true,
+        "sources": [
+          {
+            "filing": "0001354457-25-001098",
+            "form": "CERT",
+            "document": "https://www.sec.gov/Archives/edgar/data/2067876/000135445725001098/VSNT_Form10_Cert_2067876.pdf",
+            "section": "Document",
+            "line": 24,
+            "quote": "We further certify that the security described above has been approved by the Exchange for listing and",
+            "filing_date": "2025-11-06",
+            "cik": "2067876"
+          }
+        ]
+      },
+      "drop_evidence": [],
+      "inspection_complete": true,
+      "price_error": "Expected exactly one Close for 2026-01-05; found 0. The source may omit this date or limit its historical window; no older price was substituted."
+    },
+    {
+      "cik": "2128626",
+      "name": "Vylor Inc.",
+      "registration_date": "2026-06-29",
+      "registration_source": {
+        "filing": "0001193125-26-396054",
+        "form": "10-12B/A",
+        "document": "https://www.sec.gov/Archives/edgar/data/2128626/000119312526396054/0001193125-26-396054-index.html",
+        "section": "Form index and filing folder",
+        "quote": "Information statement absent from inspected documents",
+        "line": null
+      },
+      "information_statement": true,
+      "facts": {
+        "parent_name": {
+          "value": "Corteva, Inc.",
+          "sources": [
+            {
+              "filing": "0001193125-26-417083",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2128626/000119312526417083/d332956d8k.htm",
+              "section": "Item 2.01 Completion of Acquisition or Disposition of Assets.",
+              "line": 34,
+              "quote": "At 12:01 a.m., New York City time, on October 1, 2026, in connection with the Separation, the Company issued to EIDP, Inc., a wholly owned subsidiary of Corteva (\u201cEIDP\u201d), 667,302,930 shares of Company common stock (the \u201cNew Company Shares\u201d). The New Company Shares were subsequently distributed to Corteva and thereafter distributed in the Distribution. EIDP contributed to the Company 100% of the issued and outstanding shares of capital stock of Pioneer Hi-Bred International, Inc., a wholly-owned subsidiary of the Company (\u201cPHI\u201d), in exchange for (i) New Company Shares, (ii) payment of a cash distribution by the Company to EIDP in an aggregate amount equal to approximately $761 million (subject to certain adjustments) and (iii) the assumption by the Company of a portion of EIDP\u2019s $500,000,000 aggregate principal amount of 2.300% Senior Notes due July 2030, $500,000,000 aggregate principal amount of 5.125% Senior Notes due May 2032 and $600,000,000 aggregate principal amount of 4.800% Senior Notes due May 2033 (such senior notes, collectively the \u201cEIDP Notes\u201d) in connection with the private offers to exchange any and all of the outstanding EIDP Notes, to the extent held by eligible holders, for new notes of the corresponding series issued by the Company. The New Company Shares were issued without registration under the Securities Act of 1933, as amended (the \u201cSecurities Act\u201d), in reliance on the exemptions provided by Section 4(a)(2) of the Securities Act as a transaction not involving a public offering and in reliance on similar exemptions under applicable state laws.",
+              "filing_date": "2026-10-07",
+              "cik": "2128626",
+              "identity_source": {
+                "document": "https://www.sec.gov/files/company_tickers_exchange.json",
+                "section": "company identity",
+                "quote": "{\"cik\": 1755672, \"exchange\": \"NYSE\", \"name\": \"Corteva, Inc.\", \"ticker\": \"CTVA\"}",
+                "filing": "SEC company ticker/exchange index",
+                "form": "index",
+                "line": null
+              },
+              "alias_source": {
+                "filing": "0001193125-26-288697",
+                "form": "10-12B",
+                "document": "https://www.sec.gov/Archives/edgar/data/2128626/000119312526288697/ck0002128626-ex99_1.htm",
+                "section": "Document",
+                "line": 4,
+                "quote": "On October 1, 2025, we announced that our board of directors unanimously approved a plan to separate Corteva, Inc. (\u201cCorteva\u201d) into two independent, publicly traded companies through the separation of our seed operating segment into an independent, publicly traded company, Vylor Inc. (\u201cVylor\u201d), and the distribution to Corteva stockholders of all of the then issued and outstanding shares of common stock of Vylor (the \u201cspin-off\u201d).",
+                "filing_date": "2026-06-29",
+                "cik": "2128626"
+              }
+            }
+          ]
+        },
+        "parent_cik": {
+          "value": "1755672",
+          "sources": [
+            {
+              "filing": "0001193125-26-417083",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2128626/000119312526417083/d332956d8k.htm",
+              "section": "Item 2.01 Completion of Acquisition or Disposition of Assets.",
+              "line": 34,
+              "quote": "At 12:01 a.m., New York City time, on October 1, 2026, in connection with the Separation, the Company issued to EIDP, Inc., a wholly owned subsidiary of Corteva (\u201cEIDP\u201d), 667,302,930 shares of Company common stock (the \u201cNew Company Shares\u201d). The New Company Shares were subsequently distributed to Corteva and thereafter distributed in the Distribution. EIDP contributed to the Company 100% of the issued and outstanding shares of capital stock of Pioneer Hi-Bred International, Inc., a wholly-owned subsidiary of the Company (\u201cPHI\u201d), in exchange for (i) New Company Shares, (ii) payment of a cash distribution by the Company to EIDP in an aggregate amount equal to approximately $761 million (subject to certain adjustments) and (iii) the assumption by the Company of a portion of EIDP\u2019s $500,000,000 aggregate principal amount of 2.300% Senior Notes due July 2030, $500,000,000 aggregate principal amount of 5.125% Senior Notes due May 2032 and $600,000,000 aggregate principal amount of 4.800% Senior Notes due May 2033 (such senior notes, collectively the \u201cEIDP Notes\u201d) in connection with the private offers to exchange any and all of the outstanding EIDP Notes, to the extent held by eligible holders, for new notes of the corresponding series issued by the Company. The New Company Shares were issued without registration under the Securities Act of 1933, as amended (the \u201cSecurities Act\u201d), in reliance on the exemptions provided by Section 4(a)(2) of the Securities Act as a transaction not involving a public offering and in reliance on similar exemptions under applicable state laws.",
+              "filing_date": "2026-10-07",
+              "cik": "2128626",
+              "identity_source": {
+                "document": "https://www.sec.gov/files/company_tickers_exchange.json",
+                "section": "company identity",
+                "quote": "{\"cik\": 1755672, \"exchange\": \"NYSE\", \"name\": \"Corteva, Inc.\", \"ticker\": \"CTVA\"}",
+                "filing": "SEC company ticker/exchange index",
+                "form": "index",
+                "line": null
+              },
+              "alias_source": {
+                "filing": "0001193125-26-288697",
+                "form": "10-12B",
+                "document": "https://www.sec.gov/Archives/edgar/data/2128626/000119312526288697/ck0002128626-ex99_1.htm",
+                "section": "Document",
+                "line": 4,
+                "quote": "On October 1, 2025, we announced that our board of directors unanimously approved a plan to separate Corteva, Inc. (\u201cCorteva\u201d) into two independent, publicly traded companies through the separation of our seed operating segment into an independent, publicly traded company, Vylor Inc. (\u201cVylor\u201d), and the distribution to Corteva stockholders of all of the then issued and outstanding shares of common stock of Vylor (the \u201cspin-off\u201d).",
+                "filing_date": "2026-06-29",
+                "cik": "2128626"
+              }
+            }
+          ]
+        },
+        "distribution_ratio": {
+          "value": "one share of Vylor common stock for every share of Corteva common stock",
+          "sources": [
+            {
+              "filing": "0002128626-26-000007",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2128626/000212862626000007/vylorarticle11proformafs1.htm",
+              "section": "UNAUDITED PRO FORMA CONSOLIDATED FINANCIAL STATEMENTS",
+              "line": 9,
+              "quote": "\u2022 the pro rata distribution of our issued and outstanding common stock by Corteva in connection with the Vylor Separation, on the basis of one share of Vylor common stock for every share of Corteva common stock; and",
+              "filing_date": "2026-11-12",
+              "cik": "2128626"
+            }
+          ]
+        },
+        "record_date": {
+          "value": "2026-09-24",
+          "sources": [
+            {
+              "filing": "0001193125-26-402928",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2128626/000119312526402928/ck0002128626-ex99_1.htm",
+              "section": "SUMMARY OF THE SPIN-OFF",
+              "line": 266,
+              "quote": "Record date The record date for the distribution is the close of business on September 24, 2026.",
+              "filing_date": "2026-09-25",
+              "cik": "2128626"
+            }
+          ]
+        },
+        "distribution_date": {
+          "value": "2026-10-01",
+          "sources": [
+            {
+              "filing": "0001193125-26-409895",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526409895/d116808d8k.htm",
+              "section": "Item 8.01 Other Events",
+              "line": 43,
+              "quote": "On October 1, 2026, Corteva, Inc. (\u201cCorteva\u201d) completed its previously announced separation into two independent, publicly traded companies through the separation (\u201cSeparation\u201d) of Corteva\u2019s seed operating segment into an independent, publicly traded company, Vylor Inc. (\u201cVylor\u201d). The Separation was effected through a pro rata distribution of all of the outstanding shares of common stock, par value $0.01 per share, of Vylor to holders of common stock, par value $0.01 per share, of Corteva as of the close of business on September 24, 2026 (the \u201cDistribution\u201d).",
+              "filing_date": "2026-10-01",
+              "cik": "1755672"
+            }
+          ],
+          "filing_date": "2026-10-01",
+          "completed": true
+        },
+        "shares_at_separation": null,
+        "insider_percent": null,
+        "equity_awards": null,
+        "ticker": {
+          "value": "VYLR",
+          "sources": [
+            {
+              "filing": "0001193125-26-402928",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2128626/000119312526402928/ck0002128626-ex99_1.htm",
+              "section": "Document",
+              "line": 9,
+              "quote": "We expect Vylor common stock to be approved for listing on the New York Stock Exchange (\u201cNYSE\u201d) under the ticker symbol \u201cVYLR.\u201d Following the spin-off, Corteva common stock will continue to trade on the NYSE under the existing ticker symbol, \u201cCTVA.\u201d",
+              "filing_date": "2026-09-25",
+              "cik": "2128626"
+            }
+          ]
+        },
+        "calendar": {
+          "value": "NYSE",
+          "sources": [
+            {
+              "filing": "0002128626-26-000007",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2128626/000212862626000007/vylorarticle11proformafs1.htm",
+              "section": "UNAUDITED PRO FORMA CONSOLIDATED FINANCIAL STATEMENTS",
+              "line": 3,
+              "quote": "On October 1, 2026, Corteva, Inc. (\"Corteva\") completed its previously announced separation into two independent, publicly traded companies - one comprising its Crop Protection Business (\"New Corteva\" or the \"Crop Protection Business\") and the other comprising its Seed Business (\u201cVylor\", \"the Company\", \u201cour,\u201d \u201cwe,\u201d or \"the Seed Business\") - by means of a pro rata distribution of all of the then-outstanding shares of Vylor (inclusive of the Seed Business) common stock to Corteva stockholders in a transaction that is intended to be tax-free to Corteva's stockholders for U.S. federal income tax purposes (the \"Vylor Separation\"). Vylor's common stock commenced regular-way trading on the New York Stock Exchange under the symbol \"VYLR\" on October 1, 2026. Irrespective of the legal form of the Vylor Separation, for accounting and financial reporting purposes, Corteva\u2019s Crop Protection Business is presented as being spun off from Corteva. This presentation is in accordance with U.S. GAAP and is primarily a result of, among other factors, Vylor\u2019s relative significance to New Corteva.",
+              "filing_date": "2026-11-12",
+              "cik": "2128626"
+            }
+          ]
+        },
+        "us_listing": {
+          "value": true,
+          "sources": [
+            {
+              "filing": "0002128626-26-000007",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2128626/000212862626000007/vylorarticle11proformafs1.htm",
+              "section": "UNAUDITED PRO FORMA CONSOLIDATED FINANCIAL STATEMENTS",
+              "line": 3,
+              "quote": "On October 1, 2026, Corteva, Inc. (\"Corteva\") completed its previously announced separation into two independent, publicly traded companies - one comprising its Crop Protection Business (\"New Corteva\" or the \"Crop Protection Business\") and the other comprising its Seed Business (\u201cVylor\", \"the Company\", \u201cour,\u201d \u201cwe,\u201d or \"the Seed Business\") - by means of a pro rata distribution of all of the then-outstanding shares of Vylor (inclusive of the Seed Business) common stock to Corteva stockholders in a transaction that is intended to be tax-free to Corteva's stockholders for U.S. federal income tax purposes (the \"Vylor Separation\"). Vylor's common stock commenced regular-way trading on the New York Stock Exchange under the symbol \"VYLR\" on October 1, 2026. Irrespective of the legal form of the Vylor Separation, for accounting and financial reporting purposes, Corteva\u2019s Crop Protection Business is presented as being spun off from Corteva. This presentation is in accordance with U.S. GAAP and is primarily a result of, among other factors, Vylor\u2019s relative significance to New Corteva.",
+              "filing_date": "2026-11-12",
+              "cik": "2128626"
+            }
+          ]
+        }
+      },
+      "parent_distribution": {
+        "value": "2026-10-01",
+        "sources": [
+          {
+            "filing": "0001193125-26-409895",
+            "form": "8-K",
+            "document": "https://www.sec.gov/Archives/edgar/data/1755672/000119312526409895/d116808d8k.htm",
+            "section": "Item 8.01 Other Events",
+            "line": 43,
+            "quote": "On October 1, 2026, Corteva, Inc. (\u201cCorteva\u201d) completed its previously announced separation into two independent, publicly traded companies through the separation (\u201cSeparation\u201d) of Corteva\u2019s seed operating segment into an independent, publicly traded company, Vylor Inc. (\u201cVylor\u201d). The Separation was effected through a pro rata distribution of all of the outstanding shares of common stock, par value $0.01 per share, of Vylor to holders of common stock, par value $0.01 per share, of Corteva as of the close of business on September 24, 2026 (the \u201cDistribution\u201d).",
+            "filing_date": "2026-10-01",
+            "cik": "1755672"
+          }
+        ],
+        "filing_date": "2026-10-01",
+        "completed": true
+      },
+      "trading_evidence": {
+        "value": "2026-10-05",
+        "sources": [
+          {
+            "filing": "0001225208-26-008263",
+            "form": "4",
+            "document": "https://data.sec.gov/submissions/CIK0002128626.json",
+            "section": "Own EDGAR filing index",
+            "line": null,
+            "quote": "2128626 | 4 | 2026-10-05",
+            "filing_date": "2026-10-05"
+          }
+        ]
+      },
+      "listing_evidence": {
+        "value": true,
+        "sources": [
+          {
+            "filing": "0000876661-26-000785",
+            "form": "CERT",
+            "document": "https://www.sec.gov/Archives/edgar/data/2128626/000087666126000785/VYLR092326.pdf",
+            "section": "Document",
+            "line": 29,
+            "quote": "The New York Stock Exchange certifies its approval for listing and registration of the",
+            "filing_date": "2026-09-23",
+            "cik": "2128626"
+          }
+        ]
+      },
+      "drop_evidence": [],
+      "inspection_complete": true,
+      "first_price": {
+        "ticker": "VYLR",
+        "close": "67.26",
+        "trading_date": "2026-10-02",
+        "regular_session_close": "2026-10-02T20:00:00+00:00",
+        "distribution_date": "2026-10-01",
+        "calendar": "NYSE",
+        "source": "Stock Analysis",
+        "source_url": "https://stockanalysis.com/stocks/vylr/history/",
+        "price_field": "Close",
+        "adjusted": false,
+        "session": "regular-way, first date after distribution"
+      }
+    },
+    {
+      "cik": "2132873",
+      "name": "MSG Rangers Corp.",
+      "registration_date": "2026-08-14",
+      "registration_source": {
+        "filing": "0001193125-26-409182",
+        "form": "10-12B/A",
+        "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526409182/0001193125-26-409182-index.html",
+        "section": "Form index and filing folder",
+        "quote": "Information statement absent from inspected documents",
+        "line": null
+      },
+      "information_statement": true,
+      "facts": {
+        "parent_name": {
+          "value": "MSG Knickerbockers Corp.",
+          "sources": [
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862d8k.htm",
+              "section": "Item 1.01",
+              "line": 33,
+              "quote": "On October 26, 2026, MSG Knickerbockers Corp. (formerly Madison Square Garden Sports Corp. and referred herein as \u201cMSG Knicks\u201d) effected the distribution (the \u201cDistribution\u201d) of all of the issued and outstanding shares of the common stock of MSG Rangers Corp. (formerly MSGS Spinco, Inc., and referred to herein as the \u201cCompany\u201d). In the Distribution, (a) each holder of MSG Knicks Class A common stock, par value $0.01 per share (\u201cMSG Knicks Class A Common Stock\u201d), received one share of the Company\u2019s Class A common stock, par value $0.01 per share (\u201cCompany Class A Common Stock\u201d), for every two shares of MSG Knicks Class A Common Stock held of record as of the close of business, New York City time, on October 20, 2026 (the \u201cRecord Date\u201d) and (b) each holder of MSG Knicks Class B common stock, par value $0.01 per share (\u201cMSG Knicks Class B Common Stock\u201d), received one share of the Company\u2019s Class B common stock, par value $0.01 per share (\u201cCompany Class B Common Stock\u201d) for every two shares of MSG Knicks Class B Common Stock held of record as of the close of business, New York City time, on the Record Date. In the Distribution, an aggregate of 9,794,568 shares of Company Class A Common Stock and 2,264,754 shares of Company Class B Common Stock were distributed, with any fractional shares converted to cash and paid to stockholders. In addition, in connection with the Distribution, 46,005 shares of Company Class A Common Stock were distributed in respect of MSG Knicks non-employee director restricted stock units to the applicable holders as of the Record Date.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            }
+          ]
+        },
+        "parent_cik": {
+          "value": "1636519",
+          "sources": [
+            {
+              "document": "https://www.sec.gov/files/company_tickers_exchange.json",
+              "section": "company identity",
+              "quote": "{\"cik\": 1636519, \"name\": \"MSG Knickerbockers Corp.\", \"ticker\": \"MSGK\", \"exchange\": \"NYSE\"}",
+              "filing": "SEC company ticker/exchange index",
+              "form": "index",
+              "line": null
+            }
+          ]
+        },
+        "distribution_ratio": {
+          "value": "one MSG Rangers share for every two corresponding MSG Knickerbockers shares",
+          "sources": [
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862d8k.htm",
+              "section": "Item 1.01",
+              "line": 33,
+              "quote": "On October 26, 2026, MSG Knickerbockers Corp. (formerly Madison Square Garden Sports Corp. and referred herein as \u201cMSG Knicks\u201d) effected the distribution (the \u201cDistribution\u201d) of all of the issued and outstanding shares of the common stock of MSG Rangers Corp. (formerly MSGS Spinco, Inc., and referred to herein as the \u201cCompany\u201d). In the Distribution, (a) each holder of MSG Knicks Class A common stock, par value $0.01 per share (\u201cMSG Knicks Class A Common Stock\u201d), received one share of the Company\u2019s Class A common stock, par value $0.01 per share (\u201cCompany Class A Common Stock\u201d), for every two shares of MSG Knicks Class A Common Stock held of record as of the close of business, New York City time, on October 20, 2026 (the \u201cRecord Date\u201d) and (b) each holder of MSG Knicks Class B common stock, par value $0.01 per share (\u201cMSG Knicks Class B Common Stock\u201d), received one share of the Company\u2019s Class B common stock, par value $0.01 per share (\u201cCompany Class B Common Stock\u201d) for every two shares of MSG Knicks Class B Common Stock held of record as of the close of business, New York City time, on the Record Date. In the Distribution, an aggregate of 9,794,568 shares of Company Class A Common Stock and 2,264,754 shares of Company Class B Common Stock were distributed, with any fractional shares converted to cash and paid to stockholders. In addition, in connection with the Distribution, 46,005 shares of Company Class A Common Stock were distributed in respect of MSG Knicks non-employee director restricted stock units to the applicable holders as of the Record Date.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            }
+          ]
+        },
+        "record_date": {
+          "value": "2026-10-20",
+          "sources": [
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862d8k.htm",
+              "section": "Item 1.01",
+              "line": 33,
+              "quote": "On October 26, 2026, MSG Knickerbockers Corp. (formerly Madison Square Garden Sports Corp. and referred herein as \u201cMSG Knicks\u201d) effected the distribution (the \u201cDistribution\u201d) of all of the issued and outstanding shares of the common stock of MSG Rangers Corp. (formerly MSGS Spinco, Inc., and referred to herein as the \u201cCompany\u201d). In the Distribution, (a) each holder of MSG Knicks Class A common stock, par value $0.01 per share (\u201cMSG Knicks Class A Common Stock\u201d), received one share of the Company\u2019s Class A common stock, par value $0.01 per share (\u201cCompany Class A Common Stock\u201d), for every two shares of MSG Knicks Class A Common Stock held of record as of the close of business, New York City time, on October 20, 2026 (the \u201cRecord Date\u201d) and (b) each holder of MSG Knicks Class B common stock, par value $0.01 per share (\u201cMSG Knicks Class B Common Stock\u201d), received one share of the Company\u2019s Class B common stock, par value $0.01 per share (\u201cCompany Class B Common Stock\u201d) for every two shares of MSG Knicks Class B Common Stock held of record as of the close of business, New York City time, on the Record Date. In the Distribution, an aggregate of 9,794,568 shares of Company Class A Common Stock and 2,264,754 shares of Company Class B Common Stock were distributed, with any fractional shares converted to cash and paid to stockholders. In addition, in connection with the Distribution, 46,005 shares of Company Class A Common Stock were distributed in respect of MSG Knicks non-employee director restricted stock units to the applicable holders as of the Record Date.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            }
+          ]
+        },
+        "distribution_date": {
+          "value": "2026-10-26",
+          "sources": [
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862d8k.htm",
+              "section": "Item 1.01",
+              "line": 33,
+              "quote": "On October 26, 2026, MSG Knickerbockers Corp. (formerly Madison Square Garden Sports Corp. and referred herein as \u201cMSG Knicks\u201d) effected the distribution (the \u201cDistribution\u201d) of all of the issued and outstanding shares of the common stock of MSG Rangers Corp. (formerly MSGS Spinco, Inc., and referred to herein as the \u201cCompany\u201d). In the Distribution, (a) each holder of MSG Knicks Class A common stock, par value $0.01 per share (\u201cMSG Knicks Class A Common Stock\u201d), received one share of the Company\u2019s Class A common stock, par value $0.01 per share (\u201cCompany Class A Common Stock\u201d), for every two shares of MSG Knicks Class A Common Stock held of record as of the close of business, New York City time, on October 20, 2026 (the \u201cRecord Date\u201d) and (b) each holder of MSG Knicks Class B common stock, par value $0.01 per share (\u201cMSG Knicks Class B Common Stock\u201d), received one share of the Company\u2019s Class B common stock, par value $0.01 per share (\u201cCompany Class B Common Stock\u201d) for every two shares of MSG Knicks Class B Common Stock held of record as of the close of business, New York City time, on the Record Date. In the Distribution, an aggregate of 9,794,568 shares of Company Class A Common Stock and 2,264,754 shares of Company Class B Common Stock were distributed, with any fractional shares converted to cash and paid to stockholders. In addition, in connection with the Distribution, 46,005 shares of Company Class A Common Stock were distributed in respect of MSG Knicks non-employee director restricted stock units to the applicable holders as of the Record Date.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            }
+          ]
+        },
+        "shares_at_separation": null,
+        "insider_percent": null,
+        "equity_awards": null,
+        "ticker": {
+          "value": "MSGR",
+          "sources": [
+            {
+              "document": "https://www.sec.gov/files/company_tickers_exchange.json",
+              "section": "company identity",
+              "quote": "{\"cik\": 2132873, \"exchange\": \"NYSE\", \"name\": \"MSG Rangers Corp.\", \"ticker\": \"MSGR\"}",
+              "filing": "SEC company ticker/exchange index",
+              "form": "index",
+              "line": null
+            }
+          ]
+        },
+        "calendar": {
+          "value": "NYSE",
+          "sources": [
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex41.htm",
+              "section": "WITNESSETH :",
+              "line": 43,
+              "quote": "(i) \u201c Market Price \u201d of a share of Class A Common Stock shall mean the weighted average of the closing prices for the Class A Common Stock on each Trading Day (as defined below) in the 30-day period ending on the day prior to the date of determination as reported in the consolidated transaction reporting system of the New York Stock Exchange or on the comparable reporting system of such other exchange or trading system that is at the time the principal market for the Class A Common Stock.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex41.htm",
+              "section": "WITNESSETH :",
+              "line": 44,
+              "quote": "(ii) \u201c Trading Day \u201d shall mean any day on which trading takes place on the New York Stock Exchange or such other exchange or trading system that is at the time the principal market for the Class A Common Stock.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex41.htm",
+              "section": "WITNESSETH :",
+              "line": 69,
+              "quote": "(f) Cause all such Registered Class A to be listed on the New York Stock Exchange or on any other securities exchange on which the Class A Common Stock is then listed, provided that the applicable listing requirements are satisfied.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex41.htm",
+              "section": "WITNESSETH :",
+              "line": 81,
+              "quote": "Other than in the case of ( a ) a registration at the request of a Qualifying Creditor or ( b ) a demand registration under Section 2(a) after the second such registration (each registration referred to in clause (a) or (b), a \u201c Designated Registration \u201d), all expenses incident to the performance of or compliance with this Agreement by the Company, including, without limitation, all registration and filing fees, fees and expenses of compliance with securities or blue sky laws (including reasonable fees and disbursements of counsel in connection with blue sky qualifications of the Registered Class A), printing expenses, messenger and delivery expenses, internal expenses (including, without limitation, all salaries and expenses of its officers and employees performing legal or accounting duties), the fees and expenses incurred in connection with the listing of the Registered Class A on the New York Stock Exchange or any other securities exchange on which such Class A Common Stock is then listed, fees and disbursements of counsel for the Company and its independent certified public accountants (including the expenses of any special audit or comfort letters required by or incident to such performance), securities acts liability insurance (if the Company elects to obtain such insurance), the fees and expenses of any special experts retained by the Company in connection with such registration, the fees and expenses of other persons retained by the Company, including transfer agents, trustees, depositories and registrars (all such expenses being herein called \u201c Registration Expenses \u201d), will be borne by the Company. In the case of a Designated Registration, all Registration Expenses other than internal expenses of the Company and securities acts liability insurance obtained by the Company at its election, shall be borne by the Qualifying Creditor or the Children Trust Holders participating in the offering, as the case may be. The Company will not have any responsibility for any of the expenses of any Children Trust Party incurred in connection with any registration statement hereunder, including, without limitation, underwriting discounts or commissions attributable to the sale of Registered Class A and fees and expenses of counsel for such Children Trust Party.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex42.htm",
+              "section": "WITNESSETH:",
+              "line": 32,
+              "quote": "(i) \u201c Market Price \u201d of a share of Class A Common Stock shall mean the weighted average of the closing prices for the Class A Common Stock on each Trading Day (as defined below) in the 30-day period ending on the day prior to the date of determination as reported in the consolidated transaction reporting system of the New York Stock Exchange or on the comparable reporting system of such other exchange or trading system that is at the time the principal market for the Class A Common Stock.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex42.htm",
+              "section": "WITNESSETH:",
+              "line": 33,
+              "quote": "(ii) \u201c Trading Day \u201d shall mean any day on which trading takes place on the New York Stock Exchange or such other exchange or trading system that is at the time the principal market for the Class A Common Stock.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex42.htm",
+              "section": "WITNESSETH:",
+              "line": 58,
+              "quote": "(f) Cause all such Registered Class A to be listed on the New York Stock Exchange or on any other securities exchange on which the Class A Common Stock is then listed, provided that the applicable listing requirements are satisfied.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex42.htm",
+              "section": "WITNESSETH:",
+              "line": 70,
+              "quote": "Other than in the case of ( a ) a registration at the request of a Qualifying Creditor or ( b ) a demand registration under Section 1(a) after the second such registration (each registration referred to in clause (a) or (b), a \u201c Designated Registration \u201d), all expenses incident to the performance of or compliance with this Agreement by the Company, including, without limitation, all registration and filing fees, fees and expenses of compliance with securities or blue sky laws (including reasonable fees and disbursements of counsel in connection with blue sky qualifications of the Registered Class A), printing expenses, messenger and delivery expenses, internal expenses (including, without limitation, all salaries and expenses of its officers and employees performing legal or accounting duties), the fees and expenses incurred in connection with the listing of the Registered Class A on the New York Stock Exchange or any other securities exchange on which such Class A Common Stock is then listed, fees and disbursements of counsel for the Company and its independent certified public accountants (including the expenses of any special audit or comfort letters required by or incident to such performance), securities acts liability insurance (if the Company elects to obtain such insurance), the fees and expenses of any special experts retained by the Company in connection with such registration, the fees and expenses of other persons retained by the Company, including transfer agents, trustees, depositories and registrars (all such expenses being herein called \u201c Registration Expenses \u201d), will be borne by the Company. In the case of a Designated Registration, all Registration Expenses other than internal expenses of the Company and securities acts liability insurance obtained by the",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            }
+          ]
+        },
+        "us_listing": {
+          "value": true,
+          "sources": [
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex41.htm",
+              "section": "WITNESSETH :",
+              "line": 43,
+              "quote": "(i) \u201c Market Price \u201d of a share of Class A Common Stock shall mean the weighted average of the closing prices for the Class A Common Stock on each Trading Day (as defined below) in the 30-day period ending on the day prior to the date of determination as reported in the consolidated transaction reporting system of the New York Stock Exchange or on the comparable reporting system of such other exchange or trading system that is at the time the principal market for the Class A Common Stock.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex41.htm",
+              "section": "WITNESSETH :",
+              "line": 44,
+              "quote": "(ii) \u201c Trading Day \u201d shall mean any day on which trading takes place on the New York Stock Exchange or such other exchange or trading system that is at the time the principal market for the Class A Common Stock.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex41.htm",
+              "section": "WITNESSETH :",
+              "line": 69,
+              "quote": "(f) Cause all such Registered Class A to be listed on the New York Stock Exchange or on any other securities exchange on which the Class A Common Stock is then listed, provided that the applicable listing requirements are satisfied.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex41.htm",
+              "section": "WITNESSETH :",
+              "line": 81,
+              "quote": "Other than in the case of ( a ) a registration at the request of a Qualifying Creditor or ( b ) a demand registration under Section 2(a) after the second such registration (each registration referred to in clause (a) or (b), a \u201c Designated Registration \u201d), all expenses incident to the performance of or compliance with this Agreement by the Company, including, without limitation, all registration and filing fees, fees and expenses of compliance with securities or blue sky laws (including reasonable fees and disbursements of counsel in connection with blue sky qualifications of the Registered Class A), printing expenses, messenger and delivery expenses, internal expenses (including, without limitation, all salaries and expenses of its officers and employees performing legal or accounting duties), the fees and expenses incurred in connection with the listing of the Registered Class A on the New York Stock Exchange or any other securities exchange on which such Class A Common Stock is then listed, fees and disbursements of counsel for the Company and its independent certified public accountants (including the expenses of any special audit or comfort letters required by or incident to such performance), securities acts liability insurance (if the Company elects to obtain such insurance), the fees and expenses of any special experts retained by the Company in connection with such registration, the fees and expenses of other persons retained by the Company, including transfer agents, trustees, depositories and registrars (all such expenses being herein called \u201c Registration Expenses \u201d), will be borne by the Company. In the case of a Designated Registration, all Registration Expenses other than internal expenses of the Company and securities acts liability insurance obtained by the Company at its election, shall be borne by the Qualifying Creditor or the Children Trust Holders participating in the offering, as the case may be. The Company will not have any responsibility for any of the expenses of any Children Trust Party incurred in connection with any registration statement hereunder, including, without limitation, underwriting discounts or commissions attributable to the sale of Registered Class A and fees and expenses of counsel for such Children Trust Party.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex42.htm",
+              "section": "WITNESSETH:",
+              "line": 32,
+              "quote": "(i) \u201c Market Price \u201d of a share of Class A Common Stock shall mean the weighted average of the closing prices for the Class A Common Stock on each Trading Day (as defined below) in the 30-day period ending on the day prior to the date of determination as reported in the consolidated transaction reporting system of the New York Stock Exchange or on the comparable reporting system of such other exchange or trading system that is at the time the principal market for the Class A Common Stock.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex42.htm",
+              "section": "WITNESSETH:",
+              "line": 33,
+              "quote": "(ii) \u201c Trading Day \u201d shall mean any day on which trading takes place on the New York Stock Exchange or such other exchange or trading system that is at the time the principal market for the Class A Common Stock.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex42.htm",
+              "section": "WITNESSETH:",
+              "line": 58,
+              "quote": "(f) Cause all such Registered Class A to be listed on the New York Stock Exchange or on any other securities exchange on which the Class A Common Stock is then listed, provided that the applicable listing requirements are satisfied.",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            },
+            {
+              "filing": "0001193125-26-434266",
+              "form": "8-K",
+              "document": "https://www.sec.gov/Archives/edgar/data/2132873/000119312526434266/d180862dex42.htm",
+              "section": "WITNESSETH:",
+              "line": 70,
+              "quote": "Other than in the case of ( a ) a registration at the request of a Qualifying Creditor or ( b ) a demand registration under Section 1(a) after the second such registration (each registration referred to in clause (a) or (b), a \u201c Designated Registration \u201d), all expenses incident to the performance of or compliance with this Agreement by the Company, including, without limitation, all registration and filing fees, fees and expenses of compliance with securities or blue sky laws (including reasonable fees and disbursements of counsel in connection with blue sky qualifications of the Registered Class A), printing expenses, messenger and delivery expenses, internal expenses (including, without limitation, all salaries and expenses of its officers and employees performing legal or accounting duties), the fees and expenses incurred in connection with the listing of the Registered Class A on the New York Stock Exchange or any other securities exchange on which such Class A Common Stock is then listed, fees and disbursements of counsel for the Company and its independent certified public accountants (including the expenses of any special audit or comfort letters required by or incident to such performance), securities acts liability insurance (if the Company elects to obtain such insurance), the fees and expenses of any special experts retained by the Company in connection with such registration, the fees and expenses of other persons retained by the Company, including transfer agents, trustees, depositories and registrars (all such expenses being herein called \u201c Registration Expenses \u201d), will be borne by the Company. In the case of a Designated Registration, all Registration Expenses other than internal expenses of the Company and securities acts liability insurance obtained by the",
+              "filing_date": "2026-10-27",
+              "cik": "2132873"
+            }
+          ]
+        }
+      },
+      "parent_distribution": {
+        "value": "2026-10-26",
+        "sources": [
+          {
+            "filing": "0001193125-26-434274",
+            "form": "8-K",
+            "document": "https://www.sec.gov/Archives/edgar/data/1636519/000119312526434274/d178604d8k.htm",
+            "section": "Item 2.01",
+            "line": null,
+            "quote": "On October 26, 2026, the Registrant distributed all of the issued and outstanding shares of the common stock of MSG Rangers to its stockholders (the \u201cDistribution\u201d).",
+            "filing_date": "2026-10-27",
+            "cik": "1636519"
+          }
+        ],
+        "filing_date": "2026-10-27",
+        "completed": true
+      },
+      "trading_evidence": {
+        "value": "2026-10-28",
+        "sources": [
+          {
+            "filing": "0001193125-26-436221",
+            "form": "4",
+            "document": "https://data.sec.gov/submissions/CIK0002132873.json",
+            "section": "Own EDGAR filing index",
+            "line": null,
+            "quote": "2132873 | 4 | 2026-10-28",
+            "filing_date": "2026-10-28"
+          }
+        ]
+      },
+      "listing_evidence": {
+        "value": true,
+        "sources": [
+          {
+            "filing": "0000876661-26-000818",
+            "form": "CERT",
+            "document": "https://www.sec.gov/Archives/edgar/data/2132873/000087666126000818/MSGR100726.pdf",
+            "section": "Document",
+            "line": 29,
+            "quote": "The New York Stock Exchange certifies its approval for listing and registration of the",
+            "filing_date": "2026-10-07",
+            "cik": "2132873"
+          }
+        ]
+      },
+      "drop_evidence": [],
+      "inspection_complete": true,
+      "price_error": "Corrected distribution date; first eligible regular-way close has not yet been checked."
+    }
+  ],
+  "asof": "2026-11-22",
+  "edgar_index_date": "2026-11-12",
+  "warnings": [
+    "Discovery indexes: 1994-01-01 through 2026-11-22. Registrations earlier than this range can be missed. Extend --discovery-start to inspect them.",
+    "EDGAR index dates below are actual maximum filing dates in the retrieved indexes, not a claim of same-day completeness.",
+    "Bounded CIK scope: 2067876, 2128626, 2132873. Uses own submission indexes including archives; not a market-wide screen.",
+    "Ancillary 8-K selection: on/after the distribution start plus evidence-qualified references to older support. All older registrations/amendments remain inspected. An undated registration does not expand to every historical routine 8-K. Unreferenced pre-start announcements may require manual review; missing facts are not inferred.",
+    "Candidate coverage: 3/3 durably completed; 0 pending or retryable failures.",
+    "Screen as-of date: 2026-11-22; weights and window settings are saved in factors.json.",
+    "REVIEWED CORRECTION: MSG Rangers parent, distribution and record dates and ratio corrected from the actual 2026-10-27 8-K; prior June 30 pro forma assumption was wrong. Corrected parent CIK from SEC ticker index. Other facts remain unverified; this is a bounded three-candidate registry.",
+    "Re-scored saved inputs; no refreshed EDGAR or prices.",
+    "Screen as-of date: 2026-11-22; weights and window settings are saved in factors.json."
+  ]
+}

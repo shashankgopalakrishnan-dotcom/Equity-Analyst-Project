@@ -1,0 +1,138 @@
+{
+  "start_date": "2025-11-22",
+  "as_of": "2026-11-22",
+  "retrieved": "2026-12-02",
+  "source_snapshot": "registry_updated_review_required.json",
+  "ranked_baseline": 0,
+  "ranked_zero": 0,
+  "other_factor_points_unchanged": true,
+  "nonzero_retained_points_checked": 2,
+  "market_cap_nonzero_points_checked": 0,
+  "results": [
+    {
+      "cik": "2128626",
+      "name": "Vylor Inc.",
+      "baseline_scores": {
+        "market_cap": {
+          "input": null,
+          "normalized": null,
+          "weight": "50",
+          "direction": "lower",
+          "points": null,
+          "factor_source": "Greenblatt, Chapter 3"
+        },
+        "insider_ownership": {
+          "input": null,
+          "normalized": null,
+          "weight": "30",
+          "direction": "higher",
+          "points": null,
+          "factor_source": "Greenblatt, Chapter 3"
+        },
+        "equity_incentives": {
+          "input": true,
+          "normalized": "1",
+          "weight": "20",
+          "direction": "higher",
+          "points": 20.0,
+          "factor_source": "Greenblatt, Chapter 3"
+        }
+      },
+      "zero_scores": {
+        "market_cap": {
+          "input": null,
+          "normalized": null,
+          "weight": "0",
+          "direction": "lower",
+          "points": 0.0,
+          "factor_source": "Greenblatt, Chapter 3"
+        },
+        "insider_ownership": {
+          "input": null,
+          "normalized": null,
+          "weight": "30",
+          "direction": "higher",
+          "points": null,
+          "factor_source": "Greenblatt, Chapter 3"
+        },
+        "equity_incentives": {
+          "input": true,
+          "normalized": "1",
+          "weight": "20",
+          "direction": "higher",
+          "points": 20.0,
+          "factor_source": "Greenblatt, Chapter 3"
+        }
+      },
+      "baseline_ranked": false,
+      "zero_ranked": false,
+      "reasons": [
+        "Missing factor input: market_cap",
+        "Missing factor input: insider_ownership"
+      ]
+    },
+    {
+      "cik": "2132873",
+      "name": "MSG Rangers Corp.",
+      "baseline_scores": {
+        "market_cap": {
+          "input": null,
+          "normalized": null,
+          "weight": "50",
+          "direction": "lower",
+          "points": null,
+          "factor_source": "Greenblatt, Chapter 3"
+        },
+        "insider_ownership": {
+          "input": null,
+          "normalized": null,
+          "weight": "30",
+          "direction": "higher",
+          "points": null,
+          "factor_source": "Greenblatt, Chapter 3"
+        },
+        "equity_incentives": {
+          "input": true,
+          "normalized": "1",
+          "weight": "20",
+          "direction": "higher",
+          "points": 20.0,
+          "factor_source": "Greenblatt, Chapter 3"
+        }
+      },
+      "zero_scores": {
+        "market_cap": {
+          "input": null,
+          "normalized": null,
+          "weight": "0",
+          "direction": "lower",
+          "points": 0.0,
+          "factor_source": "Greenblatt, Chapter 3"
+        },
+        "insider_ownership": {
+          "input": null,
+          "normalized": null,
+          "weight": "30",
+          "direction": "higher",
+          "points": null,
+          "factor_source": "Greenblatt, Chapter 3"
+        },
+        "equity_incentives": {
+          "input": true,
+          "normalized": "1",
+          "weight": "20",
+          "direction": "higher",
+          "points": 20.0,
+          "factor_source": "Greenblatt, Chapter 3"
+        }
+      },
+      "baseline_ranked": false,
+      "zero_ranked": false,
+      "reasons": [
+        "Missing factor input: market_cap",
+        "Missing factor input: insider_ownership"
+      ]
+    }
+  ],
+  "limitation": "Bounded sample; missing inputs leave no ranked names. Same-snapshot invariance is not a demonstration of a change in real-data rankings."
+}

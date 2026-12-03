@@ -1,0 +1,167 @@
+# Team 7 — Checkpoint 4 product manual: working draft
+
+**Status: DRAFT for team review.** Updated against the submitted [Checkpoint 3 proposal](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/aa200e581a6e4d4a6a594cc66753b8cf36b5610b/Checkpoint-3-team-proposal.md). This document is not a submission and does not certify that all required work is complete. Confirm the current team repository, its latest branch, the complete live record, and the member-authored paragraphs before submitting.
+
+**Team:** Hermione Jiang, Joseph Huntine, Shashank Gopalakrishnan.  
+**Client:** An investor seeking absolute return.  
+**Question:** Can a desk read a U.S. company's filings and earnings release, support a view of value against price, and show the evidence behind that view?
+
+## 1. What the desk does
+
+The desk is intended to read the selected company's SEC filings and earnings release, produce an agent-team report, check its numerical claims, run the value worksheet on a passing saved team run, and present a final report with a client view. A ticker absent from the saved spin-off registry receives `not applicable` for the spin-off sections. A model does not choose the order of the pipeline.
+
+**Status:** The shared repository documents this workflow, its local page, and offline replay. Hermione published a separate ADI report within the filing window; our later ADI attempt failed and our Costco practice needed review. The team report demonstrates one completed output, not general success on every fresh run. A fresh-clone ready check and this week's live report remain to be evidenced. The team should replace these statements if newer dated evidence supports a different status.
+
+### The workflow and joins
+
+```mermaid
+flowchart TD
+    U["Client: desk.py TICKER or screen"] --> S["Screen when requested; select ticker"]
+    S --> E["SEC filings and saved evidence"]
+    E --> A["Research and Financial Analysts"]
+    A --> I["Investment Advisor and Strategy Manager"]
+    I --> V["Mandatory Verifier"]
+    V -->|"Passing team output file"| W["Worksheet pipeline"]
+    W --> F["Final report with worksheet view"]
+    V --> F
+    H["Hook: checks outputs at stage boundaries and final report"] -.-> E
+    H -.-> V
+    H -.-> W
+    H -.-> F
+```
+
+For `screen`, the seeker is a pipeline step. The Research Analyst can read the saved seeker output as a file, quote its supported lines, and must not recompute its values. The worksheet uses a **pipeline join**: it reads the saved team output after team verification. The hook checks stage outputs and the final join. On a failure, the desk stops and preserves the run folder. The team must verify that the final diagram matches actual files and calls in the version submitted.
+
+**What we own:** The team is developing the spin-off screen's market-cap sensitivity check. The plan is to compare the same saved registry under the original weights and with the market-cap weight set to zero. The current three-name starter has missing inputs and no ranked names, so it does not establish a meaningful change in ranking or predictive performance.
+
+### How a new user runs it
+
+Team-documented source: [shared desk at commit aa200e5](https://github.com/hermione0305/FIN67110-AI-Equity-Research/tree/aa200e581a6e4d4a6a594cc66753b8cf36b5610b), [setup instructions](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/aa200e581a6e4d4a6a594cc66753b8cf36b5610b/LAB08_SETUP.md). This is a current remote branch snapshot, not proof that every team member has tested it.
+
+From a fresh clone of the team's chosen repository, the documented setup uses Python 3.12, `requirements_lab08.txt`, and the user's own local `.env`. Follow the linked setup instructions. Do not commit credentials, private market-data exports, or environments.
+
+```sh
+.venv/bin/python -u -B desk.py TICKER
+.venv/bin/python -u -B desk.py screen
+.venv/bin/python -u -B desk.py --replay /path/to/SAVED_DESK_RUN
+.venv/bin/python -u -B lab05_page.py
+```
+
+The documented local page opens at `http://127.0.0.1:8080`. A replay needs a complete sealed saved run, which a clean clone does not automatically include. `--price` is a user-provided input in the documented branch; do not present it as an automatically obtained close. The generic worksheet can leave price, valuation, and other inputs unavailable.
+
+**Ready check — pending evidence:**
+
+| Date | Runner who did not write the README | Exact command | Fresh clone | Help needed | Outcome and run link |
+|---|---|---|---|---|---|
+| [enter actual date] | [name] | [command] | [yes/no] | [yes/no and details] | [actual result and permalink] |
+
+## 2. Client recommendation and its limits
+
+**Team-published ADI worksheet view:** The published report states that the worksheet value is **less than the reference price**, with **low conviction** under its supplied method. It uses an LSEG close dated November 23, 2026 and is explicitly labeled `practice / after`; the worksheet view is separate from the saved team Advisor rating. [Published report](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/a38efecb3853904368f79cc8d12e190d39c9c861/runs/live/ADI_2026-11-24_12-37-52_083862-0500_a5ba5da0f8/final_report.md). The report itself says to exclude this worksheet view from a pre-release hit-rate score. The team must review the assumptions and decide how to communicate its client recommendation; do not treat our later failed ADI attempt as a passing recommendation.
+
+The team's retrospective exercise worksheets for GOOG and MSFT each state **less than the historical reference price**, with **low conviction** under the saved worksheet rules. They are practice views produced after the first post-filing close. They are separate from the saved team Advisor ratings. They do not prove a timely live decision or future return. See [Joseph's completed package and worksheets](https://github.com/Jhuntine/Financial-Analysis/blob/00b65aaa9387a82e80ad64a8bba830fd1605a5cb/Checkpoint%203/Completed_Worksheets_2026-11-22/README.md).
+
+The ADI worksheet gives a concrete starting point for team review: its low and mid cases are $36.81 and $44.18 per share, compared with the November 23 LSEG close of $378.75. Those estimates capitalize historical owner cash flow at 12% and 10%; they are method-dependent and do not establish the team’s independent recommendation. The report labels the worksheet practice / after. A teammate must check the inputs, arithmetic, date and suitability, then document the client decision and conditions that would change it.
+
+For a final live recommendation, the team should insert the company, filing and period, as-of time, reference-price source and time, worksheet value range and assumptions, the deciding number, the view, its uncertainty, and what evidence would change the view. A team member should review the recommendation and state who accepts responsibility for it.
+
+## 3. Live record
+
+A qualifying record requires a filing from that Monday–Sunday week and a report committed **and pushed within 24 hours** of its EDGAR Accepted time. Keep the actual filing, commit, and push evidence. Also identify whether the view was recorded after the first post-filing close for hit-rate purposes. A report can be within 24 hours yet be too late for a pre-close view. See the [course live-record rule](https://cinderzhang.github.io/FIN67110-Fall2026/project.html#the-live-record).
+
+| Week / company | Filing and EDGAR Accepted time (ET) | Report and commit permalink | Commit time (ET) | Pushed within 24 hours? | View before first post-filing close? | Status |
+|---|---|---|---|---|---|---|
+| Week 6 — ADI, team report | [8-K, Nov. 24, 2026, 7:03:22 a.m.](https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/0000006281-26-000087-index.html) | [Team final report](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/a38efecb3853904368f79cc8d12e190d39c9c861/runs/live/ADI_2026-11-24_12-37-52_083862-0500_a5ba5da0f8/final_report.md); [commit](https://github.com/hermione0305/FIN67110-AI-Equity-Research/commit/a38efecb3853904368f79cc8d12e190d39c9c861) | Nov. 24, 12:40:16 p.m. | Yes: push event 12:40:18 p.m. ET, 5h 36m 56s after acceptance | Report labels worksheet `practice / after`; exclude it from pre-release hit-rate scoring as stated | Published by Hermione; proposal says hook passed. Independent hook-receipt review pending. |
+| Week 6 — ADI, later separate attempt | Same 8-K | [Failed-attempt evidence](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/tree/3c0f30013aa4d22ce6bd9822f4aadccb419ae7c9/WEEK_5/shared_evidence/adi_failed_20261127) | Failed evidence committed Dec. 1, 8:49:39 a.m. | No | No completed view | Our November 27 attempt failed; no worksheet or final report |
+| Week 7 — [company] | [filing link and accepted time] | [verified report permalink] | [time] | [yes/no, with push evidence] | [yes/no/not yet available] | **Pending** |
+| Other team runs | [team to supply each filing] | [permalink] | [time] | [verify] | [verify] | **Not independently checked** |
+
+Our **later November 27 ADI attempt** used a 10-K accepted on November 24 at 4:05:47 p.m. Eastern, later than the earnings 8-K. It failed and is separate from Hermione's November 24 team report. Do not score the failed attempt's incomplete Advisor text as a live view. The team must confirm whether it has other live reports. The team's submitted proposal states that its November 24 report passed the output hook; the posted commit contains the final report, but standalone hook receipts were not found at the checked paths.
+
+## 4. Audits and readiness
+
+The current [project page](https://cinderzhang.github.io/FIN67110-Fall2026/project.html) calls for **two hand audits of the team's own live reports**, with error and missing counts. At the top of the audits file, record the fresh-clone ready check: command, date, runner, and help needed. Additional cross-team audits are welcome but not required under that page. For this first draft, do not invent audits or hand checks.
+
+| Own live report | Why selected | Hand-audit link | Errors | Missing | Status |
+|---|---|---|---:|---:|---|
+| [report 1] | [reason] | [filing-backed table] | [count] | [count] | Pending |
+| [report 2] | [reason] | [filing-backed table] | [count] | [count] | Pending |
+
+The submitted Checkpoint 3 proposal reports that Hermione and Jason checked one quarterly revenue claim for each of GOOG and MSFT. That is a team-reported cross-team spot check; it has not been independently observed in this review. These are retrospective practice reports, not substitutes for the two required own live-report audits.
+
+## 5. What happened after the views
+
+### Hit-rate table
+
+| Report permalink | Ticker | Filing Accepted time | View time and source | View direction | First post-filing close / reaction | Agree or disagree | Eligible? |
+|---|---|---|---|---|---|---|---|
+| [report] | [ticker] | [ET] | [ET, commit evidence] | [more / less / not computed] | [dates, source, reaction] | [agree / disagree / unavailable] | [exclude after-first-close or not-computed views] |
+
+**Current status:** No eligible count has been independently verified here. The team-published ADI worksheet explicitly labels itself `practice / after` and excludes its view from pre-release hit-rate scoring; retain that label. Confirm the team's actual live reports and observed reactions before computing a hit rate. GOOG/MSFT exercises are also marked practice / after. Note that the published ADI commit was before the November 24 regular close; do not equate its `after` label automatically with an after-first-close timestamp. Reconcile the report wording and the exact course scoring rule before changing its classification.
+
+### Costco historical base rate
+
+The eight Costco releases before the September 24, 2026 reference filing produced a **2.3277% median absolute close-to-close reaction**, using LSEG prices. Databento Nasdaq closing-cross values matched all 16 selected prices to the cent. The user reported that the instructor accepts both sources. This is an LSEG/Databento result, not a completed CRSP-only result; the two 2026 CRSP pairs were unavailable in the account checked. One student hand recomputation is pending. See [the saved summary](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/3c0f30013aa4d22ce6bd9822f4aadccb419ae7c9/WEEK_5/costco_base_rate/PUBLIC_SUMMARY.md).
+
+The magnitude base rate describes those eight Costco releases; it does not establish a directional hit rate or prove a valuation model's predictive power. A small number of live weeks cannot establish a durable investment edge.
+
+## 6. Decision log and what the join changed
+
+| Observation | How detected | Result and next step | Status |
+|---|---|---|---|
+| Checkpoint 1 CMG report: revenue and capital spending were reported 1,000 times too large. | Instructor feedback on the FY2025 report identified $11,925.6 billion of revenue and $666.3 billion of capex as unit errors. | Trace reported figures to the filing units and test scale before a report passes. The earlier next-day review used model assistance; it is not a hand audit. | Instructor feedback; check current desk on the original trigger before claiming the issue is fixed. |
+| Checkpoint 1 CMG report: omitted debt-to-equity and quarterly diluted EPS, and labeled total food-cost dollar growth as food inflation. | Instructor identified missing Q3 diluted EPS of $0.27 and said 10-K line 00519 identified 40 basis points of underlying inflation. | Require the metric, period, definition and filing citation; flag unavailable ratios explicitly. Check whether the current debt fallback and semantic checks work on the original cases. | Instructor feedback; current behavior on these cases unverified. |
+| Checkpoint 1 CMG recommendation and quality control did not meet the requested standard. | Instructor found the Buy lacked a deciding number and did not explain the labor and G&A drivers of the 220-basis-point Q3 operating-margin decline; ratio arithmetic and citations were incomplete. | Require a deciding number, traceable citations and printed ratio arithmetic. Verify the Manager revision path on an actual seeded report. | Instructor feedback; earlier partner sign-off was pending and current completion is unverified. |
+| ADI Research Analyst input exceeded the model context limit. | The saved budget estimated 73,353 input tokens plus 8,192 output and 2,048 safety against a 65,536-token window. | Both Research Analyst attempts were blocked. The run failed before the worksheet. Develop and test an evidence-preserving approach; do not silently omit source material or weaken the guard. | Observed in Nov. 27 run; unresolved |
+| Costco fresh practice did not pass review. | The saved team status records 131 correct and 87 unsupported numerical claims. | The pipeline stopped before the worksheet. Unsupported means the checks did not establish support; it does not automatically mean every value is wrong. | Observed; unresolved |
+| MSG Rangers extraction used a hypothetical pro-forma date and wrong parent. | Compared the registry against the actual 8-K. | Preserved the original and created a separate correction. Other fields remain to be reviewed. | Corrected in a bounded local starter; general extractor not fixed or verified |
+| Same-snapshot market-cap-zero check was not informative. | Saved comparison found zero retained nonzero factor points. | Complete and review inputs, preserve the baseline, and repeat on the same snapshot. Do not claim investment predictiveness from a ranking-sensitivity test. | Pending meaningful real-data comparison |
+
+**Three-column join comparison:** [GOOG comparison](https://github.com/Jhuntine/Financial-Analysis/blob/00b65aaa9387a82e80ad64a8bba830fd1605a5cb/Checkpoint%203/Completed_Worksheets_2026-11-22/GOOG_Three_Column_Comparison.md) and [MSFT comparison](https://github.com/Jhuntine/Financial-Analysis/blob/00b65aaa9387a82e80ad64a8bba830fd1605a5cb/Checkpoint%203/Completed_Worksheets_2026-11-22/MSFT_Three_Column_Comparison.md). The package describes the selected team reports as reviewed recoveries, and its comparisons use the same saved team report in both columns to control model variation. Its worksheet view is separate from the team Advisor rating. These comparisons do not prove that a fresh model run will pass.
+
+**Checkpoint 1 source:** The instructor feedback supplied by Shashank on December 1 reported these CMG findings and a 100/100 checkpoint grade, with an estimated 65% had accuracy been graded. The feedback describes earlier work; the current team desk must be tested before claims of repair. [The saved peer-check file](../WEEK_2/CMG_LAB02_STEP7_PEER_CHECK.md) and [earlier audit template](../WEEK_2/AUDIT_TEMPLATE.md) provide context; a model-assisted review is not a completed human hand audit.
+
+**Team judgment — write in the team's own words:** [What would the team not delegate again? What evidence would change the client's view? What attacks, if any, were actually run and what did they find?]
+
+## 7. Data, models, and human responsibility
+
+The lecture's four-layer stack is data → interface → reasoning → action. In this desk, saved filings are data; readers and tools provide the interface; roles and the Verifier perform the research and checking; the final report and client view inform action. Code computes supported ratios. The model is instructed to distinguish measures such as GAAP and adjusted EPS. A cited figure can still have the wrong period, unit, definition, or interpretation; a person must review the evidence and the conclusion.
+
+**Licensed data:** Check each provider's agreement and the institution's permitted workflow before sending licensed WRDS, LSEG, or other data to an external model or publishing raw exports. WRDS data should remain in the authorized calculation environment unless the applicable terms permit the proposed use. Our Costco LSEG/Databento selected prices appeared in assistant tool output; whether that processing was permitted has not been established. Raw exports were not put in the public project commit. Document the team's actual approved workflow rather than asserting unverified compliance.
+
+## 8. Team roles and contributions — each member writes their own paragraph
+
+### Hermione Jiang
+
+[Hermione: write your own paragraph describing your actual contribution, one decision you made, one difficulty, and the evidence or file that shows your work.]
+
+### Joseph Huntine
+
+[Joseph: write your own paragraph describing your actual contribution, one decision you made, one difficulty, and the evidence or file that shows your work.]
+
+### Shashank Gopalakrishnan
+
+[Shashank: write your own paragraph describing your actual contribution, one decision you made, one difficulty, and the evidence or file that shows your work. Possible facts to consider include selecting ADI and documenting setup, the separate later failed ADI attempt, the Costco base-rate source comparison, and the bounded spin-off registry. Credit Hermione with the published November 24 ADI run, as the submitted proposal does. Include only what you personally did and can explain.]
+
+## 9. Checkpoint 4 checkout — team review
+
+- [ ] Team confirms this draft's facts, client recommendation, limitations, and current repository/branch.
+- [ ] Each member writes and reviews their own contribution paragraph.
+- [ ] Add any actual live reports, timestamps, permalinks, first-close timing, and the Week 7 run.
+- [ ] Add available hand audits, counts, and the fresh-clone ready-check line; label missing work pending.
+- [ ] Confirm the GOOG/MSFT spot-check attribution and the two selected tickers' provenance with the team.
+- [ ] Verify the team source version, UI, README commands, replay, and evidence on a clean clone.
+- [ ] Record an evidence-preserving plan and the current status of the ADI context-limit issue.
+- [ ] Add the client's actual view and deciding number from a passing report, or clearly say it is pending.
+- [ ] Replace placeholders with permanent repository links; keep the record honest where work is incomplete.
+- [ ] Team leader submits the requested repository permalink to Brightspace by the applicable Checkpoint 4 deadline; verify submission separately.
+
+**Presentation note:** The user's announcement says rehearse a 10-minute presentation. The current project page says 11 minutes plus three minutes of questions. Confirm the instructor's latest direction and the team's assigned slot in Brightspace.
+
+## Working update — December 1, 2026
+
+The team branch was independently cloned at commit `aa200e581a6e4d4a6a594cc66753b8cf36b5610b`. Its desk and UI help commands ran using an existing virtual environment. This is an entry-point check only; a fresh dependency installation and a full successful clean-clone run are still pending.
+
+A team-saved Costco verifier challenge changed both an EPS claim and the quotation in its test copy; the verifier caught that seeded error using the unchanged filing. The overall test report remained `NEEDS_REVIEW` (226 correct, 57 unsupported and 4 wrong). See the team's `checkpoint_evidence/lab04_checkpoint2/README.md` at the commit above. Do not present the full report as passed.
+
+For this week's live record, CPRT and VSTS earnings filings were found on December 1, but the attempts did not produce a qualifying report: the source preparation or Research Analyst context guard stopped the team. A CTRN attempt also failed after its Research Analyst repair exceeded the context budget; the verifier recorded 112 unresolved numeric claims. These are not completed live records. The separate ADI human-audit worksheet lists two candidate checks but contains no completed human sign-off. See `CHECKPOINT_4_WORK_STATUS.md` and `ADI_HUMAN_AUDIT_WORKSHEET.md` in this working folder.
