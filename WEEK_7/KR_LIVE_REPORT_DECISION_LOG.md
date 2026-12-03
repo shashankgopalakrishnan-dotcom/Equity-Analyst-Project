@@ -54,4 +54,11 @@ These drivers point in different directions: positive comparable sales and highe
 
 ## Publication record
 
-The report and worksheet are to be committed and pushed to the user's own repository branch because the team repository is read-only for this account. Fill in the actual report commit time, push time, and permanent permalink after the push. The report run time is not the commit time.
+The report and worksheet were pushed to the user's own branch, `checkpoint4-progress-20261201`, because the team repository is read-only for this account.
+
+- Report commit: [`bc0680d230e03282f5be2c1f3d556e8ce7452bd4`](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/commit/bc0680d230e03282f5be2c1f3d556e8ce7452bd4), committed Dec. 3 at 10:45:12 a.m. ET.
+- Push observed: Dec. 3 at 10:45:25 a.m. ET, 3 hours 41 minutes 4 seconds after EDGAR acceptance and before the Dec. 4 7:04:21 a.m. ET deadline.
+- [Permanent final-report permalink](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/bc0680d230e03282f5be2c1f3d556e8ce7452bd4/WEEK_7/runs/live/KR_2026-12-03_10-33-46_460344-0500_fa2c4db9f6/final_report.md).
+- [Worksheet view](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/bc0680d230e03282f5be2c1f3d556e8ce7452bd4/WEEK_7/runs/live/KR_2026-12-03_10-33-46_460344-0500_fa2c4db9f6/worksheet/worksheet.md).
+
+These are the personal-repository commit and push times, not a write to the team's repository. The team owner still needs to review and integrate the report/package into the team repository if the assignment requires a team-repository permalink.
