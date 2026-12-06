@@ -1,0 +1,46 @@
+# Team 7 — Checkpoint 4 report audits
+
+## README ready-check line
+
+**Ready check (Dec. 3, 2026):** AI assistant on Shashank's account; fresh Python 3.12 clone of team commit `aa200e5`; ran `desk.py KR --mode quarterly --price 66.94` after installing `requirements_lab08.txt`; used the account's locally configured key; no teammate help was used; full KR run passed automated checks and generated a report/worksheet. This was not a teammate run and does **not** satisfy the course's teammate clean-clone demonstration requirement. The report was pushed to Shashank's personal repository, not the team's repository.
+
+The course asks a teammate who did not write the README to run the desk from a fresh clone on a company they choose. Record that separate run here when completed, including any help and the final result.
+
+## Report 1 — ADI team live report
+
+**Report:** [ADI final report](https://github.com/hermione0305/FIN67110-AI-Equity-Research/blob/a38efecb3853904368f79cc8d12e190d39c9c861/runs/live/ADI_2026-11-24_12-37-52_083862-0500_a5ba5da0f8/final_report.md)  
+**Filing:** [SEC 8-K index](https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/0000006281-26-000087-index.html), accepted Nov. 24, 2026 at 7:03:22 a.m. ET.  
+**Why chosen:** Published team live report; suitable for checking whether important claims, periods, units, and the worksheet view agree with the filing and saved inputs.
+
+**Human audit status:** Not completed in the saved worksheet. The existing [ADI candidate worksheet](ADI_HUMAN_AUDIT_WORKSHEET.md) proposes two claim checks but has no reviewer name, date, result, or full-report error/missing counts. Shashank reports that teammates checked prior work, but no signed claim-level results are recorded here.
+
+| Reviewer | Date | Claims checked | Errors | Missing/unsupported | Result and filing-backed notes |
+|---|---|---:|---:|---:|---|
+| Not recorded | Not recorded | Not recorded | Not established | Not established | Human auditor must inspect the complete report against the 8-K and any cited 10-K, confirm each figure's exact source, period, unit, definition and arithmetic, then record findings. |
+
+## Report 2 — candidate, KR
+
+**Report:** [KR final report and worksheet](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/bc0680d230e03282f5be2c1f3d556e8ce7452bd4/WEEK_7/runs/live/KR_2026-12-03_10-33-46_460344-0500_fa2c4db9f6/final_report.md)  
+**Filing:** [SEC 8-K index](https://www.sec.gov/Archives/edgar/data/56873/000110465926134087/0001104659-26-134087-index.html), accepted Dec. 3, 2026 at 7:04:21 a.m. ET.  
+**Why selected:** Most recent passing run; it tests period mapping, financial-statement units, comparable-quarter arithmetic, and whether the report correctly limits its recommendation when price/value inputs are unavailable.
+
+**Repository qualification:** This report was pushed to Shashank's personal repository. Confirm that the team adopts it as a team live report before using it as the second qualifying audit. If the requirement is interpreted as two reports already in the team's own repository, select another qualifying team report instead.
+
+**Human audit status:** No claim-level human audit or reviewer sign-off is saved. Automated 23/23 numeric checks are not a hand audit.
+
+| Reviewer | Date | Claims checked | Errors | Missing/unsupported | Result and filing-backed notes |
+|---|---|---:|---:|---:|---|
+| Not recorded | Not recorded | Not recorded | Not established | Not established | Human auditor must independently trace the full report and worksheet to the 8-K/Exhibit 99.1 and other cited filings; separately check period, unit, arithmetic, recommendation logic, and the undated user-entered $66.94 price limitation. |
+
+## What the auditor should do
+
+For each report selected, the human reviewer should:
+
+1. Open the exact filing(s) the report says it used, not only the model's copied excerpt.
+2. Check every material number and statement against the filing's line/table, period, unit, and definition. Distinguish GAAP from adjusted results and actuals from forecasts.
+3. Recompute ratios and growth calculations from the cited inputs; record the formula and arithmetic.
+4. Check non-numeric interpretation for consistency with management's actual wording and the reported drivers.
+5. Check that the recommendation names a deciding number, dated price reference, business drivers, uncertainty, and a concrete condition for reconsideration—or clearly marks unavailable inputs.
+6. Record every error and missing/unsupported item, summarize the error and missing counts at the top of the report's audit table, and sign with reviewer name and date.
+
+No audit count is inferred from an automated verifier result or a general statement that prior work was reviewed. The two completed, signed tables remain to be added by the human reviewers.
