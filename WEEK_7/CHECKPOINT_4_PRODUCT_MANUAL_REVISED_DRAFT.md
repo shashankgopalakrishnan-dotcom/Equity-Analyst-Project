@@ -143,19 +143,21 @@ The lecture's four-layer stack is data → interface → reasoning → action. I
 
 **Licensed data:** Check each provider's agreement and the institution's permitted workflow before sending licensed WRDS, LSEG, or other data to an external model or publishing raw exports. WRDS data should remain in the authorized calculation environment unless the applicable terms permit the proposed use. Our Costco LSEG/Databento selected prices appeared in assistant tool output; whether that processing was permitted has not been established. Raw exports were not put in the public project commit. Document the team's actual approved workflow rather than asserting unverified compliance.
 
-## 8. Team roles and contributions — each member writes their own paragraph
+## 8. Individual contributions — member drafts pending confirmation
+
+The following paragraphs are transcribed from the team's contribution draft supplied for review. Each member should confirm the wording and make any corrections before the team submits it.
 
 ### Hermione Jiang
 
-[Hermione: write your own paragraph describing your actual contribution, one decision you made, one difficulty, and the evidence or file that shows your work.]
+I integrated the research team, verifier, and valuation worksheet into one desk. For Checkpoint 4, I used Codex to help reduce the size of requests built from long filings while preserving source text and citations. I tested the change on saved filing data and confirmed that both the initial and repair requests fit within the model's context limit. I also updated the desk to read prepared local SEC files and documented the setup and run steps in the README.
 
 ### Joseph Huntine
 
-[Joseph: write your own paragraph describing your actual contribution, one decision you made, one difficulty, and the evidence or file that shows your work.]
+I contributed the Windows testing evidence for the Checkpoint 4 product manual. In earlier offline replays using saved research for Alphabet (GOOG) and Microsoft (MSFT), I compared the verified research and valuation worksheets with the final reports. I checked that the reports preserved the key findings and included the worksheet output. I shared the reports and side-by-side comparisons for the team to include in the manual.
 
 ### Shashank Gopalakrishnan
 
-[Shashank: write your own paragraph describing your actual contribution, one decision you made, one difficulty, and the evidence or file that shows your work. Possible facts to consider include selecting ADI and documenting setup, the separate later failed ADI attempt, the Costco base-rate source comparison, and the bounded spin-off registry. Credit Hermione with the published November 24 ADI run, as the submitted proposal does. Include only what you personally did and can explain.]
+I led the Checkpoint 4 live-run work. I documented why the Copart (CPRT), Vestis (VSTS), and Citi Trends (CTRN) attempts did not yield a verified final report and worksheet. I fixed how the desk recognizes split SEC filing headings such as Item 7 and tested the fix offline. I then used a patched version of the desk with AI assistance to complete the Kroger (KR) run. All 23 numeric claims passed automated verification, and I published the report and worksheet within 24 hours of EDGAR acceptance. I also drafted sections of the product manual and recorded the KR run and its limitations in the decision log.
 
 ## 9. Checkpoint 4 checkout — team review
 
