@@ -12,25 +12,29 @@ The course asks a teammate who did not write the README to run the desk from a f
 **Filing:** [SEC 8-K index](https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/0000006281-26-000087-index.html), accepted Nov. 24, 2026 at 7:03:22 a.m. ET.  
 **Why chosen:** Published team live report; suitable for checking whether important claims, periods, units, and the worksheet view agree with the filing and saved inputs.
 
-**Human audit status:** Not completed in the saved worksheet. The existing [ADI candidate worksheet](ADI_HUMAN_AUDIT_WORKSHEET.md) proposes two claim checks but has no reviewer name, date, result, or full-report error/missing counts. Shashank reports that teammates checked prior work, but no signed claim-level results are recorded here.
+**Audit counts:** Not completed; errors and missing/unsupported claims have not been counted.
+
+**Human audit status:** Still pending. The existing [ADI candidate worksheet](ADI_HUMAN_AUDIT_WORKSHEET.md) proposes two claim checks but has no reviewer name, date, result, or full-report error/missing counts. Shashank reports that teammates checked prior work, but no signed ADI claim-level results are recorded here.
 
 | Reviewer | Date | Claims checked | Errors | Missing/unsupported | Result and filing-backed notes |
 |---|---|---:|---:|---:|---|
 | Not recorded | Not recorded | Not recorded | Not established | Not established | Human auditor must inspect the complete report against the 8-K and any cited 10-K, confirm each figure's exact source, period, unit, definition and arithmetic, then record findings. |
 
-## Report 2 — candidate, KR
+## Report 2 — KR
 
 **Report:** [KR final report and worksheet](https://github.com/shashankgopalakrishnan-dotcom/Equity-Analyst-Project/blob/bc0680d230e03282f5be2c1f3d556e8ce7452bd4/WEEK_7/runs/live/KR_2026-12-03_10-33-46_460344-0500_fa2c4db9f6/final_report.md)  
 **Filing:** [SEC 8-K index](https://www.sec.gov/Archives/edgar/data/56873/000110465926134087/0001104659-26-134087-index.html), accepted Dec. 3, 2026 at 7:04:21 a.m. ET.  
 **Why selected:** Most recent passing run; it tests period mapping, financial-statement units, comparable-quarter arithmetic, and whether the report correctly limits its recommendation when price/value inputs are unavailable.
 
+**Audit counts:** 23 material claims reviewed; 0 errors; 4 missing/unsupported Q3 disclosures.
+
 **Repository qualification:** This report was pushed to Shashank's personal repository. Confirm that the team adopts it as a team live report before using it as the second qualifying audit. If the requirement is interpreted as two reports already in the team's own repository, select another qualifying team report instead.
 
-**Human audit status:** No claim-level human audit or reviewer sign-off is saved. Automated 23/23 numeric checks are not a hand audit.
+**Human audit status:** Completed by Hermione Jiang. The signed [KR human audit worksheet](KR_HUMAN_AUDIT_WORKSHEET.md) records 23 material claims audited, 0 errors, and 4 missing/unsupported Q3 disclosures. Two equity comparisons and two debt figures are marked verified with caveats because their definitions/scope differ. The reviewer also notes the lack of a dated price receipt and supported per-share valuation.
 
 | Reviewer | Date | Claims checked | Errors | Missing/unsupported | Result and filing-backed notes |
 |---|---|---:|---:|---:|---|
-| Not recorded | Not recorded | Not recorded | Not established | Not established | Human auditor must independently trace the full report and worksheet to the 8-K/Exhibit 99.1 and other cited filings; separately check period, unit, arithmetic, recommendation logic, and the undated user-entered $66.94 price limitation. |
+| Hermione Jiang | Dec. 6, 2026, 7:41 p.m. EST | 23 material claims | 0 | 4 missing Q3 disclosures | Signed audit records 4 omitted Q3 figures: YTD sales, shareowners' equity, operating cash flow, and capex. See the worksheet for sources and reviewer observations. |
 
 ## What the auditor should do
 
@@ -43,4 +47,4 @@ For each report selected, the human reviewer should:
 5. Check that the recommendation names a deciding number, dated price reference, business drivers, uncertainty, and a concrete condition for reconsideration—or clearly marks unavailable inputs.
 6. Record every error and missing/unsupported item, summarize the error and missing counts at the top of the report's audit table, and sign with reviewer name and date.
 
-No audit count is inferred from an automated verifier result or a general statement that prior work was reviewed. The two completed, signed tables remain to be added by the human reviewers.
+No audit count is inferred from an automated verifier result or a general statement that prior work was reviewed. The KR audit is now documented and signed. The ADI audit and a completed teammate README demonstration still need human evidence; confirm whether KR qualifies as a team-owned live report before counting it as one of the required two.
