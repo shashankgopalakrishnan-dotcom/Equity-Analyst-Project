@@ -12,13 +12,13 @@ The course asks a teammate who did not write the README to run the desk from a f
 **Filing:** [SEC 8-K index](https://www.sec.gov/Archives/edgar/data/6281/000000628126000087/0000006281-26-000087-index.html), accepted Nov. 24, 2026 at 7:03:22 a.m. ET.  
 **Why chosen:** Published team live report; suitable for checking whether important claims, periods, units, and the worksheet view agree with the filing and saved inputs.
 
-**Audit counts:** Not completed; errors and missing/unsupported claims have not been counted.
+**Audit counts:** 36 material claims reviewed; 0 errors; 4 missing/unsupported findings, recorded with four detailed material caveats in the audit.
 
-**Human audit status:** Still pending. The existing [ADI candidate worksheet](ADI_HUMAN_AUDIT_WORKSHEET.md) proposes two claim checks but has no reviewer name, date, result, or full-report error/missing counts. Shashank reports that teammates checked prior work, but no signed ADI claim-level results are recorded here.
+**Human audit status:** Completed by Shashank Gopalakrishnan. See the [signed ADI human source audit](ADI_HUMAN_SOURCE_AUDIT.md). The older [ADI candidate worksheet](ADI_HUMAN_AUDIT_WORKSHEET.md) remains a blank earlier template and is superseded by the signed source audit for these counts.
 
 | Reviewer | Date | Claims checked | Errors | Missing/unsupported | Result and filing-backed notes |
 |---|---|---:|---:|---:|---|
-| Not recorded | Not recorded | Not recorded | Not established | Not established | Human auditor must inspect the complete report against the 8-K and any cited 10-K, confirm each figure's exact source, period, unit, definition and arithmetic, then record findings. |
+| Shashank Gopalakrishnan | Dec. 6, 2026, 9:00 p.m.; timezone not specified | 36 material claims | 0 | 4 findings | Signed source audit checks the earnings release, FY2025 10-K, Q3 10-Q, insider Forms 4, worksheet arithmetic, and LSEG inputs. Four material caveats are documented. |
 
 ## Report 2 — KR
 
@@ -47,4 +47,4 @@ For each report selected, the human reviewer should:
 5. Check that the recommendation names a deciding number, dated price reference, business drivers, uncertainty, and a concrete condition for reconsideration—or clearly marks unavailable inputs.
 6. Record every error and missing/unsupported item, summarize the error and missing counts at the top of the report's audit table, and sign with reviewer name and date.
 
-No audit count is inferred from an automated verifier result or a general statement that prior work was reviewed. The KR audit is now documented and signed. The ADI audit and a completed teammate README demonstration still need human evidence; confirm whether KR qualifies as a team-owned live report before counting it as one of the required two.
+The ADI and KR audit counts come from their signed human worksheets, not from automated verifier results. Both audit reports are now documented. Confirm that the team adopts the KR report, which is on Shashank's personal branch, as one of its own live reports under the course rule. The teammate README demonstration remains a separate requirement and has not been documented.

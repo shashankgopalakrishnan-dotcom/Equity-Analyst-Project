@@ -12,7 +12,7 @@ I contributed the Windows testing evidence for the Checkpoint 4 product manual. 
 
 ## Shashank Gopalakrishnan
 
-I led the Checkpoint 4 live-run work. I documented why the Copart (CPRT), Vestis (VSTS), and Citi Trends (CTRN) attempts did not yield a verified final report and worksheet. I fixed how the desk recognizes split SEC filing headings such as Item 7 and tested the fix offline. I then used a patched version of the desk with AI assistance to complete the Kroger (KR) run. All 23 numeric claims passed automated verification, and I published the report and worksheet within 24 hours of EDGAR acceptance. I also drafted sections of the product manual and recorded the KR run and its limitations in the decision log.
+I led the Checkpoint 4 live-run work. I documented why the Copart (CPRT), Vestis (VSTS), and Citi Trends (CTRN) attempts did not yield a verified final report and worksheet. I fixed how the desk recognizes split SEC filing headings such as Item 7 and tested the fix offline. I then used a patched version of the desk with AI assistance to complete the Kroger (KR) run. All 23 numeric claims passed automated verification, and I published the report and worksheet within 24 hours of EDGAR acceptance. I also completed a human source audit of the Analog Devices (ADI) live report: 36 material claims reviewed, 0 errors, and 4 missing/unsupported findings. I drafted sections of the product manual and recorded the KR run and its limitations in the decision log.
 
 ## Review record
 
