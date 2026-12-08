@@ -1,0 +1,60 @@
+{
+  "output": {
+    "checks": [
+      {
+        "reason": "The quoted line (earnings_release_99_1:L15) explicitly states product revenue of $1.68 billion for the quarter, matching the reported $1.68 value. Although the period binding is unresolved, the surrounding prose identifies the third quarter of fiscal 2027, which is sufficient for the claim.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00109",
+        "status": "correct"
+      },
+      {
+        "reason": "The quote says the company grew product revenue **45 %** year‑over‑year to $1.68 bn, *up from 29 % a year ago*. The annotation treats the 29 % as the current growth rate, which is inaccurate – it is the prior‑year growth rate. The correct current growth rate is 45 %.",
+        "replacement": {
+          "value": "45",
+          "source": {
+            "entity": "earnings_release_99_1",
+            "tag": "L15",
+            "unit": "%",
+            "document": "0001640147-26-000046",
+            "quote": "growing product revenue 45% year-over-year to $1.68 billion",
+            "kind": "none",
+            "period_start": "2026-10-01",
+            "period_end": "2026-10-31",
+            "filing": "0001640147-26-000046",
+            "definition": "product‑revenue year‑over‑year growth",
+            "line": 15
+          },
+          "definition": "product‑revenue year‑over‑year growth"
+        },
+        "ratio_replacement": null,
+        "id": "N00110",
+        "status": "wrong"
+      },
+      {
+        "reason": "The source line (earnings_release_99_1:L17) reports “CoWork expanded to **over 8,500** accounts”, but the annotation provides no explicit period or definition, leaving the claim unsupported under the verification rules.",
+        "replacement": {
+          "value": "8500",
+          "source": {
+            "entity": "earnings_release_99_1",
+            "tag": "L17",
+            "unit": "accounts",
+            "document": "0001640147-26-000046",
+            "quote": "CoWork expanded to over 8,500 accounts",
+            "kind": "none",
+            "period_start": "2026-10-01",
+            "period_end": "2026-10-31",
+            "filing": "0001640147-26-000046",
+            "definition": "CoWork accounts count",
+            "line": 17
+          },
+          "definition": "CoWork accounts count"
+        },
+        "ratio_replacement": null,
+        "id": "N00111",
+        "status": "unsupported"
+      }
+    ]
+  },
+  "response_id": "chatcmpl-b1c0b38cc2a43c89"
+}

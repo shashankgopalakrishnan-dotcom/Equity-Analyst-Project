@@ -1,0 +1,67 @@
+{
+  "output": {
+    "checks": [
+      {
+        "part": "Overview",
+        "passed": false,
+        "issues": [
+          "Quote missing for source 10-K:L157",
+          "Quote missing for source 10-K:L156",
+          "Quote missing for source 10-K:L157 (duplicate reference)",
+          "Period cannot be independently established for the 29% growth claim",
+          "Period cannot be independently established for the $4.7 billion revenue claim",
+          "Period cannot be independently established for the 13,328 customer count",
+          "Period cannot be independently established for the 2024 reference without explicit fiscal‑end mapping",
+          "Period cannot be independently established for the $3.6 billion revenue figure",
+          "Period cannot be independently established for the $2.8 billion revenue figure"
+        ]
+      },
+      {
+        "part": "Market Positioning and Growth Outlook",
+        "passed": false,
+        "issues": [
+          "Quote missing for source 10-K:L820",
+          "Quote missing for source earnings_release_99_1:L18",
+          "Period cannot be independently established for the 43% YoY growth claim",
+          "Period cannot be independently established for the $1.74 billion revenue claim",
+          "Period cannot be independently established for the 129% net‑revenue‑retention claim",
+          "Period cannot be independently established for the 906 customers > $1 M claim",
+          "Period cannot be independently established for the $1 M threshold reference",
+          "Period cannot be independently established for the 32% growth in high‑value customers claim",
+          "Period cannot be independently established for the 841 Forbes Global 2000 customers claim",
+          "Period cannot be independently established for the “2000” year reference",
+          "Period cannot be independently established for the “12” month reference"
+        ]
+      },
+      {
+        "part": "Valuation Insights",
+        "passed": false,
+        "issues": [
+          "Quarter evidence unavailable for revenue (current)",
+          "Quarter evidence unavailable for revenue (prior)",
+          "Quarter evidence unavailable for diluted EPS (current)",
+          "Quarter revenue growth ratio unavailable due to missing quarter data",
+          "Missing cited Insight that links a filing‑supported driver to a business implication"
+        ]
+      },
+      {
+        "part": "Future Developments and Strategic Recommendations",
+        "passed": false,
+        "issues": [
+          "Quote missing for source 10-K:L152",
+          "Quote missing for source earnings_release_99_1:L17",
+          "Quote missing for source 10-K:L190",
+          "Period cannot be independently established for the 45% product‑revenue growth claim",
+          "Period cannot be independently established for the $1.68 billion product‑revenue claim",
+          "Period cannot be independently established for the 29% prior‑year product‑revenue claim"
+        ]
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      }
+    ]
+  },
+  "response_id": "chatcmpl-b625c984676dc902"
+}

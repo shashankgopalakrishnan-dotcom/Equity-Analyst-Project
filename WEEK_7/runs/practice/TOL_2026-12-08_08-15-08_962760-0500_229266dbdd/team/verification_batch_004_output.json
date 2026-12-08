@@ -1,0 +1,109 @@
+{
+  "batch": 4,
+  "number_ids": [
+    "N00066",
+    "N00068",
+    "N00069",
+    "N00073",
+    "N00074",
+    "N00077",
+    "N00080",
+    "N00081",
+    "N00082",
+    "N00083",
+    "N00084",
+    "N00088"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "id": "N00066",
+        "status": "correct",
+        "reason": "The 10‑K line 130 states “At October 31, 2025, we were selling homes from 446 communities,” matching the claim for FY 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00068",
+        "status": "correct",
+        "reason": "The earnings release table (line 45) lists the FY 2027 full‑year community‑count range as 525‑535, supporting the projected 525 figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00069",
+        "status": "correct",
+        "reason": "The same earnings‑release table (line 45) provides the upper bound 535 for the FY 2027 projection.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00073",
+        "status": "correct",
+        "reason": "10‑K line 130 confirms 446 selling communities at October 31, 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00074",
+        "status": "correct",
+        "reason": "10‑K line 130 confirms 408 selling communities at October 31, 2024.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00077",
+        "status": "correct",
+        "reason": "10‑K line 130 confirms 370 selling communities at October 31, 2023.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00080",
+        "status": "unsupported",
+        "reason": "The number 480 appears only in a table with no cited source line; the annotation’s source is “none”. No saved filing line establishes its period or definition.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00081",
+        "status": "unsupported",
+        "reason": "The number 490 is uncited (source kind “none”), so the claim cannot be verified.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00082",
+        "status": "unsupported",
+        "reason": "The number 525 lacks a citation; although the same value appears elsewhere, this annotation has no source evidence.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00083",
+        "status": "unsupported",
+        "reason": "The number 535 is uncited (source kind “none”), so no verification is possible.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00084",
+        "status": "correct",
+        "reason": "10‑K line 81 states “Toll Brothers controlled approximately 76,100 home sites at the end of FY 2025,” matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00088",
+        "status": "correct",
+        "reason": "10‑K line 81 confirms “we had 1,137 communities … at October 31, 2025,” supporting the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

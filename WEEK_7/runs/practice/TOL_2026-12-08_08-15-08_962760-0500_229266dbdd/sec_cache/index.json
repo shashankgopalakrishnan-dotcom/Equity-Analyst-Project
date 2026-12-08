@@ -1,0 +1,57 @@
+{
+  "https://www.sec.gov/files/company_tickers.json": {
+    "file": "ace4a0fb8e9e22bbcc3aac993c3d786cd9ad1d6184ae5640bed2a7a320809f3c.bin",
+    "sha256": "28df77f049ca1dc84b6d2d90cc7e3de9475d5429965ba9804f1c860bbd2cc1cc",
+    "origin": "SEC download"
+  },
+  "https://data.sec.gov/submissions/CIK0000794170.json": {
+    "file": "04f38f945880b93c6f34f9631b76112530aabdd29abe28c3fe1f99bf70053a24.bin",
+    "sha256": "1c3ad0a0aa36d44f9ac5a2f98614e8dc7d2450ff3e9e62f641963089b332594e",
+    "origin": "SEC download"
+  },
+  "https://data.sec.gov/submissions/CIK0000794170-submissions-001.json": {
+    "file": "d56fa3acb00d42d400da627f5cac8968c4eb68c8a2283a22261f7a74ac765bd3.bin",
+    "sha256": "18db354e6860fa0fa4210829558f28b192414924f03ee5575a1a2cc3ce50cff8",
+    "origin": "SEC download"
+  },
+  "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html": {
+    "file": "d84fce89119bff50a90f88561cfdb3575ea5beb25ccb2b4eb888ef4e2d50d231.bin",
+    "sha256": "aab460463bfee54ecc2df575875482983ca3b98f589edae0e5b0aa7afd236835",
+    "origin": "SEC download"
+  },
+  "https://www.sec.gov/Archives/edgar/data/794170/000079417026000102/0000794170-26-000102-index.html": {
+    "file": "9289247d7014f898b95d1a20b2dea287b031ff00dc74463040e4b5f4b7cddc3c.bin",
+    "sha256": "3152f0d37dbaeaf35069357191443bc8b94896a95694368cac5b53167f5e5979",
+    "origin": "SEC download"
+  },
+  "https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/tol-20261207.htm": {
+    "file": "325cf6cbd0cabafe100e7c2f11cbdbae73ffbdf5c21108954506e6801e9f08dc.bin",
+    "sha256": "82330b558d62ed279010f6d259bf75b9063613c7fafc8b19da0b12b17b745ce9",
+    "origin": "SEC download"
+  },
+  "https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/0000794170-26-000118-index.html": {
+    "file": "93d0e4e5ff1b4f01f1e9ba5d372ff1aa1b932b322275585d1aeaea32c49199ea.bin",
+    "sha256": "c96dc42484701ef6fc5fa0ca7aae97ba2f55f074b873cadcff21a7b39575cb14",
+    "origin": "SEC download"
+  },
+  "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/tol-20251031.htm": {
+    "file": "f0190e4092a9dc4021740224717e6a1e7b686e1dac031b0a81f517025dc11dbb.bin",
+    "sha256": "38fad2850c7f9c1cfd4a3b861dac830d459f2010746546879e8d62b1ce826b7f",
+    "origin": "SEC download"
+  },
+  "https://www.sec.gov/Archives/edgar/data/794170/000079417026000102/tol-20260731.htm": {
+    "file": "f79fe9cdbcf14faac6dffb1f572dc852b785b52f2d6457a0b8b146fccb1a373c.bin",
+    "sha256": "5e1e6a0513b78905deb131f6b0d55b60e983c7f43be64597280ef87da3d8bd5b",
+    "origin": "SEC download"
+  },
+  "https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/tol-10312026x8kexh991.htm": {
+    "file": "2ec00cb3ea054002ef0e7b1294d01ac9896cd2298a28fa1466c83a4b29af4181.bin",
+    "sha256": "8c2a039848a4fb43e5c6d02834a42afb49a148b7c113dda5934ff969c5350eff",
+    "origin": "SEC download"
+  },
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0000794170.json": {
+    "file": "53560ae00542e5c770bf18894864180a18e4dce3f6e8124307d16afd221022d9.bin",
+    "sha256": "6c86150b8f71267603602881b604329de4e828a36f8ee7fbfb36c54725dd887c",
+    "origin": "SEC download"
+  }
+}

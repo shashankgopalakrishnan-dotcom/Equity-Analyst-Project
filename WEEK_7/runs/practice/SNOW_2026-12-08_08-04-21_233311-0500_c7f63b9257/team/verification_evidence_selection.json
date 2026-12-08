@@ -1,0 +1,444 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "number_ids": [
+        "N00002",
+        "N00003",
+        "N00006",
+        "N00007",
+        "N00008",
+        "N00009",
+        "N00010",
+        "N00011",
+        "N00014",
+        "N00015",
+        "N00018",
+        "N00023"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 2,
+      "number_ids": [
+        "N00024",
+        "N00029",
+        "N00030",
+        "N00031",
+        "N00032",
+        "N00033",
+        "N00036",
+        "N00039",
+        "N00042",
+        "N00043",
+        "N00046",
+        "N00047"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 3,
+      "number_ids": [
+        "N00048",
+        "N00049",
+        "N00050",
+        "N00051",
+        "N00052",
+        "N00053",
+        "N00054",
+        "N00056",
+        "N00057",
+        "N00058",
+        "N00059",
+        "N00060"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 4,
+      "number_ids": [
+        "N00061",
+        "N00062",
+        "N00063",
+        "N00064",
+        "N00065",
+        "N00066",
+        "uncited-166818",
+        "uncited-166939",
+        "uncited-167060",
+        "uncited-167181",
+        "N00067",
+        "N00068"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 5,
+      "number_ids": [
+        "N00069",
+        "N00070",
+        "N00071",
+        "N00072",
+        "N00073",
+        "N00074"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 6,
+      "number_ids": [
+        "N00075",
+        "N00076",
+        "N00077",
+        "N00078",
+        "N00079",
+        "N00080"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 7,
+      "number_ids": [
+        "N00081",
+        "N00083",
+        "N00084",
+        "N00085",
+        "N00086",
+        "N00087",
+        "N00088",
+        "N00089",
+        "N00090",
+        "N00091",
+        "N00092",
+        "N00093"
+      ],
+      "completed": false,
+      "error": "Semantic response omitted, duplicated or added claim IDs.",
+      "split_into_smaller_batches": true,
+      "cached_from": null
+    },
+    {
+      "batch": 8,
+      "number_ids": [
+        "N00094",
+        "N00095",
+        "N00096",
+        "N00097",
+        "N00098",
+        "N00099"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 9,
+      "number_ids": [
+        "N00100",
+        "N00101",
+        "N00102"
+      ],
+      "completed": false,
+      "error": "Semantic response omitted, duplicated or added claim IDs.",
+      "split_into_smaller_batches": true,
+      "cached_from": null
+    },
+    {
+      "batch": 10,
+      "number_ids": [
+        "N00103"
+      ],
+      "completed": false,
+      "error": "Semantic batch unavailable (ValueError).",
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 11,
+      "number_ids": [
+        "N00104"
+      ],
+      "completed": false,
+      "error": "Semantic batch unavailable (ValueError).",
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 12,
+      "number_ids": [
+        "N00105"
+      ],
+      "completed": false,
+      "error": "Semantic batch unavailable (ValueError).",
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 13,
+      "number_ids": [
+        "N00106"
+      ],
+      "completed": false,
+      "error": "Semantic batch unavailable (ValueError).",
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 14,
+      "number_ids": [
+        "N00107"
+      ],
+      "completed": false,
+      "error": "Semantic batch unavailable (ValueError).",
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 15,
+      "number_ids": [
+        "N00108"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 16,
+      "number_ids": [
+        "N00109",
+        "N00110",
+        "N00111"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 17,
+      "number_ids": [
+        "N00112"
+      ],
+      "completed": false,
+      "error": "Semantic batch unavailable (ValueError).",
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 18,
+      "number_ids": [
+        "N00113"
+      ],
+      "completed": false,
+      "error": "Semantic batch unavailable (RuntimeError).",
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 19,
+      "number_ids": [
+        "N00114"
+      ],
+      "completed": false,
+      "error": "Semantic batch unavailable (ValueError).",
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 20,
+      "number_ids": [
+        "N00115",
+        "N00116",
+        "N00118"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 21,
+      "number_ids": [
+        "N00119",
+        "N00122",
+        "N00125"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 22,
+      "number_ids": [
+        "N00081",
+        "N00083",
+        "N00084",
+        "N00085",
+        "N00086",
+        "N00087"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 23,
+      "number_ids": [
+        "N00088",
+        "N00089",
+        "N00090",
+        "N00091",
+        "N00092",
+        "N00093"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 24,
+      "number_ids": [
+        "N00100"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 25,
+      "number_ids": [
+        "N00101",
+        "N00102"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    }
+  ],
+  "eligible_number_ids": [
+    "N00002",
+    "N00003",
+    "N00006",
+    "N00007",
+    "N00008",
+    "N00009",
+    "N00010",
+    "N00011",
+    "N00014",
+    "N00015",
+    "N00018",
+    "N00023",
+    "N00024",
+    "N00029",
+    "N00030",
+    "N00031",
+    "N00032",
+    "N00033",
+    "N00036",
+    "N00039",
+    "N00042",
+    "N00043",
+    "N00046",
+    "N00047",
+    "N00048",
+    "N00049",
+    "N00050",
+    "N00051",
+    "N00052",
+    "N00053",
+    "N00054",
+    "N00056",
+    "N00057",
+    "N00058",
+    "N00059",
+    "N00060",
+    "N00061",
+    "N00062",
+    "N00063",
+    "N00064",
+    "N00065",
+    "N00066",
+    "uncited-166818",
+    "uncited-166939",
+    "uncited-167060",
+    "uncited-167181",
+    "N00067",
+    "N00068",
+    "N00069",
+    "N00070",
+    "N00071",
+    "N00072",
+    "N00073",
+    "N00074",
+    "N00075",
+    "N00076",
+    "N00077",
+    "N00078",
+    "N00079",
+    "N00080",
+    "N00081",
+    "N00083",
+    "N00084",
+    "N00085",
+    "N00086",
+    "N00087",
+    "N00088",
+    "N00089",
+    "N00090",
+    "N00091",
+    "N00092",
+    "N00093",
+    "N00094",
+    "N00095",
+    "N00096",
+    "N00097",
+    "N00098",
+    "N00099",
+    "N00100",
+    "N00101",
+    "N00102",
+    "N00103",
+    "N00104",
+    "N00105",
+    "N00106",
+    "N00107",
+    "N00108",
+    "N00109",
+    "N00110",
+    "N00111",
+    "N00112",
+    "N00113",
+    "N00114",
+    "N00115",
+    "N00116",
+    "N00118",
+    "N00119",
+    "N00122",
+    "N00125"
+  ]
+}

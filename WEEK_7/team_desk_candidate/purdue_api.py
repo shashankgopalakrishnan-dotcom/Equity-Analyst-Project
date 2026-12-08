@@ -12,6 +12,8 @@ CHAT_COMPLETIONS_ENDPOINT = BASE_URL + '/chat/completions'
 MODELS_ENDPOINT = BASE_URL + '/models'
 CONFIG_PATH = Path(__file__).resolve().with_name('purdue_genai.json')
 ROLE_OUTPUT_TOKENS = {'Financial Analyst':16384, 'Strategy Manager':16384}
+ROLE_OUTPUT_TOKENS['Research Analyst'] = 6144
+ROLE_NAMES = {'Research Analyst', 'Financial Analyst', 'Investment Advisor', 'Strategy Manager', 'Verifier'}
 
 
 @dataclass(frozen=True)
@@ -41,7 +43,21 @@ def settings():
     margin=config.get('context_margin',2048)
     if not isinstance(window,int) or not isinstance(margin,int) or margin<512 or window<=config['max_tokens']+margin:
         raise ValueError('Invalid Purdue context window or safety margin.')
+    role_models=config.get('role_models',{})
+    if not isinstance(role_models,dict) or any(
+            role not in ROLE_NAMES or not isinstance(model,str) or not model.strip()
+            for role,model in role_models.items()):
+        raise ValueError('role_models must map known desk roles to exact Purdue model IDs.')
     return Settings(config['model'],config['backend'],config['max_tokens'],config.get('timeout_seconds',240),window,margin)
+
+
+def model_for_role(role):
+    """Return the configured Purdue model for a role, or the default model."""
+    if role not in ROLE_NAMES:
+        raise ValueError('Unknown desk role: ' + str(role))
+    config=json.loads(CONFIG_PATH.read_text(encoding='utf-8'))
+    settings()  # validate endpoints, backend, limits and routing map
+    return config.get('role_models',{}).get(role,config['model'])
 
 
 def client_for(key):

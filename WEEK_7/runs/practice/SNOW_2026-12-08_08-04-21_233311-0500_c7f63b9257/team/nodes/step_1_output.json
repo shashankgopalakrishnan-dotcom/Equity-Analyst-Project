@@ -1,0 +1,6 @@
+{
+  "step": 1,
+  "name": "Resolve ticker to CIK",
+  "error": null,
+  "stdout": "SNOW -> CIK 0001640147 (Snowflake Inc.)\n"
+}

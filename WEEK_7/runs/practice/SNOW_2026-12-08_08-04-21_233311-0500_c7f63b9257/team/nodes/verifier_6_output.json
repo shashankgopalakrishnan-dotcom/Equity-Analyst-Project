@@ -1,0 +1,49 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00075",
+        "status": "correct",
+        "reason": "The capex amount 101,628,000 USD matches the us-gaap:PaymentsToAcquirePropertyPlantAndEquipment value for the period 2025‑02‑01 to 2026‑01‑31 in filing 0001640147‑26‑000008.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00076",
+        "status": "correct",
+        "reason": "Free cash flow is computed as operating cash flow 1,221,942,000 USD minus capex 101,628,000 USD, yielding 1,120,314,000 USD, which matches the annotated value.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00077",
+        "status": "unsupported",
+        "reason": "The 8,500 figure refers to the count of AI‑CoWork accounts; the source lacks an explicit fiscal period or definition, so it cannot be validated as a financial amount.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00078",
+        "status": "unsupported",
+        "reason": "The solitary “1” is a footnote marker without any period or definition, making the claim unverifiable.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00079",
+        "status": "unsupported",
+        "reason": "The 2,700 accounts added is an operational count lacking period and definition, thus unsupported.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00080",
+        "status": "unsupported",
+        "reason": "Another footnote marker “1” with no period or definition, unsupported.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-9ff67b0ce5451da1"
+}

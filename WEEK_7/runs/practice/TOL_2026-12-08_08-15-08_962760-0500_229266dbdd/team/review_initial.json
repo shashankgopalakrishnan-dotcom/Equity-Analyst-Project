@@ -1,0 +1,53 @@
+{
+  "Overview": [
+    "Claim 4: 98%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 5: 54: Explicit claim period disagrees with the original value column/text. / 49%: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Code validation – Claim 4: ‘98%’ period cannot be independently established; explicit prose lacks a fiscal‑end mapping.",
+    "Code validation – Claim 5: ‘54 %/49 %’ period cannot be independently established; explicit prose lacks a fiscal‑end mapping."
+  ],
+  "Market Positioning and Growth Outlook": [
+    "A quote is absent from the assigned source line or source record: 10-K:L215",
+    "A quote is absent from the assigned source line or source record: 10-K:L520",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L45",
+    "Claim 2: $9.85: Explicit claim period disagrees with the original value column/text. / 9,943: Explicit claim period disagrees with the original value column/text. / 2: Number has no filing line, XBRL tag/period, or saved-input source. / $10.07: Period cannot be independently established: Applicable prose does not establish one explicit period. / 10,231: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 3: 25.5: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 23.0: Period cannot be independently established: Applicable prose does not establish one explicit period. / 23.0%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 25.5%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 4: 27.1: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 25.3: Period cannot be independently established: Applicable prose does not establish one explicit period. / 25.3%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 27.1%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 5: 9.5: Period cannot be independently established: Period heading does not match the number of data columns. / 8.4: Period cannot be independently established: Applicable prose does not establish one explicit period. / 8.4%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 8.3%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 6: 525: Period cannot be independently established: Applicable prose does not establish one explicit period. / 535: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Code validation – Missing quote for source 10-K:L215.",
+    "Code validation – Missing quote for source 10-K:L520.",
+    "Code validation – Missing quote for source earnings_release_99_1:L45.",
+    "Code validation – Claim 2: dollar and unit values lack explicit period mapping; numbers ( $9.85 bn, 9,943 homes, $10.07 bn, 10,231 homes) cannot be independently established.",
+    "Code validation – Claim 3: margin percentages (25.5 %, 23.0 %) lack explicit period mapping.",
+    "Code validation – Claim 4: adjusted margin percentages (27.1 %, 25.3 %) lack explicit period mapping.",
+    "Code validation – Claim 5: SG&A percentages (9.5 %, 8.4 %, 8.3 %) lack explicit period mapping.",
+    "Code validation – Claim 6: projected community counts (525‑535) lack explicit period mapping."
+  ],
+  "Valuation Insights": [
+    "Include a cited Insight: claim that explains a business implication.",
+    "Missing required Insight that links a filing‑supported driver to a consequence.",
+    "Code validation – Valuation Insights section lacks a cited Insight claim."
+  ],
+  "Future Developments and Strategic Recommendations": [
+    "A quote is absent from the assigned source line or source record: 10-K:L85",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L44",
+    "A quote is absent from the assigned source line or source record: 10-K:L170",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L259",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L260",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L261",
+    "A quote is absent from the assigned source line or source record: 10-K:L540",
+    "Claim 2: 8,800: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 3: 30,465: Period cannot be independently established: Period heading does not match the number of data columns. / 43,440: Period cannot be independently established: Period heading does not match the number of data columns. / 73,905: Period cannot be independently established: Period heading does not match the number of data columns. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 5: $1: Number has no filing line, XBRL tag/period, or saved-input source. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Missing required Insight linking a driver to an outcome.",
+    "Code validation – Missing quote for source 10-K:L85.",
+    "Code validation – Missing quote for source earnings_release_99_1:L44.",
+    "Code validation – Missing quote for source 10-K:L170.",
+    "Code validation – Missing quotes for sources earnings_release_99_1:L259, L260, L261.",
+    "Code validation – Missing quote for source 10-K:L540.",
+    "Code validation – Claim 2 (8,800 additional sites) lacks explicit period mapping.",
+    "Code validation – Claim 3 (30,465 owned, 43,440 optioned, 73,905 total) lacks proper period mapping and column alignment.",
+    "Code validation – Claim 5 (average delivered price > $1 million) lacks a source line or XBRL tag."
+  ],
+  "Investment Recommendation": []
+}

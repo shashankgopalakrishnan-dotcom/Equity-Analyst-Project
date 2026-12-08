@@ -1,0 +1,61 @@
+{
+  "batch": 7,
+  "number_ids": [
+    "N00113",
+    "N00114",
+    "N00115",
+    "N00116",
+    "N00117",
+    "N00118"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00113",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00114",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00115",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00116",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00117",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00118",
+        "status": "correct"
+      }
+    ]
+  }
+}

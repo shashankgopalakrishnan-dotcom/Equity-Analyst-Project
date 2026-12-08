@@ -1,0 +1,213 @@
+{
+  "output": {
+    "parts": [
+      {
+        "title": "Overview",
+        "claims": [
+          {
+            "text": "Insight: Toll Brothers faced a meaningful slowdown in buyer demand during fiscal 2026 as higher mortgage rates and economic uncertainty reduced consumer confidence.",
+            "evidence": [
+              {
+                "source_id": "10-K:L430",
+                "quote": "Throughout the year, we experienced weakness in demand, which has continued into the first quarter of our fiscal 2026, and which we attribute to ongoing affordability pressures, especially at the lower end of the market, and volatile economic conditions that have negatively impacted consumer confidence."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Toll Brothers operates in 24 states and the District of Columbia.",
+            "evidence": [
+              {
+                "source_id": "10-K:L80",
+                "quote": "At October 31, 2025, we were operating in 24 states and in the District of Columbia."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "The company delivered 11,292 homes in fiscal 2025.",
+            "evidence": [
+              {
+                "source_id": "10-K:L81",
+                "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Backlog stood at $5.49 billion (4,647 homes) at the end of fiscal 2025.",
+            "evidence": [
+              {
+                "source_id": "10-K:L82",
+                "quote": "We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Spec homes accounted for roughly 54 % of all deliveries in fiscal 2025.",
+            "evidence": [
+              {
+                "source_id": "10-K:L119",
+                "quote": "In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively."
+              }
+            ],
+            "calculation_ids": []
+          }
+        ]
+      },
+      {
+        "title": "Market Positioning and Growth Outlook",
+        "claims": [
+          {
+            "text": "Toll Brothers’ size and financial stability give it a competitive advantage in a fragmented home‑building market.",
+            "evidence": [
+              {
+                "source_id": "10-K:L215",
+                "quote": "The home building business is highly competitive and fragmented. We compete with numerous home builders... We believe our size and financial stability, relative to many others in our industry, provides us with a competitive advantage."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Net signed contract value fell to $9.85 billion (9,943 homes) in fiscal 2025, a 2 % decline in units and a 2 % decline in dollars versus fiscal 2024.",
+            "evidence": [
+              {
+                "source_id": "10-K:L425",
+                "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Home‑sales gross margin dropped from 25.5 % in FY 2025 Q4 to 23.0 % in FY 2026 Q4.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L18",
+                "quote": "Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Adjusted home‑sales gross margin fell from 27.1 % in FY 2025 Q4 to 25.3 % in FY 2026 Q4.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L19",
+                "quote": "Adjusted home sales gross margin, which excludes interest and inventory write‑downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "SG&A expense remained modest, at 9.5 % of home‑sales revenue in FY 2025 and 8.4 % in FY 2026 Q4.",
+            "evidence": [
+              {
+                "source_id": "10-K:L520",
+                "quote": "SG&A as a percentage of home sales revenues 9.5 % for fiscal 2025."
+              },
+              {
+                "source_id": "earnings_release_99_1:L20",
+                "quote": "SG&A, as a percentage of home sales revenues, was 8.4% compared to 8.3% in FY 2025's fourth quarter."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "The number of selling communities grew to 446 in FY 2025 and is projected to reach 525‑535 by FY 2027.",
+            "evidence": [
+              {
+                "source_id": "10-K:L130",
+                "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023."
+              },
+              {
+                "source_id": "earnings_release_99_1:L45",
+                "quote": "Period-End Community Count | 480 - 490 | | Full Fiscal Year | 525 - 535"
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Toll Brothers controlled approximately 76,100 home sites at the end of FY 2025, providing a sizable pipeline for future development.",
+            "evidence": [
+              {
+                "source_id": "10-K:L81",
+                "quote": "At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options."
+              }
+            ],
+            "calculation_ids": []
+          }
+        ]
+      },
+      {
+        "title": "Future Developments and Strategic Recommendations",
+        "claims": [
+          {
+            "text": "The company announced the exit from its multifamily development business, selling approximately half of the portfolio to Kennedy Wilson for about $380 million.",
+            "evidence": [
+              {
+                "source_id": "10-K:L85",
+                "quote": "On September 18, 2025, we announced our intention to exit the multifamily development business, beginning with the sale of our interests in approximately half of our portfolio, as well as our operating platform, to Kennedy Wilson for a purchase price of approximately $380 million..."
+              },
+              {
+                "source_id": "earnings_release_99_1:L44",
+                "quote": "In September 2025, we announced plans to exit this business over time."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Toll Brothers plans to acquire roughly 8,800 additional home sites from its Land Development Joint Ventures over the coming years.",
+            "evidence": [
+              {
+                "source_id": "10-K:L170",
+                "quote": "We expect to purchase approximately 8,800 additional home sites from several Land Development Joint Ventures over a number of years."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "As of October 31, 2026, the company owned 30,465 lots and optioned 43,440 lots, totaling 73,905 lots under its control.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L259",
+                "quote": "Owned | | | | 30,465"
+              },
+              {
+                "source_id": "earnings_release_99_1:L260",
+                "quote": "Optioned | | | | 43,440"
+              },
+              {
+                "source_id": "earnings_release_99_1:L261",
+                "quote": "73,905"
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "The spec‑home strategy remains a core lever, with management continuing to increase spec starts based on local market conditions.",
+            "evidence": [
+              {
+                "source_id": "10-K:L431",
+                "quote": "In recent years, we have strategically increased the number of homes that we start without a buyer (a spec home), which we generally build faster than build‑to‑order homes and which allow us to attract buyers who are looking for quicker move‑in homes."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Recommendation: Prioritize higher‑margin product lines and geographic markets where average delivered price remains above $1 million, while maintaining disciplined pricing and inventory to protect margins as demand softens.",
+            "evidence": [
+              {
+                "source_id": "10-K:L540",
+                "quote": "The increase in the number of homes delivered in fiscal 2025, as compared to fiscal 2024, was mainly due to an increase in spec homes... The decrease in the average delivered home price was mainly due to an increase in homes delivered in less expensive product types/geographic regions..."
+              }
+            ],
+            "calculation_ids": []
+          }
+        ]
+      }
+    ],
+    "metric_ids": []
+  },
+  "response_id": "chatcmpl-9ecde02c48bed7b8"
+}

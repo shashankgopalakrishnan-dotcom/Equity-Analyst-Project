@@ -1,0 +1,29 @@
+{
+  "batch": 25,
+  "number_ids": [
+    "N00101",
+    "N00102"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "status": "correct",
+        "reason": "All inputs (NetIncomeLoss, StockholdersEquity beginning and ending) match the filing tags and periods; definition aligns with return on average equity; the expression matches the claimed value.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00101"
+      },
+      {
+        "status": "correct",
+        "reason": "Operating cash flow and capital expenditures tags match the filing; definition matches free cash flow; arithmetic matches the displayed value.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00102"
+      }
+    ]
+  }
+}

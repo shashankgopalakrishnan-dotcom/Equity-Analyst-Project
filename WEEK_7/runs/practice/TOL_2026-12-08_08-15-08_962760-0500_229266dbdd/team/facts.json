@@ -1,0 +1,251 @@
+{
+  "cik": "0000794170",
+  "entity_name": "Toll Brothers, Inc.",
+  "fiscal_year": 2025,
+  "current_period": {
+    "start": "2024-11-01",
+    "end": "2025-10-31",
+    "cik": "0000794170"
+  },
+  "prior_period": {
+    "start": "2023-11-01",
+    "end": "2024-10-31",
+    "cik": "0000794170"
+  },
+  "concepts": {
+    "revenue": {
+      "selected_tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+      "latest_available_end": "2025-10-31",
+      "current": {
+        "start": "2024-11-01",
+        "end": "2025-10-31",
+        "val": 10966723000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2025",
+        "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      },
+      "prior": {
+        "start": "2023-11-01",
+        "end": "2024-10-31",
+        "val": 10846740000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2024",
+        "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      }
+    },
+    "operating_income": {
+      "selected_tag": "us-gaap:OperatingIncomeLoss",
+      "latest_available_end": "2025-10-31",
+      "current": {
+        "start": "2024-11-01",
+        "end": "2025-10-31",
+        "val": 1720614000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2025",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      },
+      "prior": {
+        "start": "2023-11-01",
+        "end": "2024-10-31",
+        "val": 2040187000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2024",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      }
+    },
+    "net_income": {
+      "selected_tag": "us-gaap:NetIncomeLoss",
+      "latest_available_end": "2025-10-31",
+      "current": {
+        "start": "2024-11-01",
+        "end": "2025-10-31",
+        "val": 1346486000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2025",
+        "tag": "us-gaap:NetIncomeLoss",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      },
+      "prior": {
+        "start": "2023-11-01",
+        "end": "2024-10-31",
+        "val": 1571195000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2024",
+        "tag": "us-gaap:NetIncomeLoss",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      }
+    },
+    "diluted_eps": {
+      "selected_tag": "us-gaap:EarningsPerShareDiluted",
+      "latest_available_end": "2025-10-31",
+      "current": {
+        "start": "2024-11-01",
+        "end": "2025-10-31",
+        "val": 13.49,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2025",
+        "tag": "us-gaap:EarningsPerShareDiluted",
+        "unit": "USD/shares",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      },
+      "prior": {
+        "start": "2023-11-01",
+        "end": "2024-10-31",
+        "val": 15.01,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2024",
+        "tag": "us-gaap:EarningsPerShareDiluted",
+        "unit": "USD/shares",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      }
+    },
+    "equity": {
+      "selected_tag": "us-gaap:StockholdersEquity",
+      "latest_available_end": "2025-10-31",
+      "current": {
+        "end": "2025-10-31",
+        "val": 8270663000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "tag": "us-gaap:StockholdersEquity",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      },
+      "prior": {
+        "end": "2024-10-31",
+        "val": 7670928000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2024Q3I",
+        "tag": "us-gaap:StockholdersEquity",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      }
+    },
+    "long_term_debt": {
+      "selected_tag": null,
+      "latest_available_end": null,
+      "current": null,
+      "prior": null
+    },
+    "current_debt": {
+      "selected_tag": null,
+      "latest_available_end": null,
+      "current": null,
+      "prior": null
+    },
+    "operating_cash_flow": {
+      "selected_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "latest_available_end": "2025-10-31",
+      "current": {
+        "start": "2024-11-01",
+        "end": "2025-10-31",
+        "val": 1112411000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2025",
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      },
+      "prior": {
+        "start": "2023-11-01",
+        "end": "2024-10-31",
+        "val": 1010167000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2024",
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      }
+    },
+    "capex": {
+      "selected_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "latest_available_end": "2025-10-31",
+      "current": {
+        "start": "2024-11-01",
+        "end": "2025-10-31",
+        "val": 86195000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2025",
+        "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      },
+      "prior": {
+        "start": "2023-11-01",
+        "end": "2024-10-31",
+        "val": 73643000,
+        "accn": "0000794170-25-000112",
+        "fy": 2025,
+        "fp": "FY",
+        "form": "10-K",
+        "filed": "2025-12-19",
+        "frame": "CY2024",
+        "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "unit": "USD",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html"
+      }
+    }
+  },
+  "selection_policy": "Newest annual period wins among candidate tags; ordered tags break ties. Every value matches revenue dates; latest-filed comparative wins. Missing is not zero."
+}

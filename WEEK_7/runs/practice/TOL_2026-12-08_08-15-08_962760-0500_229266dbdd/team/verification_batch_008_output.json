@@ -1,0 +1,61 @@
+{
+  "batch": 8,
+  "number_ids": [
+    "N00121",
+    "N00122",
+    "N00123",
+    "N00126",
+    "N00127",
+    "N00128"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "id": "N00121",
+        "status": "correct",
+        "reason": "The report states a purchase price of approximately $380 million for the Kennedy Wilson transaction, which matches the 10‑K line L85 quote.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00122",
+        "status": "correct",
+        "reason": "The statement “Toll Brothers plans to acquire roughly 8,800 additional home sites …” is directly supported by the 10‑K L170 excerpt that says “We expect to purchase approximately 8,800 additional home sites…”.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00123",
+        "status": "correct",
+        "reason": "Although the annotation shows source: none, the same wording appears in 10‑K L170, providing a verifiable source for the 8,800‑site figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00126",
+        "status": "unsupported",
+        "reason": "The table in earnings_release_99_1 lists 30,465 owned lots, but there is no explicit period heading linking that number to “as of October 31, 2026”. The period_binding is unresolved, so the claim’s fiscal date cannot be proven.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00127",
+        "status": "unsupported",
+        "reason": "The 43,440 optioned‑lots figure comes from the same table lacking a clear October 31, 2026 label; therefore the stated date in the claim is not substantiated.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00128",
+        "status": "unsupported",
+        "reason": "The total‑lots figure of 73,905 is taken from the same table without an explicit October 31, 2026 reference, so the claim’s period cannot be verified.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

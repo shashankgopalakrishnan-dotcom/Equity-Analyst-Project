@@ -1,0 +1,6 @@
+{
+  "thesis": "Toll Brothers is seeing a slowdown in buyer demand, a decline in net signed contract value, and pressure on home‑sales margins, yet it maintains a solid operating margin and strong cash generation, supporting a neutral position.",
+  "recommendation": "Hold",
+  "deciding_metric_id": "ratio:subject:operating_margin_pct",
+  "rationale": "Insight: The operating margin percentage directly reflects the company’s ability to convert revenue into profit despite the weakening demand and margin compression noted in the research. A robust operating margin suggests the business can sustain profitability and fund cash flow needs, justifying a hold stance. However, this metric does not capture the underlying demand slowdown, the decline in net contract signings, potential future margin erosion from spec‑home mix shifts, or the financial impact of exiting the multifamily segment, all of which could materially affect future performance."
+}

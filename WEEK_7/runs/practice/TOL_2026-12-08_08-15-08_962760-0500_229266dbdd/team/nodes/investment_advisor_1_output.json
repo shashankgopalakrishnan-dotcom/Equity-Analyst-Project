@@ -1,0 +1,9 @@
+{
+  "output": {
+    "thesis": "Toll Brothers faces a slowdown in buyer demand, a decline in net signed contract value, and margin pressure, while still delivering modest revenue growth and solid cash generation.",
+    "recommendation": "Hold",
+    "deciding_metric_id": "ratio:subject:revenue_growth_pct",
+    "rationale": "Insight: The modest revenue growth rate is the primary driver of the recommendation. It reflects the company’s ability to expand sales amid weaker demand and reduced contract signings, supporting a neutral stance. However, this metric does not capture the full impact of margin compression, spec‑home mix changes, or the potential effects of the multifamily exit, all of which introduce uncertainty to future performance."
+  },
+  "response_id": "chatcmpl-97fea2698c3f257a"
+}

@@ -1,0 +1,13 @@
+{
+  "batch": 11,
+  "number_ids": [
+    "N00104"
+  ],
+  "completed": false,
+  "error": "Semantic batch unavailable (ValueError).",
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": []
+  }
+}

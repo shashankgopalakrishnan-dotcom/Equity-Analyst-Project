@@ -1,0 +1,47 @@
+{
+  "id": "chatcmpl-850af5977b52ef8d",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"thesis\": \"Snowflake shows strong top‑line growth and generates positive free cash flow, but its operating margin remains negative, indicating that the expanding revenue base has not yet translated into operating profitability.\",\n  \"recommendation\": \"Hold\",\n  \"deciding_metric_id\": \"ratio:subject:operating_margin_pct\",\n  \"rationale\": \"Insight: A negative operating margin signals that Snowflake is spending more to generate revenue than it earns from operations, which constrains earnings sustainability. If the operating margin were to improve to a positive level, the recommendation could shift toward Buy. Limitations include reliance on a single fiscal year’s operating margin without multi‑year trend data, the absence of leverage metrics such as debt‑to‑equity, and the lack of quarter‑level performance detail, all of which limit a complete assessment of profitability dynamics.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning_content": "We need to output revised JSON per expected output schema. We have prior draft with thesis, recommendation Sell, metric operating_margin_pct. Need to revise failing parts: \"Upstream analysis changed; reassess using the updated outputs.\" So must re-evaluate using provided context. We must pick Buy/Hold/Sell and choose ONE existing numerical metric in Financial Analyst's approved metrics that decides recommendation. Must explain why it matters and limitations. Must start rationale with \"Insight:\" and explain what would change recommendation. No numeric literals in thesis/rationale; renderer will insert numbers. Use only evidence. For warehouse retailer, but this is not warehouse retailer; it's Snowflake (software). So use relevant driver: could be operating margin (negative) or revenue growth. Since revenue growth strong, but operating margin negative. Need decide recommendation. Usually negative operating margin suggests caution; but strong revenue growth and free cash flow positive. Could choose Hold? Need pick one metric. Choose operating margin as deciding metric (already used). But maybe need change based on updated analysis? The upstream says changed; maybe we should reconsider. Could choose free cash flow? But it's positive strong. However operating margin still negative which is concerning. The recommendation could be Hold rather than Sell, reflecting trade-offs. Choose metric operating_margin_pct as deciding metric. Provide thesis: \"Snowflake delivers robust revenue expansion and solid free cash flow, yet its operating margin remains negative, indicating profitability challenges.\" Recommendation: Hold (instead of Sell). Deciding metric: ratio:subject:operating_margin_pct. Rationale: Insight: Operating margin negative; if it turned positive would shift to Buy; limitations include single-year snapshot, lack of trend, missing leverage data, etc. Ensure no numeric literals. Provide JSON with fields as per expected_output: instructions, parts, required_metric_ids (maybe empty), previous_draft_to_repair with updated thesis/recommendation/deciding_metric_id/rationale.\n\nWe must not add extra fields. So output JSON with key \"previous_draft_to_repair\" containing revised. The \"required_metric_ids\" maybe empty list as original. Keep \"instructions\". Ensure no numeric literals in thesis/rationale. Avoid any numbers. Should not include metric values. Use only text. Provide only JSON.",
+        "provider_specific_fields": {
+          "refusal": null,
+          "reasoning": "We need to output revised JSON per expected output schema. We have prior draft with thesis, recommendation Sell, metric operating_margin_pct. Need to revise failing parts: \"Upstream analysis changed; reassess using the updated outputs.\" So must re-evaluate using provided context. We must pick Buy/Hold/Sell and choose ONE existing numerical metric in Financial Analyst's approved metrics that decides recommendation. Must explain why it matters and limitations. Must start rationale with \"Insight:\" and explain what would change recommendation. No numeric literals in thesis/rationale; renderer will insert numbers. Use only evidence. For warehouse retailer, but this is not warehouse retailer; it's Snowflake (software). So use relevant driver: could be operating margin (negative) or revenue growth. Since revenue growth strong, but operating margin negative. Need decide recommendation. Usually negative operating margin suggests caution; but strong revenue growth and free cash flow positive. Could choose Hold? Need pick one metric. Choose operating margin as deciding metric (already used). But maybe need change based on updated analysis? The upstream says changed; maybe we should reconsider. Could choose free cash flow? But it's positive strong. However operating margin still negative which is concerning. The recommendation could be Hold rather than Sell, reflecting trade-offs. Choose metric operating_margin_pct as deciding metric. Provide thesis: \"Snowflake delivers robust revenue expansion and solid free cash flow, yet its operating margin remains negative, indicating profitability challenges.\" Recommendation: Hold (instead of Sell). Deciding metric: ratio:subject:operating_margin_pct. Rationale: Insight: Operating margin negative; if it turned positive would shift to Buy; limitations include single-year snapshot, lack of trend, missing leverage data, etc. Ensure no numeric literals. Provide JSON with fields as per expected_output: instructions, parts, required_metric_ids (maybe empty), previous_draft_to_repair with updated thesis/recommendation/deciding_metric_id/rationale.\n\nWe must not add extra fields. So output JSON with key \"previous_draft_to_repair\" containing revised. The \"required_metric_ids\" maybe empty list as original. Keep \"instructions\". Ensure no numeric literals in thesis/rationale. Avoid any numbers. Should not include metric values. Use only text. Provide only JSON."
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "stop_reason": null,
+        "routed_experts": null
+      }
+    }
+  ],
+  "created": 1796735353,
+  "model": "gpt-oss:120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.30.0-d47cbb96",
+  "usage": {
+    "completion_tokens": 643,
+    "prompt_tokens": 10001,
+    "total_tokens": 10644,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": null
+  }
+}

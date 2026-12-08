@@ -1,0 +1,17 @@
+{
+  "error": "Verifier failed at response_status (RuntimeError); no additional model call was made.",
+  "diagnostic": {
+    "stage": "response_status",
+    "exception": "RuntimeError",
+    "http_status": null,
+    "api_code": null,
+    "api_type": null,
+    "api_message": "",
+    "request_id": null,
+    "response_id": "chatcmpl-b25de7b59d5f2388",
+    "finish_reason": "length",
+    "provider": "Purdue GenAI Studio",
+    "model": "gpt-oss:120b",
+    "action": "Inspect the saved Purdue response and diagnostic; no automatic extra model call was made."
+  }
+}

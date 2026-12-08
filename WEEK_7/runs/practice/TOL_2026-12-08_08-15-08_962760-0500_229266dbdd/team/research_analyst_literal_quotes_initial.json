@@ -1,0 +1,14 @@
+{
+  "restorations": [
+    {
+      "source_id": "earnings_release_99_1:L19",
+      "submitted_quote": "Adjusted home sales gross margin, which excludes interest and inventory write‑downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%.",
+      "saved_literal": "Adjusted home sales gross margin, which excludes interest and inventory write-downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%."
+    },
+    {
+      "source_id": "10-K:L431",
+      "submitted_quote": "In recent years, we have strategically increased the number of homes that we start without a buyer (a spec home), which we generally build faster than build‑to‑order homes and which allow us to attract buyers who are looking for quicker move‑in homes.",
+      "saved_literal": "In recent years, we have strategically increased the number of homes that we start without a buyer (a spec home), which we generally build faster than build-to-order homes and which allow us to attract buyers who are looking for quicker move-in homes."
+    }
+  ]
+}

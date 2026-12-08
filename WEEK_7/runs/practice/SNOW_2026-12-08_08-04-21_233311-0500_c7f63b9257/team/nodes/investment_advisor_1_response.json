@@ -1,0 +1,47 @@
+{
+  "id": "chatcmpl-b0b4c1c46f491c34",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"thesis\": \"The firm shows strong top‑line growth and high net‑revenue retention, but its operating margin remains negative, indicating that the expanding revenue base is not yet converting into operating profitability.\",\n  \"recommendation\": \"Sell\",\n  \"deciding_metric_id\": \"ratio:subject:operating_margin_pct\",\n  \"rationale\": \"Insight: A negative operating margin signals that the company is spending more to generate revenue than it earns from operations, which undermines earnings sustainability. If the operating margin were to improve to a positive level, the recommendation could shift toward Hold or Buy. Limitations include reliance on a single fiscal year’s operating margin without trend data, the absence of leverage metrics such as debt‑to‑equity, and the lack of quarter‑level performance detail, all of which constrain a full assessment of profitability dynamics.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning_content": "We need to output JSON with Investment Recommendation, including thesis, recommendation (Buy/Hold/Sell), deciding metric, rationale. Must use one existing metric from Financial Analyst approved metrics that decides recommendation. Choose metric that matters, e.g., operating margin percent (negative). The research analyst notes net revenue retention 125% and growth, but financial shows negative operating margin and ROE, though free cash flow positive. For a SaaS consumption model, operating margin decline is concerning. Deciding metric: operating_margin_pct (negative). Provide thesis: Based on negative operating margin despite revenue growth, recommend Sell? Or Hold? Must choose one. Probably Sell due to ongoing loss. Use metric operating_margin_pct. Explain importance and limitation (single period, no trend, missing debt). No numeric literals in thesis/rationale. So thesis should say: \"Despite strong revenue growth and high net revenue retention, the company’s negative operating margin indicates that growth is not yet translating into profitability, leading to a Sell recommendation.\" No numbers. Rationale begins with Insight:. Mention that improvement in operating margin or positive shift would change recommendation. Also note limitation: single-year figure, no guidance, missing debt ratio, etc.\n\nNeed to output JSON schema only as requested: parts: Investment Recommendation. Probably fields: \"recommendation\", \"thesis\", \"deciding_metric\", \"rationale\". Ensure no extra fields.\n\nLet's craft.",
+        "provider_specific_fields": {
+          "refusal": null,
+          "reasoning": "We need to output JSON with Investment Recommendation, including thesis, recommendation (Buy/Hold/Sell), deciding metric, rationale. Must use one existing metric from Financial Analyst approved metrics that decides recommendation. Choose metric that matters, e.g., operating margin percent (negative). The research analyst notes net revenue retention 125% and growth, but financial shows negative operating margin and ROE, though free cash flow positive. For a SaaS consumption model, operating margin decline is concerning. Deciding metric: operating_margin_pct (negative). Provide thesis: Based on negative operating margin despite revenue growth, recommend Sell? Or Hold? Must choose one. Probably Sell due to ongoing loss. Use metric operating_margin_pct. Explain importance and limitation (single period, no trend, missing debt). No numeric literals in thesis/rationale. So thesis should say: \"Despite strong revenue growth and high net revenue retention, the company’s negative operating margin indicates that growth is not yet translating into profitability, leading to a Sell recommendation.\" No numbers. Rationale begins with Insight:. Mention that improvement in operating margin or positive shift would change recommendation. Also note limitation: single-year figure, no guidance, missing debt ratio, etc.\n\nNeed to output JSON schema only as requested: parts: Investment Recommendation. Probably fields: \"recommendation\", \"thesis\", \"deciding_metric\", \"rationale\". Ensure no extra fields.\n\nLet's craft."
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "stop_reason": null,
+        "routed_experts": null
+      }
+    }
+  ],
+  "created": 1796735166,
+  "model": "gpt-oss:120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.30.0-d47cbb96",
+  "usage": {
+    "completion_tokens": 470,
+    "prompt_tokens": 9839,
+    "total_tokens": 10309,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": null
+  }
+}

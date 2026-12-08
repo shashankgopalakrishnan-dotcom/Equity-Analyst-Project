@@ -1,0 +1,116 @@
+{
+  "batch": 7,
+  "number_ids": [
+    "N00081",
+    "N00083",
+    "N00084",
+    "N00085",
+    "N00086",
+    "N00087",
+    "N00088",
+    "N00089",
+    "N00090",
+    "N00091",
+    "N00092",
+    "N00093"
+  ],
+  "completed": false,
+  "error": "Semantic response omitted, duplicated or added claim IDs.",
+  "split_into_smaller_batches": true,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "id": "N00081",
+        "status": "unsupported",
+        "reason": "Source states “over 480 product capabilities”, not an exact figure of 480; the claim cannot be verified as an exact number.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00083",
+        "status": "correct",
+        "reason": "Earnings release line 19 explicitly says “up 32% year‑over‑year”, matching the annotated 32% claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00084",
+        "status": "correct",
+        "reason": "Ratio expression uses the two GAAP revenue tags for FY2026 (4,683,946,000) and FY2025 (3,626,396,000) exactly as defined for “Annual revenue growth”.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00085",
+        "status": "correct",
+        "reason": "US‑GAAP tag us‑gaap:RevenueFromContractWithCustomerExcludingAssessedTax for the period 2025‑02‑01 to 2026‑01‑31 reports 4,683,946,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00086",
+        "status": "correct",
+        "reason": "US‑GAAP tag for the prior period (2024‑02‑01 to 2025‑01‑31) reports 3,626,396,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00087",
+        "status": "correct",
+        "reason": "US‑GAAP OperatingIncomeLoss tag for FY2026 reports –1,435,165,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00088",
+        "status": "correct",
+        "reason": "US‑GAAP OperatingIncomeLoss tag for FY2025 reports –1,456,010,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00089",
+        "status": "correct",
+        "reason": "US‑GAAP NetIncomeLoss tag for FY2026 reports –1,331,616,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00090",
+        "status": "correct",
+        "reason": "US‑GAAP NetIncomeLoss tag for FY2025 reports –1,285,640,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00091",
+        "status": "correct",
+        "reason": "US‑GAAP EarningsPerShareDiluted tag for FY2026 reports –3.95 USD per share, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00092",
+        "status": "correct",
+        "reason": "US‑GAAP EarningsPerShareDiluted tag for FY2025 reports –3.86 USD per share, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00093",
+        "status": "correct",
+        "reason": "US‑GAAP StockholdersEquity tag for the instant ending 2026‑01‑31 reports 1,924,102,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "skip",
+        "status": "unsupported",
+        "reason": "Only text between advisor‑thesis markers is to be skipped; all other numerical claims have been audited.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

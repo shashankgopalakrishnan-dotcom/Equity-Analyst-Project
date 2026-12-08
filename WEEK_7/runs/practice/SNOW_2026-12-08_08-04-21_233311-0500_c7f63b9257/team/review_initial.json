@@ -1,0 +1,55 @@
+{
+  "Overview": [
+    "A quote is absent from the assigned source line or source record: 10-K:L157",
+    "A quote is absent from the assigned source line or source record: 10-K:L156",
+    "A quote is absent from the assigned source line or source record: 10-K:L157",
+    "Claim 3: 29%: Period cannot be independently established: Applicable prose does not establish one explicit period. / $4.7: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 13,328: Period cannot be independently established: Applicable prose names multiple dates without a value mapping. / 2024,: Period cannot be independently established: No unique original occurrence establishes a prose period. / $3.6: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / $2.8: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quote missing for source 10-K:L157",
+    "Quote missing for source 10-K:L156",
+    "Quote missing for source 10-K:L157 (duplicate reference)",
+    "Period cannot be independently established for the 29% growth claim",
+    "Period cannot be independently established for the $4.7 billion revenue claim",
+    "Period cannot be independently established for the 13,328 customer count",
+    "Period cannot be independently established for the 2024 reference without explicit fiscal‑end mapping",
+    "Period cannot be independently established for the $3.6 billion revenue figure",
+    "Period cannot be independently established for the $2.8 billion revenue figure"
+  ],
+  "Market Positioning and Growth Outlook": [
+    "A quote is absent from the assigned source line or source record: 10-K:L820",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L18",
+    "Claim 3: 43%: Period cannot be independently established: Applicable prose does not establish one explicit period. / $1.74: Period cannot be independently established: Applicable prose does not establish one explicit period. / 129%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 906: Period cannot be independently established: Applicable prose does not establish one explicit period. / $1: Period cannot be independently established: Applicable prose does not establish one explicit period. / 32%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 841: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 2000: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 12: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quote missing for source 10-K:L820",
+    "Quote missing for source earnings_release_99_1:L18",
+    "Period cannot be independently established for the 43% YoY growth claim",
+    "Period cannot be independently established for the $1.74 billion revenue claim",
+    "Period cannot be independently established for the 129% net‑revenue‑retention claim",
+    "Period cannot be independently established for the 906 customers > $1 M claim",
+    "Period cannot be independently established for the $1 M threshold reference",
+    "Period cannot be independently established for the 32% growth in high‑value customers claim",
+    "Period cannot be independently established for the 841 Forbes Global 2000 customers claim",
+    "Period cannot be independently established for the “2000” year reference",
+    "Period cannot be independently established for the “12” month reference"
+  ],
+  "Valuation Insights": [
+    "Quarter evidence unavailable; no annual substitution: quarter:subject:revenue:current, quarter:subject:revenue:prior, quarter:subject:diluted_eps:current, ratio:subject:quarter_revenue_growth_pct",
+    "Include a cited Insight: claim that explains a business implication.",
+    "Quarter evidence unavailable for revenue (current)",
+    "Quarter evidence unavailable for revenue (prior)",
+    "Quarter evidence unavailable for diluted EPS (current)",
+    "Quarter revenue growth ratio unavailable due to missing quarter data",
+    "Missing cited Insight that links a filing‑supported driver to a business implication"
+  ],
+  "Future Developments and Strategic Recommendations": [
+    "A quote is absent from the assigned source line or source record: 10-K:L152",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L17",
+    "A quote is absent from the assigned source line or source record: 10-K:L190",
+    "Claim 2: 45%: Period cannot be independently established: Applicable prose does not establish one explicit period. / $1.68: Period cannot be independently established: Applicable prose does not establish one explicit period. / 29%: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quote missing for source 10-K:L152",
+    "Quote missing for source earnings_release_99_1:L17",
+    "Quote missing for source 10-K:L190",
+    "Period cannot be independently established for the 45% product‑revenue growth claim",
+    "Period cannot be independently established for the $1.68 billion product‑revenue claim",
+    "Period cannot be independently established for the 29% prior‑year product‑revenue claim"
+  ],
+  "Investment Recommendation": []
+}

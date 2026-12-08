@@ -1,0 +1,26 @@
+{
+  "quarter:subject:revenue:current": {
+    "source_id": "quarter:subject:revenue:current",
+    "kind": "missing",
+    "value": null,
+    "quote": "Quarter evidence unavailable: Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence."
+  },
+  "quarter:subject:revenue:prior": {
+    "source_id": "quarter:subject:revenue:prior",
+    "kind": "missing",
+    "value": null,
+    "quote": "Quarter evidence unavailable: Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence."
+  },
+  "quarter:subject:diluted_eps:current": {
+    "source_id": "quarter:subject:diluted_eps:current",
+    "kind": "missing",
+    "value": null,
+    "quote": "Quarter evidence unavailable: Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence."
+  },
+  "ratio:subject:quarter_revenue_growth_pct": {
+    "source_id": "ratio:subject:quarter_revenue_growth_pct",
+    "kind": "missing",
+    "value": null,
+    "quote": "Quarter evidence unavailable: Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence."
+  }
+}

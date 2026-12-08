@@ -1,0 +1,55 @@
+{
+  "output": {
+    "checks": [
+      {
+        "part": "Overview",
+        "passed": false,
+        "issues": [
+          "Code validation: Quote missing from source 10-K:L157 for the customer‑count claim.",
+          "Code validation: Period cannot be independently established for revenue figures ($4.7 bn, $3.6 bn, $2.8 bn) and the 29% YoY growth statement; fiscal‑year mapping is absent.",
+          "Code validation: Period cannot be independently established for the FY2026 customer‑count figures (13,328 and 10,996) because the prose references multiple dates without a single period mapping.",
+          "Insight present and meets the grounding requirement; no issue.",
+          "owner\": \"Research Analyst",
+          "repair_instructions\": "
+        ]
+      },
+      {
+        "part": "Market Positioning and Growth Outlook",
+        "passed": false,
+        "issues": [
+          "Code validation: Period cannot be independently established for Q3 FY2027 revenue $1.74 bn, 43% YoY growth, net revenue retention 129%, customer counts (906, 841) and related percentages.",
+          "Code validation: Quote missing for the partnership figures ($3 bn and $8.6 bn) and period cannot be independently established for those amounts.",
+          "Owner: Research Analyst",
+          "Repair: Provide explicit source lines that include fiscal‑year or quarter identifiers for each numeric claim, or remove the unsupported statements."
+        ]
+      },
+      {
+        "part": "Valuation Insights",
+        "passed": false,
+        "issues": [
+          "Quarter‑level revenue, diluted EPS, and quarter revenue growth data are missing; code flags unavailable quarter evidence.",
+          "Missing Insight claim that ties AI‑momentum and product expansion to a concrete valuation implication.",
+          "Period cannot be independently established for several numbers in Claim 2 (8,500 accounts, 2,700 accounts, 480 product capabilities, 32%).",
+          "Owner: Financial Analyst",
+          "Repair: Add quarter‑level facts from the filing or omit the quarterly statements; insert a grounded Insight sentence explaining how the AI‑driven usage expansion affects valuation (e.g., future cash‑flow growth); ensure each numeric claim is supported by a source with a clear period mapping."
+        ]
+      },
+      {
+        "part": "Future Developments and Strategic Recommendations",
+        "passed": false,
+        "issues": [
+          "Quote missing for source lines 10-K:L152 (product launches) and 10-K:L190 (strategic recommendation).",
+          "Period cannot be independently established for Claim 2 numbers (45% growth, $1.68 bn product revenue, 29% YoY, 8,500 accounts, etc.) and Claim 3 numbers (45% YoY, $1.68 bn).",
+          "Owner: Research Analyst",
+          "Repair: Cite exact filing lines that contain the percentages and monetary amounts with fiscal‑year identifiers, or remove unsupported claims."
+        ]
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      }
+    ]
+  },
+  "response_id": "chatcmpl-b3978297df03405d"
+}

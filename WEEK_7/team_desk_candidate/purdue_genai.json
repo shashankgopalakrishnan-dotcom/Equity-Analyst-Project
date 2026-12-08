@@ -4,6 +4,13 @@
   "chat_completions_endpoint": "https://genai.rcac.purdue.edu/api/chat/completions",
   "models_endpoint": "https://genai.rcac.purdue.edu/api/models",
   "model": "gpt-oss:120b",
+  "role_models": {
+    "Research Analyst": "qwen2.5:72b",
+    "Financial Analyst": "gemma4:26b-a4b",
+    "Investment Advisor": "gpt-oss:120b",
+    "Strategy Manager": "gpt-oss:120b",
+    "Verifier": "gpt-oss:120b"
+  },
   "backend": "vllm",
   "max_tokens": 8192,
   "timeout_seconds": 240,

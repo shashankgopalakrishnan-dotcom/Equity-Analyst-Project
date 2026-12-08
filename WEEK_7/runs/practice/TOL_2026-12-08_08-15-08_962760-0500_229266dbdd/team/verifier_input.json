@@ -1,0 +1,178 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "number_ids": [
+        "N00003",
+        "N00006",
+        "N00007",
+        "N00011",
+        "N00012",
+        "N00013",
+        "N00014",
+        "N00016",
+        "N00017",
+        "N00019",
+        "N00020",
+        "N00023"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 2,
+      "number_ids": [
+        "N00025",
+        "N00029",
+        "N00030",
+        "N00031",
+        "N00032",
+        "N00034",
+        "N00035",
+        "N00039",
+        "N00040",
+        "N00041",
+        "N00042",
+        "N00043"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 3,
+      "number_ids": [
+        "N00045",
+        "N00047",
+        "N00049",
+        "N00050",
+        "N00052",
+        "N00054",
+        "N00056",
+        "N00057",
+        "N00059",
+        "N00061",
+        "N00063",
+        "N00064"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 4,
+      "number_ids": [
+        "N00066",
+        "N00068",
+        "N00069",
+        "N00073",
+        "N00074",
+        "N00077",
+        "N00080",
+        "N00081",
+        "N00082",
+        "N00083",
+        "N00084",
+        "N00088"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 5,
+      "number_ids": [
+        "N00089",
+        "N00090",
+        "N00091",
+        "N00092",
+        "N00093",
+        "N00094",
+        "N00095",
+        "N00096",
+        "N00097",
+        "N00098",
+        "N00099",
+        "N00100"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 6,
+      "number_ids": [
+        "N00101",
+        "N00102",
+        "N00103",
+        "N00104",
+        "N00105",
+        "N00106",
+        "N00107",
+        "N00108",
+        "N00109",
+        "N00110",
+        "N00111",
+        "N00112"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 7,
+      "number_ids": [
+        "N00113",
+        "N00114",
+        "N00115",
+        "N00116",
+        "N00117",
+        "N00118"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 8,
+      "number_ids": [
+        "N00121",
+        "N00122",
+        "N00123",
+        "N00126",
+        "N00127",
+        "N00128"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 9,
+      "number_ids": [
+        "N00129",
+        "N00130",
+        "N00131",
+        "N00132",
+        "N00133",
+        "N00134",
+        "N00135",
+        "N00137"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    }
+  ],
+  "input_files": "verification_batch_*_input.json"
+}

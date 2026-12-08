@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "ratio_replacement": null,
+        "id": "N00024",
+        "status": "unsupported",
+        "reason": "Period binding for the figure 10,996 is unresolved; the source line combines 2026 and 2025 figures without an explicit mapping, so the claim cannot be verified.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00029",
+        "status": "correct",
+        "reason": "The 10‑K line L157 explicitly states 790 Forbes Global 2000 customers as of 31 Jan 2026, matching the claim.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00030",
+        "status": "unsupported",
+        "reason": "The number 2000 does not appear in the quoted text; no source line cites this value, so the claim lacks evidence.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00031",
+        "status": "correct",
+        "reason": "The 10‑K line L157 references the “2025 Forbes Global 2000 list”, confirming the year mentioned.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00032",
+        "status": "unsupported",
+        "reason": "Duplicate of N00030; the value 2000 is not present in the source text.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00033",
+        "status": "correct",
+        "reason": "The 10‑K line L157 says the Forbes Global 2000 customers contributed “approximately 43% of our revenue” for FY 2026, matching the claim.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00036",
+        "status": "correct",
+        "reason": "Both the prose (R003) and the table at L840 list a net‑revenue‑retention rate of 125 % for FY 2026.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00039",
+        "status": "correct",
+        "reason": "Identical to N00036; supported by the same 10‑K evidence.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00042",
+        "status": "correct",
+        "reason": "The insight sentence cites a 125 % net‑revenue‑retention rate for FY 2026, which matches the table (L840).",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00043",
+        "status": "correct",
+        "reason": "Repeats the claim in N00039; fully supported.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00046",
+        "status": "correct",
+        "reason": "Earnings release EX‑99.1 line 9 reports “Revenue of $1.74 billion in the third quarter”. This matches the claim.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00047",
+        "status": "correct",
+        "reason": "Earnings release line 9 also states “a 43 % year‑over‑year growth”, matching the claim.",
+        "replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-960b2e3e2819511c"
+}

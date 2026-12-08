@@ -1,0 +1,64 @@
+{
+  "restorations": [
+    {
+      "source_id": "10-K:L791",
+      "submitted_quote": "Our platform is the innovative technology that powers the AI Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, apply AI to solve business problems, build data applications, and share data and data products. We provide our platform through a customer‑centric, consumption‑based business model.",
+      "saved_literal": "Our platform is the innovative technology that powers the AI Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, apply AI to solve business problems, build data applications, and share data and data products. We provide our platform through a customer-centric, consumption-based business model."
+    },
+    {
+      "source_id": "10-K:L156",
+      "submitted_quote": "Our business benefits from powerful network effects. The AI Data Cloud will continue to grow as organizations move their siloed data from cloud‑based repositories and on‑premises data centers to the AI Data Cloud. The more customers adopt our platform, the more data can be exchanged with other Snowflake customers, partners, data providers, and data consumers, enhancing the value of our platform for all users. We believe this network effect will help us drive our vision of the AI Data Cloud.",
+      "saved_literal": "Our business benefits from powerful network effects. The AI Data Cloud will continue to grow as organizations move their siloed data from cloud-based repositories and on-premises data centers to the AI Data Cloud. The more customers adopt our platform, the more data can be exchanged with other Snowflake customers, partners, data providers, and data consumers, enhancing the value of our platform for all users. We believe this network effect will help us drive our vision of the AI Data Cloud."
+    },
+    {
+      "source_id": "10-K:L284",
+      "submitted_quote": "large, well‑established, public cloud providers that generally compete in all of our markets, including Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP);",
+      "saved_literal": "large, well-established, public cloud providers that generally compete in all of our markets, including Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP);"
+    },
+    {
+      "source_id": "10-K:L285",
+      "submitted_quote": "less‑established public and private cloud companies with products that compete in some or all of our markets;",
+      "saved_literal": "less-established public and private cloud companies with products that compete in some or all of our markets;"
+    },
+    {
+      "source_id": "10-K:L797",
+      "submitted_quote": "Our go‑to‑market strategy is focused on acquiring new customers and driving increased use of our platform for existing customers.",
+      "saved_literal": "Our go-to-market strategy is focused on acquiring new customers and driving increased use of our platform for existing customers."
+    },
+    {
+      "source_id": "earnings_release_99_1:L9",
+      "submitted_quote": "• Revenue of $1.74 billion in the third quarter, representing 43% year‑over‑year growth",
+      "saved_literal": "• Revenue of $1.74 billion in the third quarter, representing 43% year-over-year growth"
+    },
+    {
+      "source_id": "earnings_release_99_1:L11",
+      "submitted_quote": "• 906 customers with trailing 12‑month product revenue greater than $1 million, representing 32% year‑over‑year growth",
+      "saved_literal": "• 906 customers with trailing 12-month product revenue greater than $1 million, representing 32% year-over-year growth"
+    },
+    {
+      "source_id": "earnings_release_99_1:L18",
+      "submitted_quote": "Announced an expanded collaboration with Microsoft, including a multi‑billion dollar commitment in Azure spend over approximately five years, reflecting the accelerating customer demand for data and AI on Snowflake running on Azure. Surpassed $3 billion in annual AWS Marketplace transactions with a lifetime total contract value of more than $8.6 billion. Oracle will become the first hyperscaler to offer Snowflake as a first‑party service on OCI, complementing Snowflake’s existing cloud provider offerings.",
+      "saved_literal": "Announced an expanded collaboration with Microsoft, including a multi-billion dollar commitment in Azure spend over approximately five years, reflecting the accelerating customer demand for data and AI on Snowflake running on Azure. Surpassed $3 billion in annual AWS Marketplace transactions with a lifetime total contract value of more than $8.6 billion. Oracle will become the first hyperscaler to offer Snowflake as a first-party service on OCI, complementing Snowflake’s existing cloud provider offerings."
+    },
+    {
+      "source_id": "earnings_release_99_1:L15",
+      "submitted_quote": "“Snowflake accelerated for the fourth straight quarter, growing product revenue 45% year‑over‑year to $1.68 billion, up from 29% a year ago,” said Sridhar Ramaswamy, CEO of Snowflake. “Enterprises know their AI is only as good as their data, and they’re betting on Snowflake as their foundation.",
+      "saved_literal": "“Snowflake accelerated for the fourth straight quarter, growing product revenue 45% year-over-year to $1.68 billion, up from 29% a year ago,” said Sridhar Ramaswamy, CEO of Snowflake. “Enterprises know their AI is only as good as their data, and they’re betting on Snowflake as their foundation."
+    },
+    {
+      "source_id": "earnings_release_99_1:L7",
+      "submitted_quote": "Product revenue of $1.68 billion in the third quarter, representing 45% year‑over‑year growth",
+      "saved_literal": "Product revenue of $1.68 billion in the third quarter, representing 45% year-over-year growth"
+    },
+    {
+      "source_id": "10-K:L808",
+      "submitted_quote": "On June 6, 2025, we acquired all of the outstanding capital stock of Crunchy Data Solutions, Inc. (Crunchy Data), a privately‑held company that provided PostgreSQL technology, for $164.5 million in cash.",
+      "saved_literal": "On June 6, 2025, we acquired all of the outstanding capital stock of Crunchy Data Solutions, Inc. (Crunchy Data), a privately-held company that provided PostgreSQL technology, for $164.5 million in cash."
+    },
+    {
+      "source_id": "10-K:L809",
+      "submitted_quote": "On February 2, 2026, we acquired all the outstanding capital stock of Observe, Inc. (Observe), a privately‑held company that built an AI‑powered observability platform.",
+      "saved_literal": "On February 2, 2026, we acquired all the outstanding capital stock of Observe, Inc. (Observe), a privately-held company that built an AI-powered observability platform."
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "output": {
+    "checks": [
+      {
+        "part": "Overview",
+        "passed": false,
+        "issues": [
+          "Code validation error: Claim 4 – delivery‑percentage (98 %) lacks an explicit source period; prose does not map to a fiscal‑end date.",
+          "Code validation error: Claim 5 – spec‑home share (54 %) period cannot be independently established; the quoted source does not specify the fiscal year for the 54 % figure.",
+          "Missing quantitative Insight linking the slowdown to a concrete financial consequence (e.g., impact on backlog or revenue).",
+          "Owner: Research Analyst – Repair instruction: Provide a precise citation that includes the fiscal‑year end for the 98 % delivery expectation and for the 54 % spec‑home proportion, or omit the unsupported claims. Add an Insight that quantifies how the demand slowdown could affect future revenue or cash flow."
+        ]
+      },
+      {
+        "part": "Market Positioning and Growth Outlook",
+        "passed": false,
+        "issues": [
+          "Code validation errors: missing quotes for sources 10‑K:L215, 10‑K:L520, earnings_release_99_1:L45.",
+          "Code validation errors: Claim 2 (net signed contract value) period mismatches and lacks explicit filing line for dollar and unit numbers.",
+          "Code validation errors: Claims 3 and 4 (home‑sales gross margin and adjusted margin) have undefined fiscal periods; year columns lack explicit end‑date mapping.",
+          "Code validation errors: Claim 5 (SG&A expense) period cannot be independently established; column headings do not match data.",
+          "Code validation errors: Claim 6 (community count projection) period cannot be independently established; projection ranges lack source period.",
+          "Missing Insight that connects market positioning advantages to a measurable outcome (e.g., expected margin stability or market‑share gain).",
+          "Owner: Research Analyst – Repair instruction: Add the exact quotation text for each cited source, ensuring the line includes the fiscal period. Align all numeric claims with a clearly defined period (e.g., FY 2025 ended 2025‑10‑31). Provide an Insight that ties the size/financial‑stability advantage to a projected financial metric."
+        ]
+      },
+      {
+        "part": "Valuation Insights",
+        "passed": false,
+        "issues": [
+          "Code validation error: Missing cited Insight that explains the business implication of the revenue‑growth and margin changes.",
+          "Code validation errors for Claim 2 – home‑sales gross margin and operating‑income share of revenue lack explicit fiscal‑end dates; year columns are ambiguous.",
+          "All period references for the margin figures are not independently verifiable from the cited earnings‑release lines.",
+          "Owner: Financial Analyst – Repair instruction: Insert an Insight statement that links the revenue growth or margin compression to a future valuation impact (e.g., price‑to‑earnings trajectory). Supply explicit period information for the margin and operating‑income percentages (e.g., FY 2026 Q4 ended 2026‑10‑31)."
+        ]
+      },
+      {
+        "part": "Future Developments and Strategic Recommendations",
+        "passed": false,
+        "issues": [
+          "Code validation errors: missing quotes for sources 10‑K:L85, 10‑K:L170, earnings_release_99_1:L259‑L261, 10‑K:L151, 10‑K:L540.",
+          "Code validation error: Claim 2 (8,800 additional home sites) period cannot be independently established.",
+          "Code validation error: Claim 3 (lot counts) period and column headings do not match the data presented.",
+          "Code validation error: Claim 5 ($1 million price range) lacks any filing line or source.",
+          "Insight requirement not met – the strategic recommendation lacks a quantified driver‑effect relationship (e.g., expected margin uplift from focusing on $1M+ homes).",
+          "Owner: Research Analyst – Repair instruction: Provide exact quotations for each cited source, including the fiscal period. Clarify the time frame for the 8,800‑site acquisition and lot‑count figures. Add a proper Insight that quantifies how prioritizing higher‑margin product lines will affect operating margin or cash flow."
+        ]
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      }
+    ]
+  },
+  "response_id": "chatcmpl-b038fd96be59b5fc"
+}

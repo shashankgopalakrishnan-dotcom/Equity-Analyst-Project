@@ -1,0 +1,833 @@
+{
+  "N00002": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00003": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00006": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "2025"
+  ],
+  "N00007": [
+    "unsupported",
+    "Period cannot be independently established: No unique original occurrence establishes a prose period.",
+    null
+  ],
+  "N00008": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00009": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00010": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00011": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00014": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose names multiple dates without a value mapping.",
+    null
+  ],
+  "N00015": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose names multiple dates without a value mapping.",
+    null
+  ],
+  "N00018": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "43"
+  ],
+  "N00023": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose names multiple dates without a value mapping.",
+    null
+  ],
+  "N00024": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose names multiple dates without a value mapping.",
+    null
+  ],
+  "N00029": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "790"
+  ],
+  "N00030": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "2000"
+  ],
+  "N00031": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "2025"
+  ],
+  "N00032": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "2000"
+  ],
+  "N00033": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "43"
+  ],
+  "N00036": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "125"
+  ],
+  "N00039": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "125"
+  ],
+  "N00042": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "125"
+  ],
+  "N00043": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "125"
+  ],
+  "N00046": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00047": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00048": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00049": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00050": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00051": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00052": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00053": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00054": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00056": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00057": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00058": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00059": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00060": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00061": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00062": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00063": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00064": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00065": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00066": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "uncited-166818": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "uncited-166939": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "uncited-167060": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "uncited-167181": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00067": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "4683946000"
+  ],
+  "N00068": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "3626396000"
+  ],
+  "N00069": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "29.162563",
+      "display": "(4683946000 / 3626396000 - 1) * 100 = 29.162563",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "4683946000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "3626396000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2024-02-01",
+            "period_end": "2025-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00070": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "-1435165000"
+  ],
+  "N00071": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "-30.640084",
+      "display": "-1435165000 / 4683946000 * 100 = -30.640084",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "-1435165000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "4683946000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00072": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "-1331616000"
+  ],
+  "N00073": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "-54.086418",
+      "display": "-1331616000 / ((1924102000 + 2999929000) / 2) * 100 = -54.086418",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "-1331616000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:NetIncomeLoss",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "1924102000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "c",
+          "value": "2999929000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2025-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00074": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1221942000"
+  ],
+  "N00075": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "101628000"
+  ],
+  "N00076": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "1120314000",
+      "display": "1221942000 - 101628000 = 1120314000",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "1221942000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "101628000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00077": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00078": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00079": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00080": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00081": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00083": [
+    "unsupported",
+    "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping.",
+    null
+  ],
+  "N00084": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "29.162563",
+      "display": "(4683946000 / 3626396000 - 1) * 100 = 29.162563",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "4683946000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "3626396000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2024-02-01",
+            "period_end": "2025-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00085": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "4683946000"
+  ],
+  "N00086": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "3626396000"
+  ],
+  "N00087": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "-1435165000"
+  ],
+  "N00088": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "-1456010000"
+  ],
+  "N00089": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "-1331616000"
+  ],
+  "N00090": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "-1285640000"
+  ],
+  "N00091": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "-3.95"
+  ],
+  "N00092": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "-3.86"
+  ],
+  "N00093": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1924102000"
+  ],
+  "N00094": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "2999929000"
+  ],
+  "N00095": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "1221942000"
+  ],
+  "N00096": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "959764000"
+  ],
+  "N00097": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "101628000"
+  ],
+  "N00098": [
+    "correct",
+    "Exact tag/period/filing match.",
+    "46279000"
+  ],
+  "N00099": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "29.162563",
+      "display": "(4683946000 / 3626396000 - 1) * 100 = 29.162563",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "4683946000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "3626396000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2024-02-01",
+            "period_end": "2025-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00100": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "-30.640084",
+      "display": "-1435165000 / 4683946000 * 100 = -30.640084",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "-1435165000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "4683946000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00101": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "-54.086418",
+      "display": "-1331616000 / ((1924102000 + 2999929000) / 2) * 100 = -54.086418",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "-1331616000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:NetIncomeLoss",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "1924102000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "c",
+          "value": "2999929000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:StockholdersEquity",
+            "period_start": null,
+            "period_end": "2025-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00102": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "1120314000",
+      "display": "1221942000 - 101628000 = 1120314000",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "1221942000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "101628000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "N00103": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00104": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00105": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00106": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00107": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00108": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00109": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00110": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00111": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00112": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00113": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00114": [
+    "unsupported",
+    "Number has no filing line, XBRL tag/period, or saved-input source.",
+    null
+  ],
+  "N00115": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00116": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00118": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00119": [
+    "unsupported",
+    "Period cannot be independently established: Applicable prose does not establish one explicit period.",
+    null
+  ],
+  "N00122": [
+    "correct",
+    "Line exists and contains the literal number; meaning still requires semantic review.",
+    "164.5"
+  ],
+  "N00125": [
+    "correct",
+    "Recomputed from exact saved inputs; definition still requires semantic review.",
+    {
+      "value": "-30.640084",
+      "display": "-1435165000 / 4683946000 * 100 = -30.640084",
+      "inputs": [
+        {
+          "name": "a",
+          "value": "-1435165000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        },
+        {
+          "name": "b",
+          "value": "4683946000",
+          "source": {
+            "kind": "tag",
+            "entity": "subject",
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "period_start": "2025-02-01",
+            "period_end": "2026-01-31",
+            "filing": "0001640147-26-000008",
+            "unit": "USD"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "batch": 23,
+  "number_ids": [
+    "N00088",
+    "N00089",
+    "N00090",
+    "N00091",
+    "N00092",
+    "N00093"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "status": "correct",
+        "reason": "Operating income matches us‑gaap:OperatingIncomeLoss for FY 2024‑2025 (‑1,456,010,000 USD) as recorded in the filing 0001640147‑26‑000008.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00088"
+      },
+      {
+        "status": "correct",
+        "reason": "Net income matches us‑gaap:NetIncomeLoss for FY 2025‑2026 (‑1,331,616,000 USD) as recorded in the filing 0001640147‑26‑000008.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00089"
+      },
+      {
+        "status": "correct",
+        "reason": "Net income matches us‑gaap:NetIncomeLoss for FY 2024‑2025 (‑1,285,640,000 USD) as recorded in the filing 0001640147‑26‑000008.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00090"
+      },
+      {
+        "status": "correct",
+        "reason": "Diluted EPS matches us‑gaap:EarningsPerShareDiluted for FY 2025‑2026 (‑3.95 USD/shares) as recorded in the filing 0001640147‑26‑000008.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00091"
+      },
+      {
+        "status": "correct",
+        "reason": "Diluted EPS matches us‑gaap:EarningsPerShareDiluted for FY 2024‑2025 (‑3.86 USD/shares) as recorded in the filing 0001640147‑26‑000008.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00092"
+      },
+      {
+        "status": "correct",
+        "reason": "Total stockholders' equity matches us‑gaap:StockholdersEquity for the balance‑sheet date 2026‑01‑31 (1,924,102,000 USD) as recorded in the filing 0001640147‑26‑000008.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00093"
+      }
+    ]
+  }
+}

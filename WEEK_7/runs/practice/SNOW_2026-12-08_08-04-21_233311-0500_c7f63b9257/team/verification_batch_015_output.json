@@ -1,0 +1,21 @@
+{
+  "batch": 15,
+  "number_ids": [
+    "N00108"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00108",
+        "status": "unsupported",
+        "reason": "The quoted line states a 45% year‑over‑year product‑revenue growth but provides no explicit fiscal period (quarter) or definition of the YoY basis. No saved filing line or fact supplies the underlying quarterly revenue numbers required to verify the 45% figure. Consequently the claim cannot be confirmed or refuted with the available evidence, and no grounded correction can be offered."
+      }
+    ]
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "output": {
+    "metric_ids": [],
+    "parts": [
+      {
+        "title": "Overview",
+        "claims": [
+          {
+            "text": "Snowflake’s vision is to deliver a cloud‑native AI Data Cloud that unlocks value from data for its customers.",
+            "evidence": [
+              {
+                "source_id": "10-K:L790",
+                "quote": "We believe that a cloud computing platform that puts data and artificial intelligence (AI) at its core will offer great benefits to organizations by allowing them to realize the value of the data that powers their businesses."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Snowflake sells its platform on a consumption‑based model where customers pay for compute, storage and data‑transfer usage.",
+            "evidence": [
+              {
+                "source_id": "10-K:L791",
+                "quote": "Our platform is the innovative technology that powers the AI Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, apply AI to solve business problems, build data applications, and share data and data products. We provide our platform through a customer‑centric, consumption‑based business model."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Fiscal 2026 revenue was $4.7 billion, representing 29% year‑over‑year growth.",
+            "evidence": [
+              {
+                "source_id": "10-K:L158",
+                "quote": "For the fiscal years ended January 31, 2026, 2025, and 2024, our revenue was $4.7 billion, $3.6 billion, and $2.8 billion, respectively, representing year-over-year growth of 29% in each period."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "As of January 31, 2026 Snowflake had 13,328 total customers, up from 10,996 on January 31, 2025, and those customers contributed approximately 43% of revenue for the fiscal year ended January 31, 2026.",
+            "evidence": [
+              {
+                "source_id": "10-K:L157",
+                "quote": "As of January 31, 2026, we had 13,328 total customers, increasing from 10,996 customers as of January 31, 2025. As of January 31, 2026, our customers included 790 of the Forbes Global 2000, based on the 2025 Forbes Global 2000 list, and those customers contributed approximately 43% of our revenue for the fiscal year ended January 31, 2026."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Net revenue retention rate was 125% as of January 31, 2026.",
+            "evidence": [
+              {
+                "source_id": "10-K:L157",
+                "quote": "net revenue retention rate, which was 125% as of January 31, 2026."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Snowflake benefits from powerful network effects that amplify platform value as more customers exchange data.",
+            "evidence": [
+              {
+                "source_id": "10-K:L156",
+                "quote": "Our business benefits from powerful network effects. The AI Data Cloud will continue to grow as organizations move their siloed data from cloud‑based repositories and on‑premises data centers to the AI Data Cloud. The more customers adopt our platform, the more data can be exchanged with other Snowflake customers, partners, data providers, and data consumers, enhancing the value of our platform for all users. We believe this network effect will help us drive our vision of the AI Data Cloud."
+              },
+              {
+                "source_id": "10-K:L157",
+                "quote": "we believe this network effect will help us drive our vision of the AI Data Cloud."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Insight: The AI Data Cloud’s network effect is driving strong usage expansion, reflected in a 125% net revenue retention rate for FY2026.",
+            "evidence": [
+              {
+                "source_id": "10-K:L156",
+                "quote": "Our business benefits from powerful network effects."
+              },
+              {
+                "source_id": "10-K:L157",
+                "quote": "net revenue retention rate, which was 125% as of January 31, 2026."
+              }
+            ],
+            "calculation_ids": []
+          }
+        ]
+      },
+      {
+        "title": "Market Positioning and Growth Outlook",
+        "claims": [
+          {
+            "text": "Snowflake competes with major cloud providers, legacy database vendors, observability players and emerging entrants.",
+            "evidence": [
+              {
+                "source_id": "10-K:L284",
+                "quote": "large, well‑established, public cloud providers that generally compete in all of our markets, including Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP);"
+              },
+              {
+                "source_id": "10-K:L285",
+                "quote": "less‑established public and private cloud companies with products that compete in some or all of our markets;"
+              },
+              {
+                "source_id": "10-K:L286",
+                "quote": "other established vendors of legacy database solutions or big data offerings;"
+              },
+              {
+                "source_id": "10-K:L287",
+                "quote": "existing observability solution providers, particularly those with strong technological, marketing, and sales positions; and"
+              },
+              {
+                "source_id": "10-K:L288",
+                "quote": "new or emerging entrants seeking to develop competing technologies."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Growth is driven by expanding usage among existing customers and acquiring new large‑enterprise accounts, while efficiency gains may compress margins if not offset by new workloads.",
+            "evidence": [
+              {
+                "source_id": "10-K:L797",
+                "quote": "Our go‑to‑market strategy is focused on acquiring new customers and driving increased use of our platform for existing customers."
+              },
+              {
+                "source_id": "10-K:L818",
+                "quote": "Our large base of customers represents a significant opportunity for further consumption of our platform."
+              },
+              {
+                "source_id": "10-K:L820",
+                "quote": "New software releases or hardware improvements, like better storage compression, cloud infrastructure processor improvements, and compute optimization, may make our platform more efficient, enabling customers to consume fewer compute, storage, and data transfer resources to accomplish the same workloads. In addition, open data formats allow customers to use our platform for compute services without requiring storage. To the extent these improvements do not result in an offsetting increase in new workloads, we may experience lower revenue."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "In Q3 FY2027 Snowflake reported revenue of $1.74 billion, a 43% year‑over‑year increase, net revenue retention of 129%, 906 customers with trailing 12‑month product revenue greater than $1 million (up 32% YoY), and 841 Forbes Global 2000 customers.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L6",
+                "quote": "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027"
+              },
+              {
+                "source_id": "earnings_release_99_1:L9",
+                "quote": "• Revenue of $1.74 billion in the third quarter, representing 43% year‑over‑year growth"
+              },
+              {
+                "source_id": "earnings_release_99_1:L10",
+                "quote": "• Net revenue retention rate of 129%"
+              },
+              {
+                "source_id": "earnings_release_99_1:L11",
+                "quote": "• 906 customers with trailing 12‑month product revenue greater than $1 million, representing 32% year‑over‑year growth"
+              },
+              {
+                "source_id": "earnings_release_99_1:L12",
+                "quote": "• 841 Forbes Global 2000 customers"
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Strategic partnerships with Microsoft, AWS Marketplace and Oracle deepen Snowflake’s presence across the major hyperscalers.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L18",
+                "quote": "Announced an expanded collaboration with Microsoft, including a multi‑billion dollar commitment in Azure spend over approximately five years, reflecting the accelerating customer demand for data and AI on Snowflake running on Azure. Surpassed $3 billion in annual AWS Marketplace transactions with a lifetime total contract value of more than $8.6 billion. Oracle will become the first hyperscaler to offer Snowflake as a first‑party service on OCI, complementing Snowflake’s existing cloud provider offerings."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Geographic expansion outside North America is a core growth lever.",
+            "evidence": [
+              {
+                "source_id": "10-K:L189",
+                "quote": "Expand our global footprint. As organizations around the world increase their public cloud adoption, we believe there is a significant opportunity to expand the use of our platform outside of North America."
+              }
+            ],
+            "calculation_ids": []
+          }
+        ]
+      },
+      {
+        "title": "Future Developments and Strategic Recommendations",
+        "claims": [
+          {
+            "text": "Snowflake continues to launch new product capabilities—including Snowpark Container Services, Snowflake Intelligence and Snowflake Postgres—to broaden AI and transaction use cases.",
+            "evidence": [
+              {
+                "source_id": "10-K:L152",
+                "quote": "In 2023, we launched Snowpark Container Services, a fully managed container platform designed to facilitate the deployment, management, and scaling of containerized applications and AI models within our ecosystem. In 2024 and 2025, we announced and then launched Snowflake Intelligence within our AI product category, to enable our customers to create data agents, empowering business users to take actions on structured and unstructured data without the need for technical knowledge or coding skills. In 2025 and 2026, we announced and then launched Snowflake Postgres within our new transactions product category, a fully managed Postgres offering that enables customers to consolidate application and analytical data onto a single platform and build context‑aware AI agents, deliver rich personalization and run powerful low latency analytics."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "AI‑driven products such as CoWork and CoCo are gaining rapid adoption, fueling product‑revenue acceleration.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L15",
+                "quote": "“Snowflake accelerated for the fourth straight quarter, growing product revenue 45% year‑over‑year to $1.68 billion, up from 29% a year ago,” said Sridhar Ramaswamy, CEO of Snowflake. “Enterprises know their AI is only as good as their data, and they’re betting on Snowflake as their foundation."
+              },
+              {
+                "source_id": "earnings_release_99_1:L17",
+                "quote": "AI Momentum: CoWork expanded to over 8,500 accounts (1) , adding more than 2,700 accounts (1) in the quarter. Customers like AMC Global Media and Chipotle are putting Snowflake AI to work across their businesses."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Product revenue grew 45% year‑over‑year to $1.68 billion in the third quarter of fiscal 2027.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L7",
+                "quote": "Product revenue of $1.68 billion in the third quarter, representing 45% year‑over‑year growth"
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Acquisitions of Crunchy Data and Observe add PostgreSQL capabilities and AI‑observability expertise to the platform.",
+            "evidence": [
+              {
+                "source_id": "10-K:L808",
+                "quote": "On June 6, 2025, we acquired all of the outstanding capital stock of Crunchy Data Solutions, Inc. (Crunchy Data), a privately‑held company that provided PostgreSQL technology, for $164.5 million in cash."
+              },
+              {
+                "source_id": "10-K:L809",
+                "quote": "On February 2, 2026, we acquired all the outstanding capital stock of Observe, Inc. (Observe), a privately‑held company that built an AI‑powered observability platform."
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "Recommendation: Accelerate international sales and partner‑ecosystem development to capture demand in EMEA, APJ and LATAM, leveraging the network‑effect narrative.",
+            "evidence": [
+              {
+                "source_id": "10-K:L189",
+                "quote": "Expand our global footprint. As organizations around the world increase their public cloud adoption, we believe there is a significant opportunity to expand the use of our platform outside of North America."
+              },
+              {
+                "source_id": "10-K:L190",
+                "quote": "We plan to continue investing in adding new customers, partners, data providers, data consumers, and forms of sharing to connect on our platform."
+              }
+            ],
+            "calculation_ids": []
+          }
+        ]
+      }
+    ]
+  },
+  "response_id": "chatcmpl-97ff814d1c3b0426"
+}

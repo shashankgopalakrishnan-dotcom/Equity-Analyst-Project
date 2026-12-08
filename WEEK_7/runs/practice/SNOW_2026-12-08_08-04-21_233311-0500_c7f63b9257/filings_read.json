@@ -1,0 +1,40 @@
+{
+  "0001640147-26-000008": {
+    "accession": "0001640147-26-000008",
+    "form": "10-K",
+    "cik": "1640147",
+    "parts": [
+      "team",
+      "saved XBRL facts"
+    ],
+    "documents": [
+      "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.html",
+      "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+    ]
+  },
+  "0001640147-26-000051": {
+    "accession": "0001640147-26-000051",
+    "form": "10-Q",
+    "cik": "1640147",
+    "parts": [
+      "team"
+    ],
+    "documents": [
+      "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/0001640147-26-000051-index.html",
+      "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm"
+    ]
+  },
+  "0001640147-26-000046": {
+    "accession": "0001640147-26-000046",
+    "form": "8-K",
+    "cik": "1640147",
+    "parts": [
+      "team"
+    ],
+    "documents": [
+      "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/snow-20261202.htm",
+      "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/0001640147-26-000046-index.html",
+      "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm"
+    ]
+  }
+}

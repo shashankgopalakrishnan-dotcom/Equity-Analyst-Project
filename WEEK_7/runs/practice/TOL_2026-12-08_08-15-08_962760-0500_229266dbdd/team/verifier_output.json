@@ -1,0 +1,4020 @@
+{
+  "semantic": {
+    "checks": [
+      {
+        "id": "N00003",
+        "status": "correct",
+        "reason": "Number 24 states matches source line 80 (10-K) with period 2025-10-31 and definition R002.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00006",
+        "status": "correct",
+        "reason": "Number 24 states matches source line 80 (10-K) quoting R003 with explicit date October 31 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00007",
+        "status": "correct",
+        "reason": "Number 11,292 homes matches source line 81 (10‑K) with fiscal 2025 period and definition R005.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00011",
+        "status": "correct",
+        "reason": "Number 52,203 homes matches source line 81 (10‑K) for the five‑year period ended 2025‑10‑31, definition R006.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00012",
+        "status": "correct",
+        "reason": "Number 1,061 communities matches the same source line 81 (10‑K) and definition R006 for the five‑year period.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00013",
+        "status": "correct",
+        "reason": "Number 11,292 homes (again) matches source line 81 (10‑K) and definition R006 for fiscal 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00014",
+        "status": "correct",
+        "reason": "Number 556 communities matches source line 81 (10‑K) and definition R006 for fiscal 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00016",
+        "status": "correct",
+        "reason": "Backlog $5.49 billion (4,647 homes) matches source line 82 (10‑K) with definition R008 and period end of fiscal 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00017",
+        "status": "correct",
+        "reason": "Same backlog figure $5.49 billion (4,647 homes) matches source line 82 (10‑K) and definition R008.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00019",
+        "status": "correct",
+        "reason": "Backlog $5.49 billion (4,647 homes) at October 31 2025 matches source line 82 (10‑K) with definition R009.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00020",
+        "status": "correct",
+        "reason": "Duplicate of N00019; matches source line 82 (10‑K) and definition R009.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00023",
+        "status": "unsupported",
+        "reason": "Percentage 98 % lacks an explicit definition and its period binding is unresolved (no fiscal‑end mapping). The source provides only narrative expectation, not a defined metric.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00025",
+        "status": "correct",
+        "reason": "Spec homes accounted for roughly 54 % of deliveries in fiscal 2025, supported by 10‑K line 119 which states 54 % for FY 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00029",
+        "status": "correct",
+        "reason": "In fiscal 2025 and 2024, approximately 54 % and 49 % of deliveries were spec homes, respectively, as stated in 10‑K line 119.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00030",
+        "status": "correct",
+        "reason": "49 % figure for fiscal 2024 spec‑home deliveries is in the same 10‑K line 119.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00031",
+        "status": "correct",
+        "reason": "$9.85 billion net signed contract value for fiscal 2025 is given in 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00032",
+        "status": "correct",
+        "reason": "9,943 homes signed in fiscal 2025, from 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00034",
+        "status": "correct",
+        "reason": "2 % decline in units is documented in 10‑K line 447.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00035",
+        "status": "correct",
+        "reason": "2 % decline in dollars is also documented in 10‑K line 447.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00039",
+        "status": "correct",
+        "reason": "$9.85 billion net contracts for fiscal 2025 appears in 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00040",
+        "status": "correct",
+        "reason": "9,943 homes for fiscal 2025 from 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00041",
+        "status": "correct",
+        "reason": "$10.07 billion net contracts for fiscal 2024 is in 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00042",
+        "status": "correct",
+        "reason": "10,231 homes for fiscal 2024 from 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00043",
+        "status": "correct",
+        "reason": "Home‑sales gross margin of 25.5 % for FY 2025 Q4 is in earnings release EX‑99.1 line 18.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00045",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L18 confirms 23.0% FY2026 Q4 and 25.5% FY2025 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00047",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L18 confirms 23.0% FY2026 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00049",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L18 confirms 25.5% FY2025 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00050",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L19 confirms 27.1% FY2025 Q4 and 25.3% FY2026 Q4 adjusted gross margin.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00052",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L19 confirms 25.3% FY2026 Q4 adjusted gross margin.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00054",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L19 confirms 25.3% FY2026 Q4 adjusted gross margin.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00056",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L19 confirms 27.1% FY2025 Q4 adjusted gross margin.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00057",
+        "status": "correct",
+        "reason": "10-K:L520 shows SG&A 9.5% FY2025; earnings_release_99_1:L20 shows SG&A 8.4% FY2026 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00059",
+        "status": "correct",
+        "reason": "Earnings_release_99_1:L20 confirms SG&A 8.4% FY2026 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00061",
+        "status": "correct",
+        "reason": "10-K:L520 confirms SG&A 9.5% FY2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00063",
+        "status": "correct",
+        "reason": "Earnings_release_99_1:L20 confirms SG&A 8.4% FY2026 Q4 and 8.3% FY2025 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00064",
+        "status": "correct",
+        "reason": "Earnings_release_99_1:L20 confirms SG&A 8.3% FY2025 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00066",
+        "status": "correct",
+        "reason": "The 10‑K line 130 states “At October 31, 2025, we were selling homes from 446 communities,” matching the claim for FY 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00068",
+        "status": "correct",
+        "reason": "The earnings release table (line 45) lists the FY 2027 full‑year community‑count range as 525‑535, supporting the projected 525 figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00069",
+        "status": "correct",
+        "reason": "The same earnings‑release table (line 45) provides the upper bound 535 for the FY 2027 projection.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00073",
+        "status": "correct",
+        "reason": "10‑K line 130 confirms 446 selling communities at October 31, 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00074",
+        "status": "correct",
+        "reason": "10‑K line 130 confirms 408 selling communities at October 31, 2024.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00077",
+        "status": "correct",
+        "reason": "10‑K line 130 confirms 370 selling communities at October 31, 2023.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00080",
+        "status": "unsupported",
+        "reason": "The number 480 appears only in a table with no cited source line; the annotation’s source is “none”. No saved filing line establishes its period or definition.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00081",
+        "status": "unsupported",
+        "reason": "The number 490 is uncited (source kind “none”), so the claim cannot be verified.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00082",
+        "status": "unsupported",
+        "reason": "The number 525 lacks a citation; although the same value appears elsewhere, this annotation has no source evidence.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00083",
+        "status": "unsupported",
+        "reason": "The number 535 is uncited (source kind “none”), so no verification is possible.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00084",
+        "status": "correct",
+        "reason": "10‑K line 81 states “Toll Brothers controlled approximately 76,100 home sites at the end of FY 2025,” matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00088",
+        "status": "correct",
+        "reason": "10‑K line 81 confirms “we had 1,137 communities … at October 31, 2025,” supporting the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00089",
+        "status": "correct",
+        "reason": "Quoted 10‑K line L81 states \"approximately 76,100 home sites\" at October 31 2025, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00090",
+        "status": "correct",
+        "reason": "Earnings release line L199 lists 3,633,862 (USD thousands) for the quarter ended 2026‑10‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00091",
+        "status": "correct",
+        "reason": "Earnings release line L199 lists 3,423,398 (USD thousands) for the quarter ended 2025‑10‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00092",
+        "status": "correct",
+        "reason": "Diluted EPS line L222 shows $4.11 for the quarter ended 2026‑10‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00093",
+        "status": "correct",
+        "reason": "The ratio uses the two quoted revenue figures (3,633,862 and 3,423,398) and the provided definition exactly matches the expressed calculation, so the reported 6.14781 % is consistent.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00094",
+        "status": "unsupported",
+        "reason": "The table line (L61) provides two gross‑margin percentages but does not specify an explicit fiscal period or definition; the claim lacks a verifiable period‑binding, making it unsupported.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00095",
+        "status": "unsupported",
+        "reason": "Same issue as N00094: no explicit period or definition for the 25.5 % figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00096",
+        "status": "unsupported",
+        "reason": "Income‑from‑operations line (L65) gives $463.7 million but the period is unresolved (no explicit fiscal‑period mapping), so the claim cannot be verified.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00097",
+        "status": "unsupported",
+        "reason": "Same as N00096: the 12.8 % share of revenue lacks a defined period or definition.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00098",
+        "status": "unsupported",
+        "reason": "Same as N00096: $564.1 million lacks a verifiable period.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00099",
+        "status": "unsupported",
+        "reason": "Same as N00096: 16.5 % lacks an explicit period or definition.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00100",
+        "status": "correct",
+        "reason": "Fact tag us‑gaap:RevenueFromContractWithCustomerIncludingAssessedTax records 10,966,723,000 USD for the period 2024‑11‑01 to 2025‑10‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00101",
+        "status": "correct",
+        "reason": "Matches US‑GAAP RevenueFromContractWithCustomerIncludingAssessedTax for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 10,846,740,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00102",
+        "status": "correct",
+        "reason": "Matches US‑GAAP OperatingIncomeLoss for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 1,720,614,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00103",
+        "status": "correct",
+        "reason": "Matches US‑GAAP OperatingIncomeLoss for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 2,040,187,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00104",
+        "status": "correct",
+        "reason": "Matches US‑GAAP NetIncomeLoss for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 1,346,486,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00105",
+        "status": "correct",
+        "reason": "Matches US‑GAAP NetIncomeLoss for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 1,571,195,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00106",
+        "status": "correct",
+        "reason": "Matches US‑GAAP EarningsPerShareDiluted for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 13.49 USD/share).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00107",
+        "status": "correct",
+        "reason": "Matches US‑GAAP EarningsPerShareDiluted for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 15.01 USD/share).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00108",
+        "status": "correct",
+        "reason": "Matches US‑GAAP StockholdersEquity as of 2025‑10‑31 (instant) as recorded in the facts (value 8,270,663,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00109",
+        "status": "correct",
+        "reason": "Matches US‑GAAP StockholdersEquity as of 2024‑10‑31 (instant) as recorded in the facts (value 7,670,928,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00110",
+        "status": "correct",
+        "reason": "Matches US‑GAAP NetCashProvidedByUsedInOperatingActivities for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 1,112,411,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00111",
+        "status": "correct",
+        "reason": "Matches US‑GAAP NetCashProvidedByUsedInOperatingActivities for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 1,010,167,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00112",
+        "status": "correct",
+        "reason": "Matches US‑GAAP PaymentsToAcquirePropertyPlantAndEquipment for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 86,195,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00113",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00114",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00115",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00116",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00117",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00118",
+        "status": "correct"
+      },
+      {
+        "id": "N00121",
+        "status": "correct",
+        "reason": "The report states a purchase price of approximately $380 million for the Kennedy Wilson transaction, which matches the 10‑K line L85 quote.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00122",
+        "status": "correct",
+        "reason": "The statement “Toll Brothers plans to acquire roughly 8,800 additional home sites …” is directly supported by the 10‑K L170 excerpt that says “We expect to purchase approximately 8,800 additional home sites…”.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00123",
+        "status": "correct",
+        "reason": "Although the annotation shows source: none, the same wording appears in 10‑K L170, providing a verifiable source for the 8,800‑site figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00126",
+        "status": "unsupported",
+        "reason": "The table in earnings_release_99_1 lists 30,465 owned lots, but there is no explicit period heading linking that number to “as of October 31, 2026”. The period_binding is unresolved, so the claim’s fiscal date cannot be proven.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00127",
+        "status": "unsupported",
+        "reason": "The 43,440 optioned‑lots figure comes from the same table lacking a clear October 31, 2026 label; therefore the stated date in the claim is not substantiated.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00128",
+        "status": "unsupported",
+        "reason": "The total‑lots figure of 73,905 is taken from the same table without an explicit October 31, 2026 reference, so the claim’s period cannot be verified.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00129",
+        "status": "correct",
+        "reason": "The earnings release line L259 shows \"Owned | | | | 30,465\", matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00130",
+        "status": "correct",
+        "reason": "The earnings release line L260 shows \"Optioned | | | | 43,440\", matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00131",
+        "status": "unsupported",
+        "reason": "The source quote contains two numbers (73,905 and 76,102) with unresolved period binding, so the claim cannot be verified for a specific period, unit, or definition.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00132",
+        "status": "correct",
+        "reason": "The recommendation text (R001) includes the phrase \"above $1 million\", matching the claimed $1 million figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00133",
+        "status": "correct",
+        "reason": "10‑K line L151 reads \"$1,000,000 to 2,000,000 | | 27% of homes delivered in fiscal 2025\", confirming the $1,000,000 value.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00134",
+        "status": "correct",
+        "reason": "10‑K line L151 also provides the upper bound $2,000,000, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00135",
+        "status": "correct",
+        "reason": "10‑K line L151 states \"27% of homes delivered in fiscal 2025\", confirming the 27% figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00137",
+        "status": "correct",
+        "reason": "Operating income (US‑GAAP) = 1,720,614,000 USD and Revenue = 10,966,723,000 USD for FY 2025 (11‑Nov‑2024 to 31‑Oct‑2025) give 1,720,614,000 / 10,966,723,000 * 100 = 15.689409%, matching the reported ratio.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "marks": [
+    {
+      "id": "N00003",
+      "number": "24",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 80,
+        "quote": "We design, build, market, sell, and arrange financing for an array of luxury residential single-family detached home, attached home, master-planned, and urban low-, mid-, and high-rise communities. In recent years, we have pursued a strategy of broadening our product lines, price points and geographic footprint, as well as increasing the number of quick move-in (or “spec”) homes that we sell relative to our traditional build-to-order homes. We cater to luxury first-time, move-up, empty-nester (move-down), active-adult and second-home buyers in the United States. We also design, build, market, and sell high-density, high-rise urban luxury condominiums with third-party joint venture partners through Toll Brothers City Living ® (“City Living”). At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "Toll Brothers operates in 24 states and the District of Columbia.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            794,
+            796
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          26,
+          28
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          794,
+          796
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 80,
+            "quote": "We design, build, market, sell, and arrange financing for an array of luxury residential single-family detached home, attached home, master-planned, and urban low-, mid-, and high-rise communities. In recent years, we have pursued a strategy of broadening our product lines, price points and geographic footprint, as well as increasing the number of quick move-in (or “spec”) homes that we sell relative to our traditional build-to-order homes. We cater to luxury first-time, move-up, empty-nester (move-down), active-adult and second-home buyers in the United States. We also design, build, market, and sell high-density, high-rise urban luxury condominiums with third-party joint venture partners through Toll Brothers City Living ® (“City Living”). At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00006",
+      "number": "24",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 80,
+        "quote": "We design, build, market, sell, and arrange financing for an array of luxury residential single-family detached home, attached home, master-planned, and urban low-, mid-, and high-rise communities. In recent years, we have pursued a strategy of broadening our product lines, price points and geographic footprint, as well as increasing the number of quick move-in (or “spec”) homes that we sell relative to our traditional build-to-order homes. We cater to luxury first-time, move-up, empty-nester (move-down), active-adult and second-home buyers in the United States. We also design, build, market, and sell high-density, high-rise urban luxury condominiums with third-party joint venture partners through Toll Brothers City Living ® (“City Living”). At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            794,
+            796
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          794,
+          796
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 80,
+            "quote": "We design, build, market, sell, and arrange financing for an array of luxury residential single-family detached home, attached home, master-planned, and urban low-, mid-, and high-rise communities. In recent years, we have pursued a strategy of broadening our product lines, price points and geographic footprint, as well as increasing the number of quick move-in (or “spec”) homes that we sell relative to our traditional build-to-order homes. We cater to luxury first-time, move-up, empty-nester (move-down), active-adult and second-home buyers in the United States. We also design, build, market, and sell high-density, high-rise urban luxury condominiums with third-party joint venture partners through Toll Brothers City Living ® (“City Living”). At October 31, 2025, we were operating in 24 states and in the District of Columbia.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00007",
+      "number": "11292",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 81,
+        "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "The company delivered 11,292 homes in fiscal 2025.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            102,
+            108
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          22,
+          28
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          102,
+          108
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 81,
+            "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00011",
+      "number": "52203",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 81,
+        "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            55,
+            61
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          55,
+          61
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 81,
+            "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00012",
+      "number": "1061",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 81,
+        "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            73,
+            78
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          73,
+          78
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 81,
+            "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00013",
+      "number": "11292",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 81,
+        "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            102,
+            108
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          102,
+          108
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 81,
+            "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00014",
+      "number": "556",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 81,
+        "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            120,
+            123
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          120,
+          123
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 81,
+            "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00016",
+      "number": "5.49",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 82,
+        "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "Backlog stood at $5.49 billion (4,647 homes) at the end of fiscal 2025.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            103,
+            108
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          17,
+          22
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          103,
+          108
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 82,
+            "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00017",
+      "number": "4647",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 82,
+        "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "Backlog stood at $5.49 billion (4,647 homes) at the end of fiscal 2025.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            118,
+            123
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          32,
+          37
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          118,
+          123
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 82,
+            "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00019",
+      "number": "5.49",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 82,
+        "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            103,
+            108
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          103,
+          108
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 82,
+            "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00020",
+      "number": "4647",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 82,
+        "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            118,
+            123
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          118,
+          123
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 82,
+            "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00023",
+      "number": "98",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Percentage 98 % lacks an explicit definition and its period binding is unresolved (no fiscal‑end mapping). The source provides only narrative expectation, not a defined metric. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 82,
+        "quote": "Backlog consists of homes under contract but not yet delivered to our home buyers. We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+        "filing": "0000794170-25-000112",
+        "period_end": null,
+        "filing_period_end": "2025-10-31",
+        "definition": "We had a backlog of $5.49 billion (4,647 homes) at October 31, 2025; we expect to deliver approximately 98% of these homes in fiscal 2026.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Explicit prose year lacks a fiscal-end mapping.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00025",
+      "number": "54",
+      "mark": "wrong",
+      "reason": "Explicit claim period disagrees with the original value column/text.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 119,
+        "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2024-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "Spec homes accounted for roughly 54 % of all deliveries in fiscal 2025.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit fiscal year",
+          "period_end": "2024-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            379,
+            382
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          33,
+          35
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          379,
+          382
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 119,
+            "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1352,
+            "quote": "| Year ended October 31,",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1353,
+            "quote": "| 2025 | | 2024 | | 2023",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "wrong",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00029",
+      "number": "54",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 119,
+        "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2024-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit fiscal year",
+          "period_end": "2024-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            379,
+            382
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          379,
+          382
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 119,
+            "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1352,
+            "quote": "| Year ended October 31,",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1353,
+            "quote": "| 2025 | | 2024 | | 2023",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00030",
+      "number": "49",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 119,
+        "quote": "While historically most of our homes have been sold on a build-to-order basis where we do not begin construction of the home until we have a signed contract with a customer, over the past three years, we have increased the number of spec homes in most of our communities, which are homes started without a signed agreement with a customer. In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively. These homes allow us to compete more effectively with existing homes available in the market, especially for homebuyers that require a home within a short time frame. We sell our spec homes at various stages of construction, which allows many buyers of such homes to select their finishing options at our design studios. We determine our spec home strategy for each community based on local market factors and maintain a level of spec home inventory based on our current and planned sales pace and construction cadence for the community.",
+        "filing": "0000794170-25-000112",
+        "period_end": null,
+        "filing_period_end": "2025-10-31",
+        "definition": "In fiscal 2025 and 2024, approximately 54% and 49% of deliveries were spec homes, respectively.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00031",
+      "number": "9.85",
+      "mark": "wrong",
+      "reason": "Explicit claim period disagrees with the original value column/text.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 425,
+        "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+        "filing": "0000794170-25-000112",
+        "period_end": "2024-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "Net signed contract value fell to $9.85 billion (9,943 homes) in fiscal 2025, a 2 % decline in units and a 2 % decline in dollars versus fiscal 2024.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit fiscal year",
+          "period_end": "2024-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            63,
+            68
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          34,
+          39
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          63,
+          68
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 425,
+            "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1352,
+            "quote": "| Year ended October 31,",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1353,
+            "quote": "| 2025 | | 2024 | | 2023",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "wrong",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00032",
+      "number": "9943",
+      "mark": "wrong",
+      "reason": "Explicit claim period disagrees with the original value column/text.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 425,
+        "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+        "filing": "0000794170-25-000112",
+        "period_end": "2024-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "Net signed contract value fell to $9.85 billion (9,943 homes) in fiscal 2025, a 2 % decline in units and a 2 % decline in dollars versus fiscal 2024.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit fiscal year",
+          "period_end": "2024-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            78,
+            83
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          49,
+          54
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          78,
+          83
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 425,
+            "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1352,
+            "quote": "| Year ended October 31,",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1353,
+            "quote": "| 2025 | | 2024 | | 2023",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "wrong",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00034",
+      "number": "2",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00035",
+      "number": "2",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00039",
+      "number": "9.85",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 425,
+        "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+        "filing": "0000794170-25-000112",
+        "period_end": "2024-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit fiscal year",
+          "period_end": "2024-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            63,
+            68
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          63,
+          68
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 425,
+            "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1352,
+            "quote": "| Year ended October 31,",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1353,
+            "quote": "| 2025 | | 2024 | | 2023",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00040",
+      "number": "9943",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 425,
+        "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+        "filing": "0000794170-25-000112",
+        "period_end": "2024-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit fiscal year",
+          "period_end": "2024-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            78,
+            83
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          78,
+          83
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 425,
+            "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1352,
+            "quote": "| Year ended October 31,",
+            "filing": "0000794170-25-000112"
+          },
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 1353,
+            "quote": "| 2025 | | 2024 | | 2023",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00041",
+      "number": "10.07",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 425,
+        "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+        "filing": "0000794170-25-000112",
+        "period_end": null,
+        "filing_period_end": "2025-10-31",
+        "definition": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00042",
+      "number": "10231",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 425,
+        "quote": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively. The value of our backlog at October 31, 2025 was $5.49 billion (4,647 homes), as compared to our backlog at October 31, 2024 of $6.47 billion (5,996 homes).",
+        "filing": "0000794170-25-000112",
+        "period_end": null,
+        "filing_period_end": "2025-10-31",
+        "definition": "In fiscal 2025 and 2024, the value of net contracts signed was $9.85 billion (9,943 homes) and $10.07 billion (10,231 homes), respectively.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00043",
+      "number": "25.5",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 18,
+        "quote": "• Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Home‑sales gross margin dropped from 25.5 % in FY 2025 Q4 to 23.0 % in FY 2026 Q4.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Explicit prose year lacks a fiscal-end mapping.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          37,
+          41
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00045",
+      "number": "23",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 18,
+        "quote": "• Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Home‑sales gross margin dropped from 25.5 % in FY 2025 Q4 to 23.0 % in FY 2026 Q4.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          61,
+          65
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00047",
+      "number": "23",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 18,
+        "quote": "• Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00049",
+      "number": "25.5",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 18,
+        "quote": "• Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Home sales gross margin was 23.0%, compared to FY 2025’s fourth quarter home sales gross margin of 25.5%.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Explicit prose year lacks a fiscal-end mapping.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00050",
+      "number": "27.1",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 19,
+        "quote": "• Adjusted home sales gross margin, which excludes interest and inventory write-downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Adjusted home‑sales gross margin fell from 27.1 % in FY 2025 Q4 to 25.3 % in FY 2026 Q4.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Explicit prose year lacks a fiscal-end mapping.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          43,
+          47
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00052",
+      "number": "25.3",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 19,
+        "quote": "• Adjusted home sales gross margin, which excludes interest and inventory write-downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Adjusted home‑sales gross margin fell from 27.1 % in FY 2025 Q4 to 25.3 % in FY 2026 Q4.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          67,
+          71
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00054",
+      "number": "25.3",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 19,
+        "quote": "• Adjusted home sales gross margin, which excludes interest and inventory write-downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Adjusted home sales gross margin, which excludes interest and inventory write-downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00056",
+      "number": "27.1",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 19,
+        "quote": "• Adjusted home sales gross margin, which excludes interest and inventory write-downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Adjusted home sales gross margin, which excludes interest and inventory write-downs, was 25.3%, compared to FY 2025’s fourth quarter adjusted home sales gross margin of 27.1%.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Explicit prose year lacks a fiscal-end mapping.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00057",
+      "number": "9.5",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Period heading does not match the number of data columns. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 520,
+        "quote": "SG&A as a percentage of home sales revenues | 9.5 | % | | 9.3 | % | | | | | |",
+        "filing": "0000794170-25-000112",
+        "period_end": null,
+        "filing_period_end": "2025-10-31",
+        "definition": "SG&A expense remained modest, at 9.5 % of home‑sales revenue in FY 2025 and 8.4 % in FY 2026 Q4.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "table",
+          "reason": "Period heading does not match the number of data columns.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          33,
+          36
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00059",
+      "number": "8.4",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 20,
+        "quote": "• SG&A, as a percentage of home sales revenues, was 8.4% compared to 8.3% in FY 2025's fourth quarter.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "SG&A expense remained modest, at 9.5 % of home‑sales revenue in FY 2025 and 8.4 % in FY 2026 Q4.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          76,
+          79
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00061",
+      "number": "9.5",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00063",
+      "number": "8.4",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 20,
+        "quote": "• SG&A, as a percentage of home sales revenues, was 8.4% compared to 8.3% in FY 2025's fourth quarter.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "SG&A, as a percentage of home sales revenues, was 8.4% compared to 8.3% in FY 2025's fourth quarter.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00064",
+      "number": "8.3",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 20,
+        "quote": "• SG&A, as a percentage of home sales revenues, was 8.4% compared to 8.3% in FY 2025's fourth quarter.",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "SG&A, as a percentage of home sales revenues, was 8.4% compared to 8.3% in FY 2025's fourth quarter.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Explicit prose year lacks a fiscal-end mapping.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00066",
+      "number": "446",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 130,
+        "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "The number of selling communities grew to 446 in FY 2025 and is projected to reach 525‑535 by FY 2027.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            48,
+            51
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          42,
+          45
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          48,
+          51
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 130,
+            "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00068",
+      "number": "525",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 45,
+        "quote": "Period-End Community Count | 480 - 490 | | 525 - 535",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "The number of selling communities grew to 446 in FY 2025 and is projected to reach 525‑535 by FY 2027.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          83,
+          86
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00069",
+      "number": "535",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 45,
+        "quote": "Period-End Community Count | 480 - 490 | | 525 - 535",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "The number of selling communities grew to 446 in FY 2025 and is projected to reach 525‑535 by FY 2027.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          87,
+          90
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00073",
+      "number": "446",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 130,
+        "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            48,
+            51
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          48,
+          51
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 130,
+            "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00074",
+      "number": "408",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 130,
+        "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2024-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2024-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            77,
+            80
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          77,
+          80
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 130,
+            "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00077",
+      "number": "370",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 130,
+        "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2023-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2023-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            118,
+            121
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          118,
+          121
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 130,
+            "quote": "At October 31, 2025, we were selling homes from 446 communities, compared to 408 communities at October 31, 2024, and 370 communities at October 31, 2023.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00080",
+      "number": "480",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source. The number 480 appears only in a table with no cited source line; the annotation’s source is “none”. No saved filing line establishes its period or definition.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00081",
+      "number": "490",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source. The number 490 is uncited (source kind “none”), so the claim cannot be verified.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00082",
+      "number": "525",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source. The number 525 lacks a citation; although the same value appears elsewhere, this annotation has no source evidence.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00083",
+      "number": "535",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source. The number 535 is uncited (source kind “none”), so no verification is possible.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00084",
+      "number": "76100",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 81,
+        "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "Toll Brothers controlled approximately 76,100 home sites at the end of FY 2025, providing a sizable pipeline for future development.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            280,
+            286
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          39,
+          45
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          280,
+          286
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 81,
+            "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00088",
+      "number": "1137",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 81,
+        "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            180,
+            185
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          180,
+          185
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 81,
+            "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00089",
+      "number": "76100",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 81,
+        "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-10-31",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            280,
+            286
+          ],
+          "origin": "quote"
+        },
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          280,
+          286
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 81,
+            "quote": "In the five years ended October 31, 2025, we delivered 52,203 homes from 1,061 communities, including 11,292 homes from 556 communities in fiscal 2025. At October 31, 2025, we had 1,137 communities in various stages of planning, development or operations containing approximately 76,100 home sites that we owned or controlled through options. At fiscal year-end, we were selling from 446 of these communities.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00090",
+      "number": "3633862",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 199,
+        "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+        "filing": "0000794170-26-000118",
+        "period_end": "2026-10-31",
+        "filing_period_end": "2026-10-31",
+        "definition": "GAAP as reported; not adjusted.",
+        "period_start": null,
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD thousands",
+        "column": 0,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 189,
+            "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 190,
+            "quote": "(Amounts in thousands, except per share data and percentages)",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 193,
+            "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 194,
+            "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 196,
+            "quote": "Revenues: | | | | | | | | | | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 197,
+            "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 198,
+            "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+            "filing": "0000794170-26-000118"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00091",
+      "number": "3423398",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 199,
+        "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+        "filing": "0000794170-26-000118",
+        "period_end": "2025-10-31",
+        "filing_period_end": "2025-10-31",
+        "definition": "GAAP as reported; not adjusted.",
+        "period_start": null,
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD thousands",
+        "column": 1,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 189,
+            "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 190,
+            "quote": "(Amounts in thousands, except per share data and percentages)",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 193,
+            "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 194,
+            "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 196,
+            "quote": "Revenues: | | | | | | | | | | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 197,
+            "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 198,
+            "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+            "filing": "0000794170-26-000118"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00092",
+      "number": "4.11",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 222,
+        "quote": "Diluted earnings | $ | 4.11 | | | | $ | 4.58 | | | | $ | 11.94 | | | | $ | 13.49 | |",
+        "filing": "0000794170-26-000118",
+        "period_end": "2026-10-31",
+        "filing_period_end": "2026-10-31",
+        "definition": "GAAP as reported; not adjusted.",
+        "period_start": null,
+        "duration": "3 months",
+        "start_basis": "Start date not stated; retain the explicit duration and end date.",
+        "unit": "USD/share",
+        "column": 0,
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 189,
+            "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 190,
+            "quote": "(Amounts in thousands, except per share data and percentages)",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 193,
+            "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 194,
+            "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 220,
+            "quote": "Per share: | | | | | | | | | | |",
+            "filing": "0000794170-26-000118"
+          },
+          {
+            "kind": "line",
+            "document": "earnings_release_99_1",
+            "line": 221,
+            "quote": "Basic earnings | $ | 4.13 | | | | $ | 4.62 | | | | $ | 12.02 | | | | $ | 13.60 | |",
+            "filing": "0000794170-26-000118"
+          }
+        ],
+        "basis": "GAAP as reported; not adjusted."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00093",
+      "number": "6.14781",
+      "mark": "correct",
+      "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "ratio",
+        "inputs": [
+          {
+            "name": "a",
+            "value": "3633862",
+            "source": {
+              "kind": "line",
+              "document": "earnings_release_99_1",
+              "line": 199,
+              "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+              "filing": "0000794170-26-000118",
+              "period_end": "2026-10-31",
+              "filing_period_end": "2026-10-31",
+              "definition": "",
+              "period_start": null,
+              "duration": "3 months",
+              "start_basis": "Start date not stated; retain the explicit duration and end date.",
+              "unit": "USD thousands",
+              "column": 0,
+              "period_evidence": [
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 189,
+                  "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 190,
+                  "quote": "(Amounts in thousands, except per share data and percentages)",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 193,
+                  "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 194,
+                  "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 196,
+                  "quote": "Revenues: | | | | | | | | | | |",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 197,
+                  "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 198,
+                  "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+                  "filing": "0000794170-26-000118"
+                }
+              ],
+              "basis": "GAAP as reported; not adjusted."
+            }
+          },
+          {
+            "name": "b",
+            "value": "3423398",
+            "source": {
+              "kind": "line",
+              "document": "earnings_release_99_1",
+              "line": 199,
+              "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |",
+              "filing": "0000794170-26-000118",
+              "period_end": "2025-10-31",
+              "filing_period_end": "2025-10-31",
+              "definition": "",
+              "period_start": null,
+              "duration": "3 months",
+              "start_basis": "Start date not stated; retain the explicit duration and end date.",
+              "unit": "USD thousands",
+              "column": 1,
+              "period_evidence": [
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 189,
+                  "quote": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 190,
+                  "quote": "(Amounts in thousands, except per share data and percentages)",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 193,
+                  "quote": "| Three Months Ended October 31, | | Year Ended October 31,",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 194,
+                  "quote": "| 2026 | | 2025 | | 2026 | | 2025",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 196,
+                  "quote": "Revenues: | | | | | | | | | | |",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 197,
+                  "quote": "Home sales | $ | 3,547,445 | | | | $ | 3,413,999 | | | | $ | 10,567,370 | | | | $ | 10,842,203 | |",
+                  "filing": "0000794170-26-000118"
+                },
+                {
+                  "kind": "line",
+                  "document": "earnings_release_99_1",
+                  "line": 198,
+                  "quote": "Land sales and other | 86,417 | | | | 9,399 | | | | 402,130 | | | | 124,520 | |",
+                  "filing": "0000794170-26-000118"
+                }
+              ],
+              "basis": "GAAP as reported; not adjusted."
+            }
+          }
+        ],
+        "definition": "GAAP total revenue growth versus the comparable prior-year quarter, not annual or sequential-quarter growth; current divided by prior quarter revenue minus one, in percent. Inputs retain their stated durations, dates and displayed monetary scale."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00094",
+      "number": "23",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Year column has no unambiguous explicit fiscal-end mapping. The table line (L61) provides two gross‑margin percentages but does not specify an explicit fiscal period or definition; the claim lacks a verifiable period‑binding, making it unsupported. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 61,
+        "quote": "Home Sales Gross Margin | 23.0% | | 25.5%",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Home Sales Gross Margin | 23.0% | | 25.5%",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "table",
+          "reason": "Year column has no unambiguous explicit fiscal-end mapping.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00095",
+      "number": "25.5",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Year column has no unambiguous explicit fiscal-end mapping. Same issue as N00094: no explicit period or definition for the 25.5 % figure. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 61,
+        "quote": "Home Sales Gross Margin | 23.0% | | 25.5%",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Home Sales Gross Margin | 23.0% | | 25.5%",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "table",
+          "reason": "Year column has no unambiguous explicit fiscal-end mapping.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00096",
+      "number": "463.7",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Income‑from‑operations line (L65) gives $463.7 million but the period is unresolved (no explicit fiscal‑period mapping), so the claim cannot be verified. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 65,
+        "quote": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00097",
+      "number": "12.8",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Same as N00096: the 12.8 % share of revenue lacks a defined period or definition. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 65,
+        "quote": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00098",
+      "number": "564.1",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Same as N00096: $564.1 million lacks a verifiable period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 65,
+        "quote": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00099",
+      "number": "16.5",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Same as N00096: 16.5 % lacks an explicit period or definition. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 65,
+        "quote": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00100",
+      "number": "10966723000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+        "period_start": "2024-11-01",
+        "period_end": "2025-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00101",
+      "number": "10846740000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+        "period_start": "2023-11-01",
+        "period_end": "2024-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00102",
+      "number": "1720614000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "period_start": "2024-11-01",
+        "period_end": "2025-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00103",
+      "number": "2040187000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "period_start": "2023-11-01",
+        "period_end": "2024-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00104",
+      "number": "1346486000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:NetIncomeLoss",
+        "period_start": "2024-11-01",
+        "period_end": "2025-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00105",
+      "number": "1571195000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:NetIncomeLoss",
+        "period_start": "2023-11-01",
+        "period_end": "2024-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00106",
+      "number": "13.49",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:EarningsPerShareDiluted",
+        "period_start": "2024-11-01",
+        "period_end": "2025-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD/shares"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00107",
+      "number": "15.01",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:EarningsPerShareDiluted",
+        "period_start": "2023-11-01",
+        "period_end": "2024-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD/shares"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00108",
+      "number": "8270663000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:StockholdersEquity",
+        "period_start": null,
+        "period_end": "2025-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00109",
+      "number": "7670928000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:StockholdersEquity",
+        "period_start": null,
+        "period_end": "2024-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00110",
+      "number": "1112411000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "period_start": "2024-11-01",
+        "period_end": "2025-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00111",
+      "number": "1010167000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "period_start": "2023-11-01",
+        "period_end": "2024-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00112",
+      "number": "86195000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "period_start": "2024-11-01",
+        "period_end": "2025-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00113",
+      "number": "73643000",
+      "mark": "correct",
+      "reason": "Exact tag/period/filing match.",
+      "correction": null,
+      "source": {
+        "kind": "tag",
+        "entity": "subject",
+        "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "period_start": "2023-11-01",
+        "period_end": "2024-10-31",
+        "filing": "0000794170-25-000112",
+        "unit": "USD"
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00114",
+      "number": "1.106166",
+      "mark": "correct",
+      "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "ratio",
+        "inputs": [
+          {
+            "name": "a",
+            "value": "10966723000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+              "period_start": "2024-11-01",
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          },
+          {
+            "name": "b",
+            "value": "10846740000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+              "period_start": "2023-11-01",
+              "period_end": "2024-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          }
+        ],
+        "definition": "Annual revenue growth: current divided by prior revenue, minus one, in percent. Selected input definitions: us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax: Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise. | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax: Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00115",
+      "number": "15.689409",
+      "mark": "correct",
+      "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "ratio",
+        "inputs": [
+          {
+            "name": "a",
+            "value": "1720614000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:OperatingIncomeLoss",
+              "period_start": "2024-11-01",
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          },
+          {
+            "name": "b",
+            "value": "10966723000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+              "period_start": "2024-11-01",
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          }
+        ],
+        "definition": "GAAP operating income divided by total revenue for the same annual period, in percent. Selected input definitions: us-gaap:OperatingIncomeLoss: The net result for the period of deducting operating expenses from operating revenues. | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax: Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00116",
+      "number": "16.892743",
+      "mark": "correct",
+      "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "ratio",
+        "inputs": [
+          {
+            "name": "a",
+            "value": "1346486000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:NetIncomeLoss",
+              "period_start": "2024-11-01",
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          },
+          {
+            "name": "b",
+            "value": "8270663000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:StockholdersEquity",
+              "period_start": null,
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          },
+          {
+            "name": "c",
+            "value": "7670928000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:StockholdersEquity",
+              "period_start": null,
+              "period_end": "2024-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          }
+        ],
+        "definition": "Annual net income divided by average beginning/end stockholders equity, in percent. Selected input definitions: us-gaap:NetIncomeLoss: The portion of profit or loss for the period, net of income taxes, which is attributable to the parent. | us-gaap:StockholdersEquity: Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity. | us-gaap:StockholdersEquity: Total of all stockholders' equity (deficit) items, net of receivables from officers, directors, owners, and affiliates of the entity which are attributable to the parent. The amount of the economic entity's stockholders' equity attributable to the parent excludes the amount of stockholders' equity which is allocable to that ownership interest in subsidiary equity which is not attributable to the parent (noncontrolling interest, minority interest). This excludes temporary equity and is sometimes called permanent equity."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00117",
+      "number": "1026216000",
+      "mark": "correct",
+      "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "ratio",
+        "inputs": [
+          {
+            "name": "a",
+            "value": "1112411000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "period_start": "2024-11-01",
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          },
+          {
+            "name": "b",
+            "value": "86195000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "period_start": "2024-11-01",
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          }
+        ],
+        "definition": "Operating cash flow minus cash payments for property, plant and equipment; not an adjusted filing definition. Selected input definitions: us-gaap:NetCashProvidedByUsedInOperatingActivities: Amount of cash inflow (outflow) from operating activities, including discontinued operations. Operating activity cash flows include transactions, adjustments, and changes in value not defined as investing or financing activities. | us-gaap:PaymentsToAcquirePropertyPlantAndEquipment: The cash outflow associated with the acquisition of long-lived, physical assets that are used in the normal conduct of business to produce goods and services and not intended for resale; includes cash outflows to pay for construction of self-constructed assets."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00118",
+      "number": "380",
+      "mark": "correct",
+      "reason": "Line exists and contains the literal number; meaning still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 85,
+        "quote": "On September 18, 2025, we announced our intention to exit the multifamily development business, beginning with the sale of our interests in approximately half of our portfolio, as well as our operating platform, to Kennedy Wilson for a purchase price of approximately $380 million, as adjusted to reflect investments in certain assets since the September announcement. In December 2025, we completed a significant portion of the sale to Kennedy Wilson, including our operating platform, with the remaining portion expected to occur in the first half of our fiscal 2026. In connection with the transaction, Kennedy Wilson has agreed to assume our management responsibilities for our retained interests in for-rent properties. We expect to sell our interests in these retained assets over time.",
+        "filing": "0000794170-25-000112",
+        "period_end": "2025-09-18",
+        "filing_period_end": "2025-10-31",
+        "definition": "The company announced the exit from its multifamily development business, selling approximately half of the portfolio to Kennedy Wilson for about $380 million.",
+        "period_binding": {
+          "status": "resolved",
+          "method": "explicit date",
+          "period_end": "2025-09-18",
+          "period_start": null,
+          "duration": null,
+          "number_span": [
+            268,
+            272
+          ],
+          "origin": "prose"
+        },
+        "claim_span": [
+          146,
+          150
+        ],
+        "period_start": null,
+        "duration": null,
+        "number_span": [
+          268,
+          272
+        ],
+        "period_evidence": [
+          {
+            "kind": "line",
+            "document": "10-K",
+            "line": 85,
+            "quote": "On September 18, 2025, we announced our intention to exit the multifamily development business, beginning with the sale of our interests in approximately half of our portfolio, as well as our operating platform, to Kennedy Wilson for a purchase price of approximately $380 million, as adjusted to reflect investments in certain assets since the September announcement. In December 2025, we completed a significant portion of the sale to Kennedy Wilson, including our operating platform, with the remaining portion expected to occur in the first half of our fiscal 2026. In connection with the transaction, Kennedy Wilson has agreed to assume our management responsibilities for our retained interests in for-rent properties. We expect to sell our interests in these retained assets over time.",
+            "filing": "0000794170-25-000112"
+          }
+        ]
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00121",
+      "number": "380",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00122",
+      "number": "8800",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Applicable prose does not establish one explicit period. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "10-K",
+        "line": 170,
+        "quote": "We, either alone or in joint venture, are developing several parcels of land for master-planned communities in which we intend to build homes on a portion of the lots, with the remaining lots being sold to other builders. At October 31, 2025, one of these master-planned communities was wholly owned, while the remaining communities were being developed through joint ventures with other builders or financial partners. At October 31, 2025, our Land Development Joint Ventures owned approximately 28,900 home sites. At October 31, 2025, we had agreed to acquire 832 home sites. We expect to purchase approximately 8,800 additional home sites from several of our Land Development Joint Ventures over a number of years.",
+        "filing": "0000794170-25-000112",
+        "period_end": null,
+        "filing_period_end": "2025-10-31",
+        "definition": "Toll Brothers plans to acquire roughly 8,800 additional home sites from its Land Development Joint Ventures over the coming years.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "text",
+          "reason": "Applicable prose does not establish one explicit period.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          39,
+          44
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00123",
+      "number": "8800",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00126",
+      "number": "30465",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Period heading does not match the number of data columns. The table in earnings_release_99_1 lists 30,465 owned lots, but there is no explicit period heading linking that number to “as of October 31, 2026”. The period_binding is unresolved, so the claim’s fiscal date cannot be proven. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 259,
+        "quote": "Owned | | | | | 30,465 | | | 33,001 |",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "As of October 31, 2026, the company owned 30,465 lots, optioned 43,440 lots, for a total of 73,905 lots under its control.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "table",
+          "reason": "Period heading does not match the number of data columns.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          42,
+          48
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00127",
+      "number": "43440",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Period heading does not match the number of data columns. The 43,440 optioned‑lots figure comes from the same table lacking a clear October 31, 2026 label; therefore the stated date in the claim is not substantiated. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 260,
+        "quote": "Optioned | | | | | 43,440 | | | 43,101 |",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "As of October 31, 2026, the company owned 30,465 lots, optioned 43,440 lots, for a total of 73,905 lots under its control.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "table",
+          "reason": "Period heading does not match the number of data columns.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          64,
+          70
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00128",
+      "number": "73905",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Period heading does not match the number of data columns. The total‑lots figure of 73,905 is taken from the same table without an explicit October 31, 2026 reference, so the claim’s period cannot be verified. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 261,
+        "quote": "| | | | | 73,905 | | | 76,102 |",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "As of October 31, 2026, the company owned 30,465 lots, optioned 43,440 lots, for a total of 73,905 lots under its control.",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "table",
+          "reason": "Period heading does not match the number of data columns.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "prose"
+        },
+        "claim_span": [
+          92,
+          98
+        ],
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00129",
+      "number": "30465",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00130",
+      "number": "43440",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00131",
+      "number": "73905",
+      "mark": "unsupported",
+      "reason": "Period cannot be independently established: Period heading does not match the number of data columns. The source quote contains two numbers (73,905 and 76,102) with unresolved period binding, so the claim cannot be verified for a specific period, unit, or definition. Saved evidence leaves the period unresolved; no period or correction is inferred.",
+      "correction": null,
+      "source": {
+        "kind": "line",
+        "document": "earnings_release_99_1",
+        "line": 261,
+        "quote": "| | | | | 73,905 | | | 76,102 |",
+        "filing": "0000794170-26-000118",
+        "period_end": null,
+        "filing_period_end": "2026-12-07",
+        "definition": "73,905",
+        "period_binding": {
+          "status": "unresolved",
+          "method": "table",
+          "reason": "Period heading does not match the number of data columns.",
+          "period_start": null,
+          "period_end": null,
+          "origin": "quote"
+        },
+        "period_start": null,
+        "period_evidence": []
+      },
+      "code_status": "unsupported",
+      "semantic_status": "unsupported"
+    },
+    {
+      "id": "N00132",
+      "number": "1",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00133",
+      "number": "1000000",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00134",
+      "number": "2000000",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00135",
+      "number": "27",
+      "mark": "unsupported",
+      "reason": "Number has no filing line, XBRL tag/period, or saved-input source.",
+      "correction": null,
+      "source": {
+        "kind": "none"
+      },
+      "code_status": "unsupported",
+      "semantic_status": "correct"
+    },
+    {
+      "id": "N00137",
+      "number": "15.689409",
+      "mark": "correct",
+      "reason": "Recomputed from exact saved inputs; definition still requires semantic review.",
+      "correction": null,
+      "source": {
+        "kind": "ratio",
+        "inputs": [
+          {
+            "name": "a",
+            "value": "1720614000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:OperatingIncomeLoss",
+              "period_start": "2024-11-01",
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          },
+          {
+            "name": "b",
+            "value": "10966723000",
+            "source": {
+              "kind": "tag",
+              "entity": "subject",
+              "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+              "period_start": "2024-11-01",
+              "period_end": "2025-10-31",
+              "filing": "0000794170-25-000112",
+              "unit": "USD"
+            }
+          }
+        ],
+        "definition": "GAAP operating income divided by total revenue for the same annual period, in percent. Selected input definitions: us-gaap:OperatingIncomeLoss: The net result for the period of deducting operating expenses from operating revenues. | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax: Amount, including tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value-added and excise."
+      },
+      "code_status": "correct",
+      "semantic_status": "correct"
+    }
+  ],
+  "error": null,
+  "semantic_completed": true,
+  "batches": [
+    {
+      "batch": 1,
+      "number_ids": [
+        "N00003",
+        "N00006",
+        "N00007",
+        "N00011",
+        "N00012",
+        "N00013",
+        "N00014",
+        "N00016",
+        "N00017",
+        "N00019",
+        "N00020",
+        "N00023"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 2,
+      "number_ids": [
+        "N00025",
+        "N00029",
+        "N00030",
+        "N00031",
+        "N00032",
+        "N00034",
+        "N00035",
+        "N00039",
+        "N00040",
+        "N00041",
+        "N00042",
+        "N00043"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 3,
+      "number_ids": [
+        "N00045",
+        "N00047",
+        "N00049",
+        "N00050",
+        "N00052",
+        "N00054",
+        "N00056",
+        "N00057",
+        "N00059",
+        "N00061",
+        "N00063",
+        "N00064"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 4,
+      "number_ids": [
+        "N00066",
+        "N00068",
+        "N00069",
+        "N00073",
+        "N00074",
+        "N00077",
+        "N00080",
+        "N00081",
+        "N00082",
+        "N00083",
+        "N00084",
+        "N00088"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 5,
+      "number_ids": [
+        "N00089",
+        "N00090",
+        "N00091",
+        "N00092",
+        "N00093",
+        "N00094",
+        "N00095",
+        "N00096",
+        "N00097",
+        "N00098",
+        "N00099",
+        "N00100"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 6,
+      "number_ids": [
+        "N00101",
+        "N00102",
+        "N00103",
+        "N00104",
+        "N00105",
+        "N00106",
+        "N00107",
+        "N00108",
+        "N00109",
+        "N00110",
+        "N00111",
+        "N00112"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 7,
+      "number_ids": [
+        "N00113",
+        "N00114",
+        "N00115",
+        "N00116",
+        "N00117",
+        "N00118"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 8,
+      "number_ids": [
+        "N00121",
+        "N00122",
+        "N00123",
+        "N00126",
+        "N00127",
+        "N00128"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    },
+    {
+      "batch": 9,
+      "number_ids": [
+        "N00129",
+        "N00130",
+        "N00131",
+        "N00132",
+        "N00133",
+        "N00134",
+        "N00135",
+        "N00137"
+      ],
+      "completed": true,
+      "error": null,
+      "split_into_smaller_batches": false,
+      "cached_from": null
+    }
+  ]
+}

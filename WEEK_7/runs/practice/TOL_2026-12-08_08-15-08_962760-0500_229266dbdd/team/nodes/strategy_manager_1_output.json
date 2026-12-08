@@ -1,0 +1,57 @@
+{
+  "output": {
+    "checks": [
+      {
+        "part": "Overview",
+        "passed": false,
+        "issues": [
+          "Code validation – Claim 4: ‘98%’ period cannot be independently established; explicit prose lacks a fiscal‑end mapping.",
+          "Code validation – Claim 5: ‘54 %/49 %’ period cannot be independently established; explicit prose lacks a fiscal‑end mapping."
+        ]
+      },
+      {
+        "part": "Market Positioning and Growth Outlook",
+        "passed": false,
+        "issues": [
+          "Code validation – Missing quote for source 10-K:L215.",
+          "Code validation – Missing quote for source 10-K:L520.",
+          "Code validation – Missing quote for source earnings_release_99_1:L45.",
+          "Code validation – Claim 2: dollar and unit values lack explicit period mapping; numbers ( $9.85 bn, 9,943 homes, $10.07 bn, 10,231 homes) cannot be independently established.",
+          "Code validation – Claim 3: margin percentages (25.5 %, 23.0 %) lack explicit period mapping.",
+          "Code validation – Claim 4: adjusted margin percentages (27.1 %, 25.3 %) lack explicit period mapping.",
+          "Code validation – Claim 5: SG&A percentages (9.5 %, 8.4 %, 8.3 %) lack explicit period mapping.",
+          "Code validation – Claim 6: projected community counts (525‑535) lack explicit period mapping."
+        ]
+      },
+      {
+        "part": "Valuation Insights",
+        "passed": false,
+        "issues": [
+          "Missing required Insight that links a filing‑supported driver to a consequence.",
+          "Code validation – Valuation Insights section lacks a cited Insight claim."
+        ]
+      },
+      {
+        "part": "Future Developments and Strategic Recommendations",
+        "passed": false,
+        "issues": [
+          "Missing required Insight linking a driver to an outcome.",
+          "Code validation – Missing quote for source 10-K:L85.",
+          "Code validation – Missing quote for source earnings_release_99_1:L44.",
+          "Code validation – Missing quote for source 10-K:L170.",
+          "Code validation – Missing quotes for sources earnings_release_99_1:L259, L260, L261.",
+          "Code validation – Missing quote for source 10-K:L540.",
+          "Code validation – Claim 2 (8,800 additional sites) lacks explicit period mapping.",
+          "Code validation – Claim 3 (30,465 owned, 43,440 optioned, 73,905 total) lacks proper period mapping and column alignment.",
+          "Code validation – Claim 5 (average delivered price > $1 million) lacks a source line or XBRL tag."
+        ]
+      },
+      {
+        "part": "Investment Recommendation",
+        "passed": true,
+        "issues": []
+      }
+    ]
+  },
+  "response_id": "chatcmpl-bea3f2125619a2bb"
+}

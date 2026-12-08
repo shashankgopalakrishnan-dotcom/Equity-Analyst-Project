@@ -1,0 +1,9 @@
+{
+  "target": "TOL",
+  "ticker": "TOL",
+  "started_at": "2026-12-08T08:15:08.962760-05:00",
+  "mode": "auto",
+  "price": null,
+  "include_checked_release": true,
+  "sec_source": "live_edgar"
+}

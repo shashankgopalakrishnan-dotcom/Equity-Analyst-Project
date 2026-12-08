@@ -1,0 +1,9 @@
+{
+  "output": {
+    "thesis": "The firm shows strong top‑line growth and high net‑revenue retention, but its operating margin remains negative, indicating that the expanding revenue base is not yet converting into operating profitability.",
+    "recommendation": "Sell",
+    "deciding_metric_id": "ratio:subject:operating_margin_pct",
+    "rationale": "Insight: A negative operating margin signals that the company is spending more to generate revenue than it earns from operations, which undermines earnings sustainability. If the operating margin were to improve to a positive level, the recommendation could shift toward Hold or Buy. Limitations include reliance on a single fiscal year’s operating margin without trend data, the absence of leverage metrics such as debt‑to‑equity, and the lack of quarter‑level performance detail, all of which constrain a full assessment of profitability dynamics."
+  },
+  "response_id": "chatcmpl-b0b4c1c46f491c34"
+}

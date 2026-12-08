@@ -1,0 +1,44 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00115",
+        "status": "correct",
+        "reason": "The earnings release line 7 states “Product revenue of $1.68 billion … representing 45% year‑over‑year growth” and the surrounding prose identifies the amount as referring to the third quarter of fiscal 2027. This matches the reported figure, unit (billion USD), and definition (product‑revenue growth).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00116",
+        "status": "wrong",
+        "reason": "The quoted line 7 rounds the amount to $1.68 billion, but the detailed earnings‑release table (line 44) reports product revenue as $1,681.7 million, i.e. $1.6817 billion. The claim therefore understates the figure.",
+        "replacement": {
+          "value": "1.6817 billion",
+          "source": {
+            "line": 44,
+            "tag": "Product revenue",
+            "period_start": "2026-10-01",
+            "period_end": "2026-10-31",
+            "quote": "Product revenue $1,681.7 45 %",
+            "definition": "Product revenue (GAAP) for the quarter.",
+            "kind": "line",
+            "entity": "earnings_release_99_1",
+            "filing": "0001640147-26-000046",
+            "unit": "USD",
+            "document": "earnings_release_99_1"
+          },
+          "definition": "Product revenue (GAAP) for the quarter."
+        },
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00118",
+        "status": "unsupported",
+        "reason": "The annotation provides a numeric value ($1.68 billion) but lacks an associated definition (the definition reference is empty) and does not establish an explicit fiscal period. Without a definition, the claim cannot be verified.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-bb4a1f6e0233d15c"
+}

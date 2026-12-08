@@ -1,0 +1,133 @@
+{
+  "output": {
+    "parts": [
+      {
+        "title": "Valuation Insights",
+        "claims": [
+          {
+            "text": "Revenue grew year over year while operating loss widened, generating negative operating margin and negative return on equity, and free cash flow remained positive despite missing short‑term quarter figures and unavailable leverage metrics.",
+            "evidence": [
+              {
+                "source_id": "fact:subject:revenue:current",
+                "quote": "revenue = 4,683,946,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2025-02-01; end=2026-01-31; filing=0001640147-26-000008"
+              },
+              {
+                "source_id": "fact:subject:revenue:prior",
+                "quote": "revenue = 3,626,396,000 USD; us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; start=2024-02-01; end=2025-01-31; filing=0001640147-26-000008"
+              },
+              {
+                "source_id": "ratio:subject:revenue_growth_pct",
+                "quote": "revenue_growth_pct: (4,683,946,000 / 3,626,396,000 - 1) * 100 = 29.162563"
+              },
+              {
+                "source_id": "fact:subject:operating_income:current",
+                "quote": "operating_income = -1,435,165,000 USD; us-gaap:OperatingIncomeLoss; start=2025-02-01; end=2026-01-31; filing=0001640147-26-000008"
+              },
+              {
+                "source_id": "ratio:subject:operating_margin_pct",
+                "quote": "operating_margin_pct: -1,435,165,000 / 4,683,946,000 * 100 = -30.640084"
+              },
+              {
+                "source_id": "fact:subject:net_income:current",
+                "quote": "net_income = -1,331,616,000 USD; us-gaap:NetIncomeLoss; start=2025-02-01; end=2026-01-31; filing=0001640147-26-000008"
+              },
+              {
+                "source_id": "ratio:subject:return_on_average_equity_pct",
+                "quote": "return_on_average_equity_pct: -1,331,616,000 / ((1,924,102,000 + 2,999,929,000) / 2) * 100 = -54.086418"
+              },
+              {
+                "source_id": "fact:subject:operating_cash_flow:current",
+                "quote": "operating_cash_flow = 1,221,942,000 USD; us-gaap:NetCashProvidedByUsedInOperatingActivities; start=2025-02-01; end=2026-01-31; filing=0001640147-26-000008"
+              },
+              {
+                "source_id": "fact:subject:capex:current",
+                "quote": "capex = 101,628,000 USD; us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; start=2025-02-01; end=2026-01-31; filing=0001640147-26-000008"
+              },
+              {
+                "source_id": "ratio:subject:free_cash_flow_USD",
+                "quote": "free_cash_flow_USD: 1,221,942,000 - 101,628,000 = 1,120,314,000"
+              },
+              {
+                "source_id": "ratio:subject:debt_to_equity",
+                "quote": "debt_to_equity: unavailable: required fact is missing"
+              },
+              {
+                "source_id": "quarter:subject:revenue:current",
+                "quote": "Quarter evidence unavailable: Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence."
+              },
+              {
+                "source_id": "quarter:subject:revenue:prior",
+                "quote": "Quarter evidence unavailable: Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence."
+              },
+              {
+                "source_id": "quarter:subject:diluted_eps:current",
+                "quote": "Quarter evidence unavailable: Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence."
+              },
+              {
+                "source_id": "ratio:subject:quarter_revenue_growth_pct",
+                "quote": "Quarter evidence unavailable: Consolidated quarter revenue does not reconcile to saved Step 6 total-revenue evidence."
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:revenue_growth_pct",
+              "ratio:subject:operating_margin_pct",
+              "ratio:subject:return_on_average_equity_pct",
+              "ratio:subject:free_cash_flow_USD"
+            ]
+          },
+          {
+            "text": "AI momentum and new product capabilities expanded the customer base, which underpins the observed revenue acceleration.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L17",
+                "quote": "• AI Momentum: CoWork expanded to over 8,500 accounts (1) , adding more than 2,700 accounts (1) in the quarter. Customers like AMC Global Media and Chipotle are putting Snowflake AI to work across their businesses."
+              },
+              {
+                "source_id": "earnings_release_99_1:L19",
+                "quote": "• Accelerated Product Velocity: Launched over 480 product capabilities to general availability in the first three quarters of fiscal 2027, up 32% year-over-year, including Postgres Data Mirroring and Snowflake App Runtime."
+              },
+              {
+                "source_id": "ratio:subject:revenue_growth_pct",
+                "quote": "revenue_growth_pct: (4,683,946,000 / 3,626,396,000 - 1) * 100 = 29.162563"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:revenue_growth_pct"
+            ]
+          }
+        ]
+      }
+    ],
+    "metric_ids": [
+      "quarter:subject:revenue:current",
+      "quarter:subject:revenue:prior",
+      "quarter:subject:diluted_eps:current",
+      "ratio:subject:quarter_revenue_growth_pct",
+      "fact:subject:revenue:current",
+      "fact:subject:revenue:prior",
+      "fact:subject:operating_income:current",
+      "fact:subject:operating_income:prior",
+      "fact:subject:net_income:current",
+      "fact:subject:net_income:prior",
+      "fact:subject:diluted_eps:current",
+      "fact:subject:diluted_eps:prior",
+      "fact:subject:equity:current",
+      "fact:subject:equity:prior",
+      "fact:subject:long_term_debt:current",
+      "fact:subject:long_term_debt:prior",
+      "fact:subject:current_debt:current",
+      "fact:subject:current_debt:prior",
+      "fact:subject:operating_cash_flow:current",
+      "fact:subject:operating_cash_flow:prior",
+      "fact:subject:capex:current",
+      "fact:subject:capex:prior",
+      "ratio:subject:revenue_growth_pct",
+      "ratio:subject:operating_margin_pct",
+      "ratio:subject:return_on_average_equity_pct",
+      "ratio:subject:debt_to_equity",
+      "ratio:subject:free_cash_flow_USD",
+      "ratio:subject:price_to_earnings"
+    ]
+  },
+  "response_id": "chatcmpl-9d619015c0f9452c"
+}

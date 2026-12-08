@@ -1,0 +1,37 @@
+{
+  "batch": 21,
+  "number_ids": [
+    "N00119",
+    "N00122",
+    "N00125"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "id": "N00119",
+        "status": "unsupported",
+        "reason": "The claim of 45% year‑over‑year product‑revenue growth refers to a quarterly period, but no quarterly revenue figures are present in the saved facts or filings to substantiate the percentage.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00122",
+        "status": "correct",
+        "reason": "The $164.5 million acquisition amount is directly quoted in the 10‑K (line 808) and matches the annotation.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00125",
+        "status": "correct",
+        "reason": "Operating‑income loss (‑1,435,165,000) and revenue (4,683,946,000) for FY 2025 are provided in the facts JSON; the ratio calculation –30.640084 % follows the defined formula and uses identical periods.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

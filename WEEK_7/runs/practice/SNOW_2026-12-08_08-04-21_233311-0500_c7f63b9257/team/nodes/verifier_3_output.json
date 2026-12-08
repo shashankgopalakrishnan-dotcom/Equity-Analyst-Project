@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L10) provides the value 129% but does not explicitly state the fiscal period (Q3 FY2027) for which the net revenue retention rate applies.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00048"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L11) gives the count 906 but does not explicitly tie it to the claimed fiscal quarter (Q3 FY2027).",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00049"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The numeric token 12 is not present in the cited source line; no evidence links it to the claim.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00050"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L11) contains the phrase “$1 million” but the annotation records only \"$1\" without unit; the period is not explicitly stated.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00051"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L11) reports “32% year‑over‑year growth” but does not explicitly associate this growth with Q3 FY2027.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00052"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L12) lists 841 customers but does not explicitly state that this count pertains to Q3 FY2027.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00053"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The value 2000 does not appear in any cited source line; there is no evidence for the claim.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00054"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L9) provides $1.74 billion revenue but does not explicitly label the period as Q3 FY2027.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00056"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L9) reports a 43% year‑over‑year growth but does not explicitly state the period (Q3 FY2027).",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00057"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L10) gives a net revenue retention rate of 129% without an explicit period reference.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00058"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The source line (earnings_release_99_1:L11) cites 906 customers but does not expressly associate this count with Q3 FY2027.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00059"
+      },
+      {
+        "status": "unsupported",
+        "reason": "The numeric token 12 is not found in the quoted source line; no supporting evidence exists.",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00060"
+      }
+    ]
+  },
+  "response_id": "chatcmpl-af2ddcbeb661f094"
+}

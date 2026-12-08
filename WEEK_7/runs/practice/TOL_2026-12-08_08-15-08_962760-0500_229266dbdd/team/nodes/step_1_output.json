@@ -1,0 +1,6 @@
+{
+  "step": 1,
+  "name": "Resolve ticker to CIK",
+  "error": null,
+  "stdout": "TOL -> CIK 0000794170 (Toll Brothers, Inc.)\n"
+}

@@ -1,0 +1,9 @@
+{
+  "target": "SNOW",
+  "ticker": "SNOW",
+  "started_at": "2026-12-08T08:04:21.233311-05:00",
+  "mode": "auto",
+  "price": null,
+  "include_checked_release": true,
+  "sec_source": "live_edgar"
+}

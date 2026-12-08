@@ -1,0 +1,9 @@
+{
+  "output": {
+    "thesis": "Snowflake shows strong top‑line growth and generates positive free cash flow, but its operating margin remains negative, indicating that the expanding revenue base has not yet translated into operating profitability.",
+    "recommendation": "Hold",
+    "deciding_metric_id": "ratio:subject:operating_margin_pct",
+    "rationale": "Insight: A negative operating margin signals that Snowflake is spending more to generate revenue than it earns from operations, which constrains earnings sustainability. If the operating margin were to improve to a positive level, the recommendation could shift toward Buy. Limitations include reliance on a single fiscal year’s operating margin without multi‑year trend data, the absence of leverage metrics such as debt‑to‑equity, and the lack of quarter‑level performance detail, all of which limit a complete assessment of profitability dynamics."
+  },
+  "response_id": "chatcmpl-850af5977b52ef8d"
+}

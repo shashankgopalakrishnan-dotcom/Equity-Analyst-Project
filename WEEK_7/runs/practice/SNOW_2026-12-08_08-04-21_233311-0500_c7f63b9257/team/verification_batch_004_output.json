@@ -1,0 +1,109 @@
+{
+  "batch": 4,
+  "number_ids": [
+    "N00061",
+    "N00062",
+    "N00063",
+    "N00064",
+    "N00065",
+    "N00066",
+    "uncited-166818",
+    "uncited-166939",
+    "uncited-167060",
+    "uncited-167181",
+    "N00067",
+    "N00068"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "id": "N00061",
+        "status": "correct",
+        "reason": "The line earnings_release_99_1:L11 states \"greater than $1 million\" supporting the $1 threshold.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00062",
+        "status": "correct",
+        "reason": "The same line earnings_release_99_1:L11 includes \"representing 32% year‑over‑year growth\" confirming the 32% figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00063",
+        "status": "correct",
+        "reason": "Line earnings_release_99_1:L12 reads \"841 Forbes Global 2000 customers\" matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00064",
+        "status": "unsupported",
+        "reason": "No source line contains the number 2000; the cited line only mentions 841 customers.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00065",
+        "status": "correct",
+        "reason": "Line earnings_release_99_1:L18 says \"Surpassed $3 billion...\" supporting the $3 billion amount.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00066",
+        "status": "correct",
+        "reason": "The same line adds \"more than $8.6 billion\" confirming the $8.6 billion figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "uncited-166818",
+        "status": "unsupported",
+        "reason": "The number appears in a narrative note without any source citation; no financial fact validates it.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "uncited-166939",
+        "status": "unsupported",
+        "reason": "Same as above – uncited placeholder with no supporting evidence.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "uncited-167060",
+        "status": "unsupported",
+        "reason": "Uncited placeholder; no source to verify the value.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "uncited-167181",
+        "status": "unsupported",
+        "reason": "Uncited placeholder; no source to verify the value.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00067",
+        "status": "correct",
+        "reason": "Tag source shows revenue = 4,683,946,000 USD for 2025‑02‑01 to 2026‑01‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00068",
+        "status": "correct",
+        "reason": "Tag source shows revenue = 3,626,396,000 USD for 2024‑02‑01 to 2025‑01‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

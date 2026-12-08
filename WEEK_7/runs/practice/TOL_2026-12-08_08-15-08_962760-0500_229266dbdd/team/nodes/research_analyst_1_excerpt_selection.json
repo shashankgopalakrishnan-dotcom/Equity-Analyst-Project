@@ -1,0 +1,4280 @@
+{
+  "algorithm": "whole-source-topic-context-v1",
+  "budget": {
+    "estimated_input_tokens": 55293,
+    "requested_output_tokens": 8192,
+    "safety_margin_tokens": 2048,
+    "context_window": 65536,
+    "fits": true,
+    "tokenizer": "o200k_harmony",
+    "schema_tokens_included": true
+  },
+  "topic_coverage": {
+    "business": {
+      "business_model": "10-K:L167",
+      "markets": "10-K:L167",
+      "competition": "10-K:L193",
+      "innovation": "10-K:L167",
+      "operations": "10-K:L187",
+      "risks": "10-K:L167"
+    },
+    "mda": {
+      "results": "10-K:L458",
+      "drivers": "10-K:L458",
+      "liquidity": "10-K:L458",
+      "capital": "10-K:L579",
+      "outlook": "10-K:L458",
+      "definitions_risks": "10-K:L458"
+    }
+  },
+  "protected_groups": [
+    "release",
+    "skill"
+  ],
+  "repair_cited_ids": [],
+  "groups": {
+    "business": {
+      "original_count": 178,
+      "selected_count": 178,
+      "selected": [
+        {
+          "source_id": "10-K:L77",
+          "sha256": "965a388f5b6477632f2f396a8a8f9fe0ced6bf71d31c69183760032dbe7d691c",
+          "reasons": [
+            "section heading",
+            "section opening"
+          ]
+        },
+        {
+          "source_id": "10-K:L78",
+          "sha256": "11bd9525a0fc5e0a30008803b5463d37574f9f2022511f4af5a58be28ace9203",
+          "reasons": [
+            "section opening"
+          ]
+        },
+        {
+          "source_id": "10-K:L79",
+          "sha256": "fe18640980a1951c0d5ae35d573ae2f24d3381133f272343b0cbec94d27bc7e1",
+          "reasons": [
+            "section opening"
+          ]
+        },
+        {
+          "source_id": "10-K:L80",
+          "sha256": "e1364a5befcf17bed5cf68efc8523a6346604dd4cdefd3be0208afced7d287bd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L81",
+          "sha256": "050cd52d5ff449e5de4e4abdf961bd87f8c3a317c33f3d3571ab8fcfa5503c88",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L82",
+          "sha256": "24904276184a6670b30b8abf1516aeb37ff26ee62c8126fd23495ef95844564e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L83",
+          "sha256": "828eb218fe8aac3073a4d21d8079099166815bb55c9a3fe8dd1f02001e1b5120",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L84",
+          "sha256": "bc3cbf9e592a3f9e74cf00fd06f6cf34c2117b01d833fd6f63599bb9801a4b0e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L85",
+          "sha256": "fee852054e445c2931bd97f8032c47b0e038ad94c91255035a3fd25218015acb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L86",
+          "sha256": "5d25a3a78f2d096a034623c63960c699e04b6d026406273e5190ecc7c6378cd3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L87",
+          "sha256": "283c467ff4e22af1d97b252384feea3ca67378a918743a782bdeef18619b0b46",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L88",
+          "sha256": "6ee3e151c508132edda4a683aaf587333fc0c5aecc87449db24f2dbb4e4fea58",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L89",
+          "sha256": "63002344681c5ccefae594dbccbd74cb70a60ac46f10a28d57fe7ad85682765e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L90",
+          "sha256": "c5088f908851c9790a12d6c9539eec899583445bb76479c62a0f7bfeb13b67ba",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L91",
+          "sha256": "24dee205825d21d630c5691848c47ddb53f4b183b2721e2177370e64f082be58",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L92",
+          "sha256": "e5ffca3f093f83a8b3e2681c0347ed106426642646d849be96916e22d592bb4b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L93",
+          "sha256": "59e3b06c5eca2610d397004317c3b8c20078c5c649f84c925171edcd8925aee1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L94",
+          "sha256": "de575acd9dd68c381035de913003e97cd41057d9d646fba41f7021fc774c5d0d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L95",
+          "sha256": "8323cf579b035c281e0f6522421808e46961d7a384cbaf110478b02a88ffe52c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L96",
+          "sha256": "1d80b8a69fa68eefcac63ef2ea5b562bf82870df00a02498aed7c09d4af7c418",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L97",
+          "sha256": "09ab484adbe790be8b2f69fbb3004a5fc66be6d30a7dba063807668074df9b2d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L98",
+          "sha256": "5b34e8f2ac21baacacbd0a13e245c4071453e54b25d98519033ec4f1e7a2df22",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L99",
+          "sha256": "c56402854a0495f913d0e81583dbdc6839cf35e7d6f48ec46e4639c24adf484c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L100",
+          "sha256": "c428c575ec5f6fe2958b7564563d73e1db14f89f830322084fa12e274c9ee81a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L101",
+          "sha256": "306e55ee124f4e9459219f75e62ca59ed401d6ba13aa7375cf8059052cd04aea",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L102",
+          "sha256": "3ef8d634c767864077a4ed35b865d7461540f26555a834d73cc383f1dd68f22a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L103",
+          "sha256": "c28360ff636876be68f9ac750edc90c6a6fd4ab6400efad074889c23a42903fa",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L104",
+          "sha256": "449151745ddfca6f46182463bc2033f17e0fd1d46a28b85c0da9031c653ea3bf",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L105",
+          "sha256": "2993128fc173606ac7d1e6df60c7c9266a4139bb8d128c38bd2f8bb2f3280397",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L106",
+          "sha256": "4ffac39baef4d6eb24b2ff9a0860edec0018bca278fc4aef8da93a6f9146c0cd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L107",
+          "sha256": "1ee20684d6fc5fd6646f10298bdcd9236d58d597adf83c0c27665ed584bdea89",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L108",
+          "sha256": "a5badd67ec5b7b821e141a7240c16d5dde3b61d3156b9dfa89ae73e14804d15c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L109",
+          "sha256": "aa21a46656877274ac7dfb751c3bc24b373dbc6db99069ef3ffb26ee6f6f1d83",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L110",
+          "sha256": "311ae807a3df17deec476b2c64a8cfa2b337278e10dfa56701e7e1e6882becc9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L111",
+          "sha256": "22270958e4e54a3d18b6effcb9aea33973079f16f5d8993a2c7dafd6ca5e1af3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L112",
+          "sha256": "0320042f9522a947b22f8123d1c62548917ed6cd57b8005432d822146a1365e2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L113",
+          "sha256": "aa439b0ca12f604f41ca5a3fba17dfeb0bc3bf81bbf0a4837526ec87422a8fb8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L114",
+          "sha256": "b6c05ce9dd662e6f77d87d5d885918ab87b5e752b75f7c975732069eeedde545",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L115",
+          "sha256": "c975271abb140f1164552e25fce80110f9ef08debcc5373b6025491e6759f732",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L116",
+          "sha256": "d43040fcb358126f9cac1cd5be6902c205ba7832c0d4bc22b65d558014e0f890",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L117",
+          "sha256": "7e210f7413ae7fa1c77188c146b29ddb5d61af1615d4d1204e3cf717d2055a77",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L118",
+          "sha256": "c0340b93f62e0758491b916ca5149043c2ad8fa9f3ccb970e800c1a08814f7ed",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L119",
+          "sha256": "9baa0c33fd202fb9c5f9e0a4b7d5c4579ad9d9d24430fea52e1f1e5e9e6095a8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L120",
+          "sha256": "af38b4c816227965a29aeab038c839f7b8f3121a7730efb48d8e37cb3d0e35a5",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L121",
+          "sha256": "9b2927951421e5330b72e0833f2892c7a40e604d5ae7c83e79e9eef365bf6646",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L122",
+          "sha256": "504059ab027fa31193db2c453888bc90919ed486bd78ecdd6e1e7866b03070f9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L123",
+          "sha256": "cb2fcdb25dee63382a66adcdf0bd68f1516aa9c063793bfd6e0af75bf26e0129",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L124",
+          "sha256": "3c2dc34b476137377b29614279e56e18b22e87fba4d16b106b8fddf1ccd9d438",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L125",
+          "sha256": "60a042f3fcd430392e995196f26784866c51e11248b10eb049ebc0d22cb679ff",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L126",
+          "sha256": "c9ebdab568afdfaf1b7be5caee036f2b0a6dce2c4631052b9db7b09a622bef30",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L127",
+          "sha256": "9da3210443587e6ec478178c44133e008be1894398add147850277b6b53d5588",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L128",
+          "sha256": "d07fb796d51d1b5d28b45dc2a376185ace5badb88c61624d897515f710881bb7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L129",
+          "sha256": "8d35f0bf4e993f6a09dcfd9075ad0849ed3159fe74e8b947b4d38dfe1ad0daed",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L130",
+          "sha256": "d9b063ccf40b1ff573fdbc1234d1e40b6df4c8ddb65011180caa6477d1208ad8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L131",
+          "sha256": "296e3b310e8c082979d3939fd69e433636c8cc5660881646579f606ba3b645d7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L132",
+          "sha256": "20384a4dc9c021cd076f72eb72c81caade81d13ef4a7bc697740a04d49c5fccf",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L133",
+          "sha256": "978d2079c3d5d79db8e540d1a894167ef4275176b12805b9cd23a85bcda4ba55",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L134",
+          "sha256": "ca9e4882db8bc78907cb50e1cb47dd9fd1b85a08e566ab61931b5d71fc89acc1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L135",
+          "sha256": "f50323cbe9ba1149dce673e1c4c03cf493cfcdac6fd304130c999e9187c78acc",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L136",
+          "sha256": "f2503ea0be335c40386a195f55f4ce210c2c2a900844242c579fa224569e0425",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L137",
+          "sha256": "9338a3fc3de85e4e83ee20eb4b62ff348f9e343b36a11fca2c224c9336ee9f7d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L138",
+          "sha256": "43f3299aff769f52802c97d0c733fa87504810acafb187c861e9c8ffcdf263bf",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L139",
+          "sha256": "0626c12312f7572da244b1404de1e3900f88537104d3df9260f774a7dbd2a077",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L140",
+          "sha256": "6964e094162e792a22fc1e70e891922f445519de360a29de3e20d6356a759d6e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L141",
+          "sha256": "ec5a75d526e8e53c249d46d7bf01833257aeac61cb86cd4ac461360729d0fee8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L142",
+          "sha256": "1d9558dab4f09b7da6d1625615828c4d814cab7e2d56394427ccc7e5bf4250ef",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L143",
+          "sha256": "bc30e6d7bde864ccde56a1e04cc6c9777d4eb23295ee92590a5f9381f42ca1e8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L144",
+          "sha256": "f1316b064fb27b9485aa6aef23310c21966e1464fe4094ec8c99a3e28cb2881c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L145",
+          "sha256": "88855075a153a100cf06f723d318a4da3a7831b3d3818a33ac80f2c2c73e1b4c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L146",
+          "sha256": "920c6b5c0ed2199ee5f77d0e8a69b5bfb9c42f7d033ff98c903c69c0ce1d9e23",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L147",
+          "sha256": "3f3bc7b43be165e2282d500cf13600f5a6eac66cba464b227c4e03660e65bf31",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L148",
+          "sha256": "adec3b02130cb8fd1651062346a2c0863d8dd32c1887e3ca7bc6f5d3b07d912c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L149",
+          "sha256": "94e60a8e9509cac36f90e2297067a80b90bb9945d734623e6f3a674e84a9ef03",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L150",
+          "sha256": "29e651549f5c812d4f853e0cf5e97660590ebbf44d12040be1ebd9442eb22d8c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L151",
+          "sha256": "2d720f0cd60bc9e0f61a5d34ea77a84cd15f2b6f8fb7911fa96b54a5dd74e816",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L152",
+          "sha256": "a446f17683c6f934c876383dfc8ec654eba4494f1b38178b62f7018801e9bc06",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L153",
+          "sha256": "e46fb90f8c0bceb58bc9fa9745c4f79584d4919ccff391749363debf503e938f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L154",
+          "sha256": "42ab30aa98135a2e0cd156e0c39c3d62bac312195075b15239e9659227d09cd9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L155",
+          "sha256": "0439c7a9c93caed17fd845c40a5b758c5b439722fb8e8d6b9f62ff6e75ebc830",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L156",
+          "sha256": "59f6dd9c12d87d57f65fecc3725cfb1a00c700c7bfc0afd6eadb50da976caad4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L157",
+          "sha256": "dd6cfd032651702b15587ce596a52fbe5bd0b975c0528549af52edf7ef06f174",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L158",
+          "sha256": "a68d983b3bf56ac06649b28f8fa52b89fa715cf35a7be4369469cca435c06ef8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L159",
+          "sha256": "1bc76a996b737ec69ecf569a28cb6cc0ce4b938c2c43f6155b5c0f9b3d19366f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L160",
+          "sha256": "583dc31fe0aec8ecb263a12d8bc49db966d81c39adf86057b8a8497825ce30c0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L161",
+          "sha256": "5746d87e14ca534af7f78df6f15e96469197db7e6052f21ba8cc54e5d18a9d3d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L162",
+          "sha256": "3bdd4b7cc8175566656de6c6d7be98ec2124b0ccaead409a14ab6141ba652bff",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L163",
+          "sha256": "ef98acac952bbbe785756842e2959b26ad46b633cadb2c8c977c66fede7ded19",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L164",
+          "sha256": "9c74bb92013dd003921e797436c0bf50422c1858fdd2d414d9f8485732f7a558",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L165",
+          "sha256": "bb5b4a7def43f8d37a85d1952e3b1c1e98534efc8e1095371395574f7b871b5f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L166",
+          "sha256": "5956f11532a1940581095b1068ff30721cd9565afdfaaacbbabdb27b782e05bc",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L167",
+          "sha256": "5c73380099370b218d10d1ea9ce0d8b9f36e4ccf8359ee7bb3c6154884aad9bd",
+          "reasons": [
+            "topic: business_model",
+            "topic: innovation",
+            "topic: markets",
+            "topic: risks"
+          ]
+        },
+        {
+          "source_id": "10-K:L168",
+          "sha256": "ebdf0bb4828a108e3440b7c6df38387070cf4ea3e7394f1ec734db9ab8658146",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L169",
+          "sha256": "f10d5a2f986275a1fd98d890f7741ccc25040671c433a954818bc5f327c7b6ed",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L170",
+          "sha256": "25522dfb9f3d7cb17573517e7490dd46e10fe308750a0e2944f809a1df4f4e29",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L171",
+          "sha256": "1f47995b905e00d8e417fcac41462b3bd65fcc34ee3bd041e3de1aa7384e5c4b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L172",
+          "sha256": "541af96908777f621d95a6b907b95c9e10ee3f046d938f840d678dd630e7c4ec",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L173",
+          "sha256": "bd56066a9e39618c731bf34cba1d1ce4c351ab0082e2bc9f0c931af18640e737",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L174",
+          "sha256": "bd3a9bd45c9d05ebe3bb4c7cd9fb95b1e962accd7d1241f1517c4623123f8f77",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L175",
+          "sha256": "2369818771f10c6c575b8ef5b87aa80e4fa180912417c665ac414f1f1ac5db04",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L176",
+          "sha256": "e5be4be3bd3c987ed7f310ae3e0237e1e114dd2f053619761cae5a800fe5efbb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L177",
+          "sha256": "ea4cfd3012b764a8fc9fbbabd49cf4fdc4e590c0d2a3ac2e531de8b289cd284d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L178",
+          "sha256": "875ec031813d17e1cec824bd55476f10817359968fa9e25780281649e0c1935e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L179",
+          "sha256": "b1ad7c4ea518fd324a1da4640d8a6a200dc66a6f88d031b26a9ad83ad3f0150b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L180",
+          "sha256": "59dd148c1e5363a773db73b2451cbf8dd0526588e9490ff9f10530c145911014",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L181",
+          "sha256": "ff85ce01c1571acb7b8e39913fcb14b9eab4c25f01701a11731c1ee97cb9fce8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L182",
+          "sha256": "5eb9191ccf47ca0b4291345044560eec713b9f9b64dea084b37603eec4b07628",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L183",
+          "sha256": "41fb3daa2c6bef12b679485f1d1847a14ffe8ae95273ca9aa94d742bc4d16661",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L184",
+          "sha256": "3ca035006a4d731162d473144cb6ea69cff772aec2bb91d6ee7ffc43489be9fb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L185",
+          "sha256": "1c4aa7af36a6e8b25a19fe419361f22fa2a88e83a5f05c8af59a32df02bf9ef9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L186",
+          "sha256": "46ebf50626ac51004a3011648c269f230e30bbfd7f0b52811682b279f1115b45",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L187",
+          "sha256": "bdc7323b4354adc2cf687035445eca68edc646901eced867bf2202849168baa2",
+          "reasons": [
+            "topic: operations"
+          ]
+        },
+        {
+          "source_id": "10-K:L188",
+          "sha256": "c646c9b04c0570bcdf4f228f389944a418765430ba05094ee4d0ee106e28d918",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L189",
+          "sha256": "d1ee66c5fcff6ac3df15d1c3ececb2898d57b57ed4eced4bfba2ab04216c8398",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L190",
+          "sha256": "4ee0b9dc59601d93d4003ae0a455e5fc6313c012953e04d0ad072a5746041ec4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L191",
+          "sha256": "0de4fc4fb35c090bcd32ebef58bf742094ec4fd2a834d979432e7c7477a9a23f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L192",
+          "sha256": "645eb897f121d3e0ddfd6a51460dac378bf3a045e7ae96fdb9f3d75f601c8555",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L193",
+          "sha256": "abd7b6738486309570e3c8006ccce55344ec0e3620e61af73280afc9b307a1a0",
+          "reasons": [
+            "topic: competition"
+          ]
+        },
+        {
+          "source_id": "10-K:L194",
+          "sha256": "5080dba443d31e8616183c73054f2071e71ac1fe0e0b80e69daf52bb615d9404",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L195",
+          "sha256": "70953efdd19631e3126a7d395ce5d8078d3feeb473abb75a4b2f53ae8a69e82f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L196",
+          "sha256": "434701ab11ebdbe1f271d3ed5d53d8144348df9f2d3e30ea538d38c79ac942ed",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L197",
+          "sha256": "b0b45db6efb2f2a73adc25b516498a81d1c1f4e357306dfe0970143d53f800f9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L198",
+          "sha256": "ba5eb12b99f6639ff62a0375403b8c37994c328d77c81333071faa51167253ca",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L199",
+          "sha256": "efbe15b31a95fe9dd93a609e757b0a6e1b17f027cc57eb9db18a96da6274cb18",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L200",
+          "sha256": "788929300de1497ba050f50326a735201ca3e1788d92a0992f83310fa3d5433e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L201",
+          "sha256": "2c39b7c1b71acda875b1a3537e061cf19a95782729ebc821cc7270ec3397cc17",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L202",
+          "sha256": "9eb610602928a5651057898969b96b488e6c8b029741dbfd9fe0ec056fd0b35a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L203",
+          "sha256": "150f47637d5ba1a9a41509dfde7121aee98626a3050a8d4aa611e4377725950c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L204",
+          "sha256": "2df11a0a17a3bff80bfc455cbb45f88f2779f7684eacf862e73a91b95303875d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L205",
+          "sha256": "b99e7b76c8f547709e9dae6f4c02c7dc534549333ba3a7ec73fdfbb9d15ea513",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L206",
+          "sha256": "c15f8cfcab0e731c0311ad9d5328e51ae84651e47d39c5c15dd25c38d85c305f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L207",
+          "sha256": "160886f95e7b2239b446d9e90815879170e23778eaa4ba6f952c9e5d217d9b3c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L208",
+          "sha256": "dad4a03d542cfb98c586d8f5324208341d2e2261cbc052d3778bfc19f6ce7810",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L209",
+          "sha256": "66e33754bf53cf992a4372801ab944e7202dd7b280183e88daeb9a7f1aa89d43",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L210",
+          "sha256": "9cafda9168f2c7f31aae7549110147d81032fa43b299ff3d21ef79fa02119567",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L211",
+          "sha256": "8a66e9a9df0c53c38d34d84bf44fa4839f2032cf2134ba1c85d7b16bbe68bbdd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L212",
+          "sha256": "1f2167b29341a2f0cda155d9ef367a03e8e6e05466b2f3024f35c4fd46cf3b0e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L213",
+          "sha256": "03559a55412614d4b001587fb99fa7d60cec35619aa80fdce940d166d3fd3ed4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L214",
+          "sha256": "9e524b3c51914c262880acd81bbad1ac7a2cd8319b7432b4963d6672fd944c35",
+          "reasons": [
+            "section heading"
+          ]
+        },
+        {
+          "source_id": "10-K:L215",
+          "sha256": "befcd442bf3f3f6b46108efc67bd2c796a7e2994f50de6d780c90f8e54c08fab",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L216",
+          "sha256": "9157b106c0b2d4c57a561c7ed1d68e6251df828506ffd828ddd4131ec76cb9d0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L217",
+          "sha256": "a225da4ef28f16924470b7d5b44440c8d6e973c3c1c0dc71401c6b8d0dde5203",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L218",
+          "sha256": "0b48bc55f73103545368e5efbf5d4104f977469723b403f40c76bbc2a0742f63",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L219",
+          "sha256": "850e35c017195bdca57df4be649045bf5bdaa95114c3513edb417ef0a4b41960",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L220",
+          "sha256": "96bda7bdba13bbf09aa885245fbcb3dbfe928f2e100a684ef3d340561fecb87b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L221",
+          "sha256": "b377be3ff5575dea1e69fd0aa3c5818886236e0da3fad71203e177ec7b1e0b20",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L222",
+          "sha256": "55e2d7178877e1b3736b4e5217841a862f8192e2aaed132b2a63907adef36090",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L223",
+          "sha256": "14103802e4634ff9a2de2e185b3401682aa0b6ce04392082a485c0b86c89967d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L224",
+          "sha256": "35fd78e87f956bb5a608de1f1c1968e6a571049cdbe885fd4b648392ddf3a956",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L225",
+          "sha256": "ee77c3c1e2b80e74a618d091c505b29760de85c9bd256fd0a1b641100c4063a1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L226",
+          "sha256": "486f595c9922fffea535ff5ad0a8b351dd64b2feb5dcee2ab82e04c6860479dd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L227",
+          "sha256": "aadee66cb72d3a1c2fe72453cc1311c0ba0e61d2f92023c332970607c205425e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L228",
+          "sha256": "c8dff2f9d853e189e89aaa9258750ca17c08ef3341699eaefd491a46bf2aa83f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L229",
+          "sha256": "d242d91e2889d6e61466a33b58e37a587c14c62abfda5ace9cdade216a3486d4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L230",
+          "sha256": "b9fcfafdf1e02d9e6119226f3ac1995dc204cb0ee1101be79716b23f89db5589",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L231",
+          "sha256": "cd4be6d650c0ba18694c027db3b0b96763c90f769ccfff9018f1691db4a0f6b8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L232",
+          "sha256": "89f29af2bba41b8421c0aacc449eea507749a583f963a207f8485021ea6f14f5",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L233",
+          "sha256": "9ca43794548b377cdbc69cfe42e716811a3de840d159a09bbdb0671488165476",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L234",
+          "sha256": "7538a9c19be2480b0acfd1c6fb033b8bb9cf6c8f09cccdf382a75d199bdb768c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L235",
+          "sha256": "5f104ed5a7bb8a947f19f361846352901d302ed7000dd386a44eb906e4a20b49",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L236",
+          "sha256": "53796ac1c9e2a579cd638e550a4fbcad550cf3ea98772b690391185e69b89e07",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L237",
+          "sha256": "3e8b76bc1c53b7276d477fae888cd0388b2ceac0a61a74eb8d04a3bd3ad8fd69",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L238",
+          "sha256": "c0806693417cfe5540344d33678010e1cb61a5484b42ff51ab7a8ebb4e412d8d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L239",
+          "sha256": "3e5285264d358f0f4ed9dbca85843c23ff1fa4366bd01cb51cafe4abdb69c45d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L240",
+          "sha256": "3c1463bdfe09e0aa1e439c666696a44cd007273961516237def6014a088245dd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L241",
+          "sha256": "654dc7423e6121e7d8fca39a599238ecf1afea0add8eec293846375699825b2c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L242",
+          "sha256": "0626460e27d706b3f4a13b6c9893b9b91c67359db6cb20f426a26ca5e7aed248",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L243",
+          "sha256": "9581c379ff16f7bf9e97d316f08167d19e6dd73e35ac76b975732885140cab2a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L244",
+          "sha256": "d09c23bbf55ad48aa90b0bd4b470c17b2dab480cd64ebe8f7efe0fab8d38d6c1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L245",
+          "sha256": "6bddf244fb45d76e3057de6cb572e8bd087e946351218c87e83fd8154c65fe18",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L246",
+          "sha256": "9765a058156c98c14661a2cec1648cd89d44d55db77f9673b251513e6f528415",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L247",
+          "sha256": "bb4468b0006998c13ccc8ae549d18df084bd2178f44659e8d1066a86a5ae94c6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L248",
+          "sha256": "84916a069ebf9672b3d6c2bdc3b54c729dc57ff44ca04380455457f890e7b535",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L249",
+          "sha256": "b1ebe199faf34f9a740844c3f7995ec5cce1c8ceffd3e1e17e2dc25790dabb42",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L250",
+          "sha256": "2b5c044a9fea0b9228986726e4d547967fc26aa61d7682f2d93a4d6f3fab200d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L251",
+          "sha256": "6a5f6879851659bec47bdbfb7066ef2041196a0ec0dee2df82025f491a53c4ac",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L252",
+          "sha256": "b92fd3eec1dc974e89f214c6970caf6b9cb5e76379d12e4935c5321bf659613b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L253",
+          "sha256": "e5b9a602c6f72d421bfdb04b9e73264ad9f8e7722d125f88e96527ca7d55c138",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L254",
+          "sha256": "d4ae9e957cafedd3f7aa1a4506217950d4fea651009e5fa39ac6bb0977d21243",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        }
+      ],
+      "omitted_source_ids": []
+    },
+    "mda": {
+      "original_count": 464,
+      "selected_count": 418,
+      "selected": [
+        {
+          "source_id": "10-K:L412",
+          "sha256": "f49bb8523e5e08b7fba191a4084f76ec9a853b65f643731d03b52548f257253c",
+          "reasons": [
+            "section heading",
+            "section opening"
+          ]
+        },
+        {
+          "source_id": "10-K:L413",
+          "sha256": "2aade5e77782ada0640cee9536a71f229579c1ba12ca98f6932675d7b1cbce0b",
+          "reasons": [
+            "section opening"
+          ]
+        },
+        {
+          "source_id": "10-K:L414",
+          "sha256": "023f4af6288736eb69dac2d4a818c0bd92ac5ebae587da89c3ac75c2f4f74e0b",
+          "reasons": [
+            "section opening"
+          ]
+        },
+        {
+          "source_id": "10-K:L415",
+          "sha256": "1bf68cfae1c38a2c3c7d9d754d8cc22545cdc28ae87895af9444842914a0c853",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L416",
+          "sha256": "6c82b700a4730f32a60b8a4d52d120cfca83a85dd9f7980ec8ec6556d126fd23",
+          "reasons": [
+            "section heading"
+          ]
+        },
+        {
+          "source_id": "10-K:L417",
+          "sha256": "f20217a6c4f5b15d5102180a5db23a87b2fd75e413b07892aa616f08a015907b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L418",
+          "sha256": "5738acd01c969a09ebf556254d8b36b76194701c42a91db3e6c897534e5b9f6c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L419",
+          "sha256": "84a8295253d72ca77f3824ab461a7e59d6aa18284d9c4854b44baecc4f5583bc",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L420",
+          "sha256": "20f35b41800a571ecc1ea585b9ec9a70464a4525fe3954b6cd063c96424df4a6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L421",
+          "sha256": "e0e7dec969ca0fb9324b648065f0e818b9fed68bbd061c946db291e962b9e8d0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L422",
+          "sha256": "05ac0d1082d638ab54ce2f5be8fe3bf48d0c97715f0359948f42674716dbcd9a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L423",
+          "sha256": "1001f7395b11ef2eb7e2c3650bc74152c1afa3103ca400f59852e8103d523c8c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L424",
+          "sha256": "95512a55e5cc8cc9c20ca01ca9af27f3c3b92fc7d2f484921f8e53fcd7b2c33e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L425",
+          "sha256": "835bfe621e0f3aa37fd5960dd8d4a819eb907a402878a78550cb24cddbee563b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L426",
+          "sha256": "7c0f48280eedb8178dc61fb89e0dcf4f67c8854161d2c10e3fde736fe81398a9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L427",
+          "sha256": "ce0b4b096fdad5f5510cba9f21fde044d0ab2205b933ae3166e3c4ea0426be49",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L428",
+          "sha256": "221eeda1d93f5fdeb4fe73b8c1854d6f5722585798b8d7f88d6f1f66fcfd31eb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L429",
+          "sha256": "373a46b4fc91da243c9ed46ac4b09335d0f6a2df98f789c7956b34544000625d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L430",
+          "sha256": "1f868361f0da51a55f25bf216df020b2973500878a2d13ec7b03a7923b67852b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L431",
+          "sha256": "6edcea2fc4e5546d392312b4c9098655a8d245dc0ede68f9587377762c646512",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L432",
+          "sha256": "0888ce5cfae68c0b60a45bfcd7248f7c94d6feac6891e71a9f04fc08cf43e178",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L433",
+          "sha256": "b193d3513286e2da0d0ba206647eb112356fd77b1df6811336ca97bd26ae657d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L434",
+          "sha256": "262479ee0e11328d262d3ef8e561b65116389fe531803976cb2b28acb8103a30",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L435",
+          "sha256": "92670357d412247e60af5c7f01c424908d28d666a5a9d9a577255129d18a32ee",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L436",
+          "sha256": "b3fcea3eadf38d19c3f67d8b77a5a4af537fa9207e835d8588f264da5161d977",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L437",
+          "sha256": "9c55d17b6f82404d57428980fd7a6395a99f0130f4b1ff1609e157f046c42665",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L438",
+          "sha256": "b986ff1d825958491a9120c3b1c3380c99ff6f356f3c85b66939a28d1d44f51f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L439",
+          "sha256": "220eb2fedcbf236e3afae601f6c5952a90bdd32365607873a50189605af1be9f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L440",
+          "sha256": "7c2fc562c4ee1f9f1b17e4deb31fd02fa3aee322a188462fb1563e7565f5401c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L441",
+          "sha256": "cbd9f31d7f4ae54f88a8cf4baeb09b9309fef50b5dc6e7ea4ac2970d87d62b12",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L442",
+          "sha256": "b6a9271dc10fe3348735dadea518f35f1b1118f1c44ac3d68fd4b5e758e669a3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L443",
+          "sha256": "18b4eca20d667b022ac736b445696eb003a780d86c4338051a5a2c1891633650",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L444",
+          "sha256": "e18d61c70f5699523906dbfe0640eba1e6c7a6ffab713e127d8fd23b117a1f0c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L445",
+          "sha256": "6d73b5ce011250eb8bddfc7cb77358458283806758eb4cb691c5c1ce240cfea0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L446",
+          "sha256": "5d7b42acaadef699dd456fc809d8bd3a4651421b219cd5adfd528693bc7e4f33",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L447",
+          "sha256": "43908aabc735acf7aeffd84709e96cc42f8db527ff4fa03a9c2c69694728313e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L448",
+          "sha256": "20ea879c961b0fed16b40734bb28d82f14c35b502eccb93461fb7a6fd11d074b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L449",
+          "sha256": "a6e1e94e03ee5f97719916820f5bba91f21ac42df20f4fdf4883972eeb261685",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L450",
+          "sha256": "f2e5c77f0faf064d060b0fe65c847c0c252bf0e614d4d1683eeed5b9b6f62c9d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L451",
+          "sha256": "0eab4bf410bc79f15ed0211dc7113314652b1f48cdb5e649acfad6badffce1de",
+          "reasons": [
+            "section heading"
+          ]
+        },
+        {
+          "source_id": "10-K:L452",
+          "sha256": "f83ad1f5a70d09cd4b8751a270d6a8ece61ffd090cd4ab1632b8c09c6a1defd4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L453",
+          "sha256": "da8eb913505092487c43cd0c728faa20ec3f202e8ea8ae439e206b3052586e00",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L454",
+          "sha256": "6f35c3683a07dcc98015b86eae33fde2daaa5480d820908cfcfce766c7a6b2d1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L455",
+          "sha256": "257c4062b8940ac678caa2715e6e56309c24a6ba9dc244d9a06e0ba842f40aa4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L456",
+          "sha256": "500fa76047f70f71c3555b64bcc4cd1ed90865ceb03a15a8406cb356c03c7a77",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L457",
+          "sha256": "92cf514f009005bbf72ab8ee447ed8ff4fa37162320fd0db3f55fed068b2c7f7",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L458",
+          "sha256": "1d3cc14c300ade25fa5985c90a8b769fa2036b6a0517a6708f420f468fc0de92",
+          "reasons": [
+            "topic: definitions_risks",
+            "topic: drivers",
+            "topic: liquidity",
+            "topic: outlook",
+            "topic: results"
+          ]
+        },
+        {
+          "source_id": "10-K:L459",
+          "sha256": "9e774f55899027977fe07e48274bcca2f89bf136bd762bbbe6cc3b770ce2c328",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L460",
+          "sha256": "50db501876bb88b7a6371272890cfd9e44be2feb2eec212f373b412cbf31e8c2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L461",
+          "sha256": "08003076e4ec6a5d138e58f52710fab829d2fda785cf8a59e6d482a58f0ceb6c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L462",
+          "sha256": "565f5317ab58516b1d7d5af74d70bd8f56b86b582171e1d04974a8c705699ec0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L463",
+          "sha256": "c7d228415181e521b19436225b6b4326453e202be5c7b365a95e60571113990f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L464",
+          "sha256": "5c9d9294dec39b4855895156611aee34bca274e598aae325827019e8fc4595e8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L465",
+          "sha256": "6359b758e3685f6de1a21910b2dd2ae11e11a31068e85b78d66293e4d27eccca",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L466",
+          "sha256": "7b318cfe0319138d2179ed4405d9645caccb591b2ad2395b2ab149cb2fc6c384",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L467",
+          "sha256": "f34665760728f96f28fc5b293704b858393541e4b8e8f3d8c31a13aee80c2499",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L468",
+          "sha256": "488265fbc4f762d6e3ea2806181d426c0d5b62fe3ddaa908ea4c68c795ded9bb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L469",
+          "sha256": "abe24a67c6b0a0a0272b9ea38cb4bdf4b307dcd5bd14c75fc802244597c358e6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L470",
+          "sha256": "4dedb4cf34b19f683412218452a6b30aecc67d079317c1108625995b0a7a95d0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L471",
+          "sha256": "e016d7fb1c985d6a0c6481aa396b768e91b34ebf9523e48e755522603ba226bf",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L472",
+          "sha256": "6663852827700847dc2bcef2105914996d0641b85454b492f7f9ac82ea2672ce",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L473",
+          "sha256": "9348e2cff08e0da317baafd1449f2514c05ac5c985fcc6c5e93e1a85e70780a1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L474",
+          "sha256": "9ad3b705ccaaa904d0b62fcb5b3498dabe8ba6074603aaca9ebaeca641c7d077",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L475",
+          "sha256": "93690ddbda64e0247859bce5d456428d1c2d17e729bb37078b92de180566aa7d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L476",
+          "sha256": "16129711d97095878e8851b74fd3f4147141818493d1ce353699ae52e33bf13a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L477",
+          "sha256": "b299a6dde2ec1dd71c06c15f6263a3195534f4210ad70ccbfc4e664c5497a367",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L478",
+          "sha256": "b8208fb7b495a0036036271d24936cc6be084bccc072840527808c61b8cc1a4e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L479",
+          "sha256": "578fb10095b2f0dade43f8798e2668ef24a1ea2f747993c237997cba94a7004f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L480",
+          "sha256": "52d521aa77e2300ece252ce8f02370a9a7622405142b80dfb48695ac7a57a215",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L481",
+          "sha256": "52e9b1e5ae9181abaf9a09736c69f5f12f09e910e7dcb2ab34c87e2e4237e7f1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L482",
+          "sha256": "abae26b6110fcd6e3ca4fa8d8ddbcc04accb0c4e5400bb94e58c3195bb363422",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L483",
+          "sha256": "7a041f7dc53fa8cbd58582af38b7812371d839487e48ec86f8beefd13e94b10d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L484",
+          "sha256": "b4475d42a79490b848559732bc25bf4613dbb10f88f611a7eb949bc0b313c68a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L485",
+          "sha256": "45541d83fdc950b8c5e55448267edcb7de5ba59370c501a72be9bce2fc28ecc1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L486",
+          "sha256": "3f7965b3a2aa0b24e0101ef9143796f9e4705825db966367777747e13f4dd6c1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L487",
+          "sha256": "08586a641cc0bdd2a1a130b989975b366dfd00afa678294a5b7d84689546a42c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L488",
+          "sha256": "371b19474474cff541f8df2beb3a5a0b93b48ee7d3ed8f08eae8da024d5e0f54",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L489",
+          "sha256": "a4edb1192f64b587dbed0e4d9cd0ee29c7399fa9e2fef645cbbba86275b14791",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L490",
+          "sha256": "39fc0d1733a96a7fa84e475a380f4e2b2c617665b7407cb84448c97897c1395e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L491",
+          "sha256": "066be9c6dc9141a0a5b681d00a95d5ad353ddc75d08600f9df51d8ec336942b7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L492",
+          "sha256": "9b1d3607ab12cb0acbd0a6f3e13b451895a3bd22da96357b9b1daa0c069490a0",
+          "reasons": [
+            "section heading"
+          ]
+        },
+        {
+          "source_id": "10-K:L493",
+          "sha256": "049f73f5569e257822ef6c3754176e1b5057e6802d3afc302b304288e517d736",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L494",
+          "sha256": "88e63ae01d372b6bf0f86ed9d9058bb848c163eecaeed5b52a73889b9a7d04fd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L495",
+          "sha256": "8bbe45a6afcb47a2eb7a883a47e971653a43267bcb4a67cc273a2b9bb54590ac",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L496",
+          "sha256": "1122fe3634d1cb3bd8cf27dfdd9edd403c18c1022f65ae3a664f88933aa582b1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L497",
+          "sha256": "b6792c134c776725b127fd4a0504e27ae646735a909e00a44df121dc5f8a0dd2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L498",
+          "sha256": "b459bd0d57a148dae7dc21e075d8ab66ed53bd8fbafb3361e7d376aa73ac335c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L499",
+          "sha256": "f639fcef8c375cb1b6c994e09300607a86fa347e83d30aaf053ff437c4c01cb6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L500",
+          "sha256": "3dc1ed9ee1cd1f6db97744110f41251875c583d1d007f2e1e74c83402558045d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L501",
+          "sha256": "81657f19e89923bab1e12b8d14d354af6dddd52b3e99ab7e19b5b39c7114d4bb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L502",
+          "sha256": "b0cc083c41dc724171b6bd80bc9ee92057526f13da1315ee90b2b2d72b4a7c89",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L503",
+          "sha256": "8bf011987af6d38048d94b6e3a4df9e5baa54c250b7d812c9e5dd13af3e80a83",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L504",
+          "sha256": "2ce59caa966cb389179963059af2d016dcb6e6529cc08f1c8e97c801fedc5866",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L505",
+          "sha256": "e8ac546cfe73cfaf61cf90418be3e08c9f5a96a5657f648cc2f35be0b96463c3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L506",
+          "sha256": "479769ae71789bde1f064d2c22d5efdde460f45f47dac6056c2023d776abe3fc",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L507",
+          "sha256": "b7a6ded824058f879c339093232cfe305fcf8780daaeb9c061768ebf92bf5b3c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L508",
+          "sha256": "76720d18c62debdab8291d3e3bf803e970ca7fddd022c56a3da40ac1c876cf1d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L509",
+          "sha256": "b1d5bbdbefacaa0c83d710a1e2e6f554dabfd46f8702cbcd4334ed10215f0ba8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L510",
+          "sha256": "2075185603f67ad27046d02a99f36c2d4bdbdaffeaf9212b5852a303df93046a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L511",
+          "sha256": "cc96625dca9863c2fdef46c12595576a817cffb18f843ef8b3555fd6dc538144",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L512",
+          "sha256": "bad4a038ed6a45c0f8864567f63eb835b2cfc3de991f4bbb15b80f54640500d1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L513",
+          "sha256": "e1e28f231267259056b7c1d7c8e196534e4af39d2b65c4efe621e869d5ba647a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L514",
+          "sha256": "f1912227dbee1ea99dd2a1e1e45b1aaf7bb453c37ddf0fbbb08fa3996983ac55",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L515",
+          "sha256": "9923ea443159d3b3e338ab8005d9ef6e2790f8a571891917eff13221319ea989",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L516",
+          "sha256": "64aab25e08a707de9b0c58810f885bb443f7508fde734fdf08d76c3288099aee",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L517",
+          "sha256": "8cead22a0061e0e444b29c6c864266f987e3ad4ab3599fe839dc6b838c25b994",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L518",
+          "sha256": "270107fa7ad6f04274ff8bd9c6a2f3eeaab0c25197bac4b0a664571059ddda49",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L519",
+          "sha256": "5bd0b5b49c93d94c974fd0b4c03a39296efaefa3e9b171f8971e03b50eb46899",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L520",
+          "sha256": "c78df165f50b37b365de68be92ab1626c09af173efb4f755776dc69a65ff5be2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L521",
+          "sha256": "1c32931f147bf2ca9aa901ddb98749c2fb3269ae5bbc31abb128cc63be302395",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L522",
+          "sha256": "18dd9f51b20e8bbe2683218be6ef199a44dae644b44357301d023cb0c23302ec",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L523",
+          "sha256": "ef6babf5da753ed2bcbc18877dfed003711ddb83fa7dee76fb6e04a674bfe702",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L524",
+          "sha256": "6ece1c013f399839afe91427b99940a3531e8872dfb2d1aab787cbdefb7c7b59",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L525",
+          "sha256": "40d9def3ec9da93f752b4df9e144883624b03f440aac08e33bf5f19880d448d6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L526",
+          "sha256": "c4da757f6af78fd3106bdff0fa3a9827a2b76d658e80bc301537cd4260772c4c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L527",
+          "sha256": "35c1aab4ceadab76b7a9f11effcef2ccf2fa136281be711fc11825dd1c7e3d37",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L528",
+          "sha256": "7e36babbf095369d9c4e5469baf265ab782342ab07c3b686c89cd80de95a7afc",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L529",
+          "sha256": "6529289a5063ff3503391fe12c1d19e7cfdd238f740656309cc567cde7b9b65e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L530",
+          "sha256": "dc6a0ef3045ee119dbdf16e176d26290d4507a4e9b5ccaa1301ae49de6e5a2c4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L531",
+          "sha256": "34bc8a71fc19d8583248e518fe76f63ad6e73f751049401b84dc54fc0d76c635",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L532",
+          "sha256": "fa5dd1a8366f2fc216b2a38040b4b0e0814e99c2d92e9923cd41dfd9bc375c21",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L533",
+          "sha256": "5fa19fa953aa3969d54589d7508ba3adab7bbc5f1b1d76f5e4832c06a3c9c736",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L534",
+          "sha256": "75e12cca82d7e9b4080d955999ad666acee71434101b0414a812719044ebbbc9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L535",
+          "sha256": "9b77ca8fdc15b9ae942a21205b6826150cf073ded09ea9444f3c080c2632a0b9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L536",
+          "sha256": "e96d7338394a671321c092d5ba7ee7bd63eb51240b19df15011fcfcf91b778eb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L537",
+          "sha256": "f381f2204e9994be28f005d866b487cb1e64a75b5dd12d3803c3e7167060aa2d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L538",
+          "sha256": "88cb4de1a3daf1fb32751eeadce6c59277a1eff54786f3c10ded29bae3340663",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L539",
+          "sha256": "c576885e0c13908b8fddcbe14d043c792859522750a8cc60f0ab54f0a08131b8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L540",
+          "sha256": "be05df1ef41d8e31ad8c61617568d1eb2b00bb4864b9e096dc15ac0169a448c5",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L541",
+          "sha256": "484835f32bb67a8c58c5201c059582feee976f39f477e2a86ecfd06feae80a38",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L542",
+          "sha256": "ceafef7f8efe5ee1b186d606ca175df0ac7059d76cb29488cb592564a537900c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L543",
+          "sha256": "51a409dc0badc1973a0ae3525b32719af71b90a8f966bb5f63ae844640a1435d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L544",
+          "sha256": "d0512ac11e247bc7b04d6c0a8dcde0cf3b5efa018df58486bac437ffdc22871a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L545",
+          "sha256": "cf4465582d2986551900be1357ad4302936a2da13bb2ecad86147443bc84b41a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L546",
+          "sha256": "add36ce89bd2ba1b481d082c7ed454e7eff8f0593c48499b6b4806e39b55464a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L547",
+          "sha256": "0dbc833193fe1f93dcb2842016a2308a4f62c0fdb025e46f7c28c10963b82297",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L548",
+          "sha256": "56eb9297e769bb7365251bacb3e17922c29f954a45d71e653470f83805fbd079",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L549",
+          "sha256": "1854dc0d6f462f93bd4aecb58e3fe1f11f1a68b9553f9ec609dcec176216f306",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L550",
+          "sha256": "e266880ce13d1bae8a48b2b948410144d25b4ad90b0ee765a72e1365f22f6679",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L551",
+          "sha256": "2a0f9695926bfcf14c68ebe16e05154c40370e3c6128cdcf5a66f9cc12aa5af8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L552",
+          "sha256": "8eb63bd5f4a9b235535281a32dc71845d96e609b47273165ebf0d0d65569a0b8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L553",
+          "sha256": "e82b3a0a15ae3ae7a49f04f4d12fc3d7e819afe4874f6587c6ab704a4314a7ff",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L554",
+          "sha256": "9921b45daa297d751f9ae9bca360b01d2a33a2ca213f1592273799f9300a1983",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L555",
+          "sha256": "f14d8a1552ec5cd42da25468a1bed930b64a2e7ecfdccbaf69cc8a1ba8ff8180",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L556",
+          "sha256": "1398ebe066b2349bf587476fb8fd4ff91175388e736de3f2efcf14231d87282b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L557",
+          "sha256": "e62fdc6a0eb4ee2f86aaca69e33405beeae0b3c777732c0a440ee531c8d707e3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L558",
+          "sha256": "4fea87185d655d9a5a6b9b33c7e256ef2de345a2ab49e75e620dd1161006216a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L559",
+          "sha256": "8179f071bd6e2df31e181d2998effb79b3b1176409bd81e0e9e0c1769ce65fcd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L560",
+          "sha256": "218d3ef3491c5c53ce80136a712602137ec68fe875d93e22dc1f029629d565f1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L561",
+          "sha256": "90a4e7852b00be23d5ceec16d6d93b934fffcacb4f6d069b9e3cd3c14e0e7cef",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L562",
+          "sha256": "dcabcb553d0ebff50b7300b38c3fac70278955e80a33cd7a6e70b841e025570d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L563",
+          "sha256": "b292ca9571bbaf69a68dc500a2045df20d78e20bbdb06c152554b0ca366e2be7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L564",
+          "sha256": "8c71e668a933165853a6406a736109684dc888769c3d3b40f60fa5f5166c2f83",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L565",
+          "sha256": "6d8906a060e54260fbccd4d71d00b407a55cb2b2c21b2fbe7b69e3d7ca58aa70",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L566",
+          "sha256": "766c85e2fbf60e406a9a3ebf769727b5640e4500fcae7949e0727c5ce01ee86e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L567",
+          "sha256": "c109797f9612e8abfec282b7153ca2c9663510d3474c91d63f2d8b60f2b835c1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L568",
+          "sha256": "afbedfff36b50c4e400627463de16ca4c588cc49145148ab09c6351b80d54aba",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L569",
+          "sha256": "87dfd6a2edd5f22287216f51b91d00fc8b41572bc532b078ec2c6e4d3c3c9bba",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L570",
+          "sha256": "6d905090e0296c5898d2ae841e44c5a552242dd1a61a3c973446ee9c86f91458",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L571",
+          "sha256": "6c1c03df23b510d93e353bff2bc9ba179e4c6c697a3b886fa5b05ed43146dd2f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L572",
+          "sha256": "e664a6c395781dfe2ea2fa654c42244d1544f71e3f123980f929767d112d2193",
+          "reasons": [
+            "section heading"
+          ]
+        },
+        {
+          "source_id": "10-K:L573",
+          "sha256": "e871d6aac49cc5de98cc83d4f546983371e57b227f19666f7f54cb1055d6cb0d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L574",
+          "sha256": "e5193220a5b15c79101388bf798b15683514dcb5eb7c32c28792f01cf8f03caa",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L575",
+          "sha256": "86418e1bd687d1596f312901369dbd6001476820b3b788766a3c20e58858cd83",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L576",
+          "sha256": "c5388a3a97ecc452f9cbad7257e247eb5b3e279f161130774a32cd19aa78de99",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L577",
+          "sha256": "07ac3c3a90094bc0d55682cfaf4be11129b3ecdcca82ee40dbb121a629c2a37e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L578",
+          "sha256": "e0bf2892ac1674dce232c45abe93269a24411e21430207cfd33d2b2937dd2213",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L579",
+          "sha256": "84663ca6858dac58e285fbbb85a3694f10048ac536ffbb06ac9279bb945edf56",
+          "reasons": [
+            "topic: capital"
+          ]
+        },
+        {
+          "source_id": "10-K:L580",
+          "sha256": "d2ce8efe7160ddd34795114b1c76c749aefa0da21786266fc234fa7b4bcebe86",
+          "reasons": [
+            "adjacent original line"
+          ]
+        },
+        {
+          "source_id": "10-K:L581",
+          "sha256": "98c8dd7cce06b29ac02f85e868eed2e282ee7525c2d969bcad31ad414752cd35",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L582",
+          "sha256": "8ab20421bc7a03f749c4e78fc1d269d64dae30c7a97f3f07699f593c2fd28285",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L583",
+          "sha256": "8f46f02e45d8a86fce12820420f2dac9cd09697a7671501125e014d1e869215d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L584",
+          "sha256": "e73066d251c37fb071307c198a500778b5f64bfb8369c887610046b7768e8d8d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L585",
+          "sha256": "5b33b91ec9eb23fc956635e13bc016eabe50c87824e95c9de071301368065337",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L586",
+          "sha256": "3182669749d738a7ec55098d7381984e64e281a9fc3b33bbc3ade212333d288c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L587",
+          "sha256": "864fd4b593b0bf2f41c86519e7aaec7a1c2dfc5e03783bb13e65606132901df8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L588",
+          "sha256": "ae57a754393d7d5a173b0643fe443cafaf44e0f5acebcf6831d0671c53b38198",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L589",
+          "sha256": "e68e304ffa32400b1e93574ad31cd65c1cc0ed90d5619daac2ee1eea5c976de9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L590",
+          "sha256": "a1827f8caf765057f2635642d72e12a7ac48842a52eff13f98d28b4fb170c60f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L591",
+          "sha256": "39ed28eb84696bc71aabbc8ed7132ad0c624443ebe3dfcb3c02638221074f2cb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L592",
+          "sha256": "e6866ea9dbb3039a156563e2a7ad282e10ea5e89e5beaa09b722c987e2ac46fc",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L593",
+          "sha256": "4604acfe1fd2fde82ae62e7f840e6ad3ec0eef10ed28e8067703d153e16740d3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L594",
+          "sha256": "ae645dd2f5ec542c36f5f02d5d2b72b519c383a53b673dd6cbfe692311506150",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L595",
+          "sha256": "40fc342be13b7be422cfc4da8d3fe1faa9331aa61070aa5a2b905c8c42f8385f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L596",
+          "sha256": "3ab49e4b30c232de6704e1dec9feed7948b057dc89668b7cfe3ae6b163e6bab3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L597",
+          "sha256": "0f320bc30daa0dccb2fe9e0fc674d04fd1498fcb2b1eda8415309df597472fa7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L598",
+          "sha256": "b333dc1bbd77a96d3afacc7a53d37a3d3626ea2324d569f601bf5159095ef586",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L599",
+          "sha256": "6a5fa5c0df2dae0560f3de78ccfcce15a0470d54681a63748c980c40536f91fd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L600",
+          "sha256": "3e37895739f579acc24a1b7b53977283ad65d54b58726b58b3863671eddbaee6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L601",
+          "sha256": "d8f734474a966ba621103578d27b40dd39c22cd0daee1d09e6ee02c629be5fe0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L602",
+          "sha256": "9b8f890737241dcbc9ed49b78c312aa171eb7ca20d072f43b26d052be8b62a27",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L603",
+          "sha256": "7a1cc9978f7bfb0c726f74d1b5a066d9087927a48bf59ea1cfc3ae70945721f2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L604",
+          "sha256": "a7ebb61e010e60d8953eece16ca79320fd071a6984b99d882eb45d9df3d81663",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L605",
+          "sha256": "a25173dde2d5a54dba059d23259ec78ccdc38a32b86b1fe5df2b472bd0c9cd84",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L606",
+          "sha256": "df4e6385b9fdaf1495fc52b4f8804d6cafa78ee46bb294b9d826b34d3983fe94",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L607",
+          "sha256": "1a75d71e055b81f6c4e5f013f5ce3046da3f2a108a4b21c68311b52f069cc688",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L608",
+          "sha256": "05226248c7ee214a48b6ce003840707d1eb8c1837b2aaf27518860c0ed094ce4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L609",
+          "sha256": "bf6c3ac789fd6fc4f65cc0de13125955f70cd94bb891b31cb5918fcc3d05fa3b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L610",
+          "sha256": "de707f83c9f790774e27dca8d5aee63559f8037aaaa300d8fc7c529a8a5cd970",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L611",
+          "sha256": "482bd577d3a0f4c4297a4fac6c6c6ccca6b13e9eabd10ee656f913f3853dd1f5",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L612",
+          "sha256": "0278fea8c480603f162f94a2d403e8d7466d602a509b0f2f0bb69e5b0bb123c5",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L613",
+          "sha256": "71c50bfabd5ecbcdb04b01226bf9f80e1c5142f8b3ba5d107d64cf463161a0a1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L614",
+          "sha256": "63dce2ff0a9000301110add6fcf3d3c159d7466fbc591cce5a23d5c4790a0ce3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L615",
+          "sha256": "e23407df0f1c0de807cd268834c7487794620f40a4a159af88ba1baa1c68f7ce",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L616",
+          "sha256": "ad954ae4a8f5a34a7a928ed60751affeef7e0fb0c57cdc788bd59d6cc36ff100",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L617",
+          "sha256": "e9ffc19dd8ea771ce169da51a27fb46954d821f016fda45535426069a91d1630",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L618",
+          "sha256": "b2edc55e831dbbb4c107040cce160315e4e723decfa66913f7f8520785ef8142",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L619",
+          "sha256": "4b63f5012f4bdd6e8b52f62e7d3e2eae2066e756f8db9a2081a92648a14e4190",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L620",
+          "sha256": "6bd57b2cb5c97e590cf09b6cdc3a1751b97cf30aed828c6956269ef4c5660afa",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L621",
+          "sha256": "3abefc6831c8fe7ee9e571ae42e6d3ed5ba546210138af351f09b3f8ae392ac3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L622",
+          "sha256": "acfcaa0873d21f4d4fa4457e0cbdd3b2dac22cc47d2f7c8f2986df3a00cb6405",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L623",
+          "sha256": "05522ba7215a030a354609a3972be8da80db74610d38a8b48169cc596c8cecfd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L624",
+          "sha256": "d498e9ee537f74b2d10c8d17ad5ed9b482c3e26cd28486325b2d1a48549b73e4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L625",
+          "sha256": "b7c7e30433520842d64cbba9718fdacc920d2a1b61b9172a539a614a17848ac4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L626",
+          "sha256": "10a4540e3dc598dde6de27fa35678777e0d895712eb5958de706e091a4b4b965",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L627",
+          "sha256": "c7035f42fe50adb0b85d14de106bd5aea492dd7620a1c9a1a710e52654a04fe1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L628",
+          "sha256": "e87beb10f5d03601e46ece16d29da778cd6178ca68d9003254e3435e16c6b964",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L629",
+          "sha256": "6fae7913cac2f02b038d7de6bbf2501121289b6a772508a1ce6a190c653397e8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L630",
+          "sha256": "fc42165f71ba35a9decc9ce83ad461c975f3adda161e01bc1f5453c87705a0f9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L631",
+          "sha256": "773ed8500bcd3692a97085303b8f260f819cddb88452bac38923ca0e752ed06b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L632",
+          "sha256": "df564cf930f6c3126b413e6611f4d215e0df33fa9109b8e252d4336a61c370d7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L633",
+          "sha256": "ce5497925d1f7f5ffc671f6ee6ce1013fe75b2c78f8830f057f812f2dccd5b78",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L634",
+          "sha256": "fb4f97a2aeaa1f89fa28ee952f8b936ed399b49529a5ba79d7afebb7dd0da66d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L635",
+          "sha256": "c11b92e58eeb078842d1ce296a0b6597ffb1dffffbb54508c9a080859d9a77ad",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L636",
+          "sha256": "427847d2592edf551f5e7ad699ddb9c44fb98f4b98c3a40a2e2adc9adda0c976",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L637",
+          "sha256": "1d850650715d89bcdd5f708e0b75081a62bafe4e46fb621fcfd1b75e89eb0fe7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L638",
+          "sha256": "80d3f7762398742867cf47deff5ca608829a2789eebbb0cf048cc43d2fc98da9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L639",
+          "sha256": "59e606d826939712a755d4e5dacb01e0060670e2e80030cbc8074e0c97689d06",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L640",
+          "sha256": "dc0a5a0c087805a47abaf009e105d6e569ca221cf3ef41a0c12ff6c519f5e150",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L641",
+          "sha256": "6f7ad32714fa566000f6560c8f07e158d9cb6fce2d87cb536c01162d47be8cb0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L642",
+          "sha256": "05f03ee520b81c9e95c215be0a9a53cacdb63d66df9d8cab694045151287a555",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L643",
+          "sha256": "6859771b9da98b4b6dfea8b53bd934cd828d859a4293d5bc5c21e03615b5612d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L644",
+          "sha256": "e93efc2ed9b5039aec40dec59456635c72313e901363b49507b9b774b220649d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L645",
+          "sha256": "8e1b807db4b42751651fb8c182734e8172ecf3cfe8fcb76ccf369208b3891c9b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L646",
+          "sha256": "ee41185ee4e270a249be01c70cfeb7ee1ea76a64696a6ebef33382487837011d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L647",
+          "sha256": "7c14c6cd87df82b8eefebce7ca636013c1fc32724f409e0372a5b9e820745cee",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L648",
+          "sha256": "303fb61e253a4c8aba9bb1358c970465eb21bfc617b123843325ac2bb42486f0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L649",
+          "sha256": "77f1fc2be739e955baa6c30b4c2b6190dd0d0e5c2852d47c3d1391903eebf2a2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L650",
+          "sha256": "f5850d0b7c788f1e3b9726e0958da994e0160dcb6d740aa9bcb8479aba874b7e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L651",
+          "sha256": "15d2f379f56824f3beef46bb093a5925deeedce2f88813aa8e2656e2c8be3dd1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L652",
+          "sha256": "086a4f42d8196332c2c359dbd56920bf9f5ff6f102caa4eb1d2ccec9c7ba0463",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L653",
+          "sha256": "c5d3c019d3ec138417bb55df9ef67cef873083a5a584cdb3f05f861ae6b2036a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L654",
+          "sha256": "fdd10050218ac5ab6731368243d29a64b7ceae4858006b845e476b22c32f7382",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L655",
+          "sha256": "8517f45013f689e699c5e346f22a120dda50a482b46ecce5f64a74f0ecd7289c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L656",
+          "sha256": "145f411a924d16a12b8ddb40a69d28829ee91602378ecac537dc602e34ec41f7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L657",
+          "sha256": "3901ea322d96d87050210ba267009cfd1187301b4773c592784cdbec0d38da0b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L658",
+          "sha256": "55045fd6e9e91c46b0664a8e459a1b32747f67c1e9a6eee8e15ad37f5f8fd1ac",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L659",
+          "sha256": "e53d2b04d9ba7c2fc3884ce78f3f550e9b6098fdba68d013d5572133adc51b2b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L660",
+          "sha256": "daeac1225c804b226d8952fc08e02b7c4115f6ae86da4ba78b68b9a5e8cf4bfe",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L661",
+          "sha256": "d3639cccaf085e10d89a73445c28b1e65c3c421ba34e7922b09cb5526a2f98c4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L662",
+          "sha256": "2ddf8d1cd6ab34857416af1204fbaeaf7533addc398bf7de418fe36b7ed24bc9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L663",
+          "sha256": "b142666d1f66207554734b3d0a867db95d60330f812863c0101a6431e0b75b47",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L664",
+          "sha256": "5d1df143405007e90fbfa70d6a8875003dc7c26fe57f6cbf819f84149e2304b4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L665",
+          "sha256": "11bd320bc91ddf67b8c2229c5df424d0f220405ea50897f5ba821d3401dc3e37",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L666",
+          "sha256": "612d901eb7af7c3989b08b1e550bac023ebe77218a263824a0fca030c942b45b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L667",
+          "sha256": "3260665f02e58cab1773fe26d567bffa638a20fe15b147c08e08c38ec9b2b01a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L668",
+          "sha256": "29151f00b554e5a720ee9834cfab2bf4bdc09ee8965721e7d12ef8b927d1bbb6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L669",
+          "sha256": "3bac7e9d5cc741e8e339bff4d2f72f5eec9b2006edfa5bcc5342f6647eb4c246",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L670",
+          "sha256": "736d2ed94f2444715edb63aeb53832a64d9055883c6e499f227bab97bde8a885",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L671",
+          "sha256": "1d14e2196164eb6e15d988e20faa59127a44b4f547bdafb025f3761582ebad26",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L672",
+          "sha256": "e9c3d6d41de32d6cd84eaf422e6efdd772e29fdb8fd6d10a063ec61e35ec17a3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L673",
+          "sha256": "2206f5fc371fd1571d698de46806c965aaedc3c51fff0ade84a435d9d19f93e0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L674",
+          "sha256": "0e2e6f4416ad8923f638b4b1790342f162dc9a479cb76f39e4adc9f84eca2630",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L675",
+          "sha256": "931e39a1c8600ce4c8ba78fb6a26663ddfac38da026b2f5bc8b0824770aa3b9a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L676",
+          "sha256": "0cab541b9d976a8ce89a8f50d37dd68b2d9796bf3b555373fc2c582849e1e7d1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L677",
+          "sha256": "69efb35de55150110a08736eb0ff8c8a562b234e697fef7291abe007186b7a4a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L678",
+          "sha256": "7b4048b8fb5fef2b34815c252ab1040403a2719e291b418b292e46e18f4f049a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L679",
+          "sha256": "d9f939a5536be25c04ff54ec1c6e142941a1de4e0332e572f16ae7f4f43142ec",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L680",
+          "sha256": "d9e35ede0c73148ebf1d230e99093871414a5137ee977ad9aec599e2604a3373",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L681",
+          "sha256": "2ee2bd7f2c90220f3737152fa7188d832630258817f33e2a68eb39e844ad9f0f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L682",
+          "sha256": "064dab9e49d7e317cd0c821540561de2c8b41895e4577fda2b99c40c0958b74c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L683",
+          "sha256": "275a38be6000e7a84214c274eb36a0d334bcb643de0f6a77e0a2a6e9973dc0e0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L684",
+          "sha256": "c919e20aa4639811cc29cadb39abd630f889bfcb03806620baea39e629483e45",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L685",
+          "sha256": "75d01937d9274074dbec5ec1c1150f8327c493e6d37435e94f017bcee34ec279",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L686",
+          "sha256": "d70578d9da15e43d2a7ae57feb714ae15d898a6c0d4928d46f4ee9a95b90dac0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L687",
+          "sha256": "07682892f11c6af02ebee9c8af18d9ba8dec8f24a97394da8f0196f45a874660",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L688",
+          "sha256": "3718ad75289e03fcb76134983bd7fffb17bb942bdc3e22a1395de39221a4a364",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L689",
+          "sha256": "1663d8e10be2180b6be10651c3884eb0ba8b353515d39679fad2806a31092ce7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L690",
+          "sha256": "58c07a10930aac894f5c003d83fccbc443c165c63fe86beea834cb9a4ec44b32",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L691",
+          "sha256": "8f3abf65911de67ea1eea4f6de6458841eedb867e6eb2c52dcd5afe324e462fb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L692",
+          "sha256": "1409fdf8e145d7c34c55a319ae7a7d75c253943265c0c379a10f89873f85e462",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L693",
+          "sha256": "c763024e1559a70f580093ba404b697933d344e465638a8f10769cde6c6c3241",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L694",
+          "sha256": "c8d8a04aeafcda3d4caa3e068652dd7154a654a253440bf610d0af3c838c461f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L695",
+          "sha256": "84d63a7949972d330ac02f7dd58b2d48531f58415fc87be4558c7c29e5de2d64",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L696",
+          "sha256": "253a0ffcf1c0101aa0326f7bdaa4ae900ba5a57d562e2ecf3fe8698820e56f9f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L697",
+          "sha256": "31df7803d7b595017f91b1bd8efc54bc28b330418b9c9ad024cf226c0ee427e2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L698",
+          "sha256": "09bc27c9d6f3be6a5a4060913310c63358609d0d724d5e485ca3f59a8a3aedb5",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L699",
+          "sha256": "dd1048811a8654ca22af62d72e605e08fa1d35d1b8ffb62ea932d54ab0a93b32",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L700",
+          "sha256": "4b2f46f13163156ec6f5c5d59de0757128227c7f5ffc17a643b82b896870eef6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L701",
+          "sha256": "30c99342b8621aaaa1eab491c30b41a5dc870ed222812500aa51c0f30e78f306",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L702",
+          "sha256": "e4e90bcea8a6cd3963d4d4a4180313cea51aff926fa3df592f3d9bcc4f61a52f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L703",
+          "sha256": "0e0ebd796ff021af6d9b2fe33e99258bec0a95240914f18b8f0b90a448447980",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L704",
+          "sha256": "03511794c2c4c331a08f6f0653d598d8e6542022dbafb4b2367526e84a8d8833",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L705",
+          "sha256": "e320c1b6d195347a4e7b52b75261f98d07a181bf0641fd5bcebe01edc70e0943",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L706",
+          "sha256": "454a97b2bbf0112a7178a331b3651049a4015b1c1e48fa3e0f008926050bac39",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L707",
+          "sha256": "0616051c958e1390c30f7bd58af910fbcac710d5c87f7fce419cc8caf75077f3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L708",
+          "sha256": "d9e3bddca9563569ff66ae0642f61e6ed5553b03cc01a87e4c4b57b94cad4d2c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L709",
+          "sha256": "145d39b5546f3592836624723d1d21021971ea3a5fecc3a1e1f4ff513bec3e50",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L710",
+          "sha256": "d4cd30dd0d2adef51887948681d0089f7eab9eec53f4717cf2287e3aa2c2f3d0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L711",
+          "sha256": "517e27aca067e77a049c5ea9c7ac0d416b62f8a776fd25a6cc3a67bf7be091de",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L712",
+          "sha256": "b1a6ee99ecb337d13d6bc4daec18db76975764aebe04a24fc51767cb520e3a2a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L713",
+          "sha256": "4559bfabdb5291151b20fee3b111b8470a76f123b74c44fe6606a683820d49de",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L714",
+          "sha256": "d97ca2d8e37adde4be797f935987eacf40ce4997f6b0d74e901c7a2c5efd99de",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L715",
+          "sha256": "29ebb3c8912ecb7ca977bc03b37bb16ceeb8a6e70b0812c34c2657ceea6e376b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L716",
+          "sha256": "399164345652e4d7ef0360f53c12fa25ed43cee747ceaf470fd9ed5bd83b95e0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L717",
+          "sha256": "165cb1502eefb22d136d5f2faf5b2ac0a8830e3bc1de78332c39797d371d85f9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L718",
+          "sha256": "0b3d0dcd91c342f86c4ef2213c37350bd3d82f593a677ac0973e639960790639",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L719",
+          "sha256": "df2a4ce3f3e195d9193447b87bc43bfa4e6d20b85ae9f04d05cf9999ef66fe81",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L720",
+          "sha256": "0ebdd41ce85635902c4dc3f6a1b78bfd733305df39b953f9e4e526af953d9eb9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L721",
+          "sha256": "62af5be4b26c1538fc0d8d8b432929cb3d4d7886e10adce437f3cd1341aaffe1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L722",
+          "sha256": "fcc5a41559d339e6ee32316e33b019574b6faa32d585825a7468739c3a208caf",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L723",
+          "sha256": "10d03f86481d3b11448b3bbd8f9956999256265a0b6149f144bb52a4465c5958",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L724",
+          "sha256": "3a382182455a3d408371a244a34077c29fa515850b49e1c490d4ac22b5094bd7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L725",
+          "sha256": "123f12bbe4e72ad93f7799a5fe2698ae386941c898e6c4a3eb88556449d9d1c8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L726",
+          "sha256": "12148f860acd0839a3468f0fc269ec55d158040db89d2ee74e1c35e11536845f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L727",
+          "sha256": "850739a852bde2392508175013ff220b0d3f3933d2799e1211c8a72f31db03be",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L728",
+          "sha256": "c25af1ba22ef32b20796221edbcdddffe04614918533eed205db4ec3e3674051",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L729",
+          "sha256": "a1bc435ddfe8e1e731ad8858ca033f54975df9be25baafef6ba5d2e39f76db72",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L730",
+          "sha256": "b4d88ace7889bb48fb06e74e834783acab1e688b6dba19e3edd7dba52aca1788",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L731",
+          "sha256": "e782563763016505680e58c55c979e6544d393101c13bbdb78cf2da996226fa4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L732",
+          "sha256": "f3ac7869f679fb2a2cb49e7c6bba53604bc615b22c5a0af8fe556cad40ce6854",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L733",
+          "sha256": "9a11e3f524fff624b9b39fd81f568dfe49164f5b5819ddf7c1424d37e239de0b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L734",
+          "sha256": "dea0f3f188b493750fdc61c3bf1974e5c48e17742b1d79f9c066a7a2cea420a0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L735",
+          "sha256": "f6f54dfdeff979353ded7c80e6fe6bfe2f632380296a7ae8c6a210223fc531a6",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L736",
+          "sha256": "f31b58ec6a350c2ee583ece2186aff68cdb79bc7140739572a6e2f2704c4b54e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L737",
+          "sha256": "ce3f085c65326cdc155bdcafda426465ff4bac9ca8eeaec57e5e78a8a40a1407",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L738",
+          "sha256": "2f01db6ccbdbbaaf0e7e36c6c40ca60d6f0bd9a9e17024b99daaead742c30d42",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L739",
+          "sha256": "431e49d04e8ccebd7ffad58a3588d99207f593e1b4900890d95cb2c1653f9ec4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L740",
+          "sha256": "58c32e80b73679b6d16fe517393399f19be5cecece3ff0d11ab63e065eaea0df",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L741",
+          "sha256": "818c994a3216d725bdd7a23d5a4567636f5b29195791b2ab9aa79d8d4f37223f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L742",
+          "sha256": "efd9c4fc66c63c5f6027b3127a4446e2c7f0aceb67b299f6a416293e4209f912",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L743",
+          "sha256": "34a4c178bc5d7291ec8a0e9cb79f953092baf71e05ae396e4e65358a86d70a18",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L744",
+          "sha256": "d640c604068278eccc7c0326cb51f9a7cf578b19a94bcbbf83cf45ec1f5745c3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L745",
+          "sha256": "38cd120a38cd694ecfeb09c41ed91e87809d4c285cd584e5be821300a1200372",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L746",
+          "sha256": "dd5aacd8baa383acac673cb5cc0945959512e6d2e677a7154fd37d191897c5ed",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L747",
+          "sha256": "03cae2bdc9c9deb3fa91772ffe2b0f84e0a087f3d0c5f479b1f73e06941fbcdb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L748",
+          "sha256": "9098d989a2f6f269aaa8197dde6df9fde0813e7092d4d32ab2b27a424dfb150e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L749",
+          "sha256": "e2d6a420643c82d0116fa828b1fde4ea5f3e931c0a2c073e77c0145986b6b483",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L750",
+          "sha256": "95a410c5e0051432cd647f7ecf1fefd6d71ee5742ce77ff47c3dfcc0cfde2826",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L751",
+          "sha256": "2dd1d4a1ea38be1e48d04d48030f7a62b2aa5b3de1e90a812a3588893083dd0c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L752",
+          "sha256": "51da62feb69ab7cb945746e6e33c515de37e1200fe83508e77b1bc53f0faac6a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L753",
+          "sha256": "37f526c9f6794cc0dedd248f638e2a999a7556d036a6e7838c703f3b32943182",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L754",
+          "sha256": "6dc58b6148939cb5c8081c61b6be8bb2cfc3676716d5163187ccf4d07a19ca53",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L755",
+          "sha256": "682ed30ecd3367b76b3ca7d677acc39f5b7b695455a8e0a4a0f07582f1464d15",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L756",
+          "sha256": "b6427c7e182bb781753e42c715777729a1feb3b30b530af0071a316b3244b3c7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L757",
+          "sha256": "1d7306e6a547ccf639ed6eac8f3d83c5711147b3a3e11640a8d4c8695d7c34f4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L758",
+          "sha256": "90b837f0fd249faa651a864a9c88cf8e34fd8f0a428289e2084c9dcd7d4bfb44",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L759",
+          "sha256": "0934113b9ac4669c972dba41774ac1bf5690e9f71985461494fcdb6782490d08",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L760",
+          "sha256": "f886f6e8c41fdf692ee23432de61e241a14c421c4bd8492c82971f05587d55b9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L761",
+          "sha256": "6dc0940f6416a41902820ca632c521d1ce07092f4e995732280976fba7779ea4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L762",
+          "sha256": "032c1c059e3e66f1d4334894837884d5e76e8265c0bf9a6949dd8da88b22afb7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L763",
+          "sha256": "898e79310e3da7a2505b8e786ca22cf7cf31c53ce40f9d1303343453fe7645b1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L764",
+          "sha256": "cee1f9e96182f553307688673599fa046b1b31a709ac77219d90bb74e0f25fb7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L765",
+          "sha256": "258f525d67c0c9ceefcbdb701c19ec98d5cca52f0f78fb2563406d229861bf79",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L766",
+          "sha256": "5e565cac48f9437ffabb3b76353fea07b137c234efd557589ec570bc8d1499b2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L767",
+          "sha256": "8bc4a38046b45bae76fef666b06aa2879e37102d1ab1dc0c61aaf6d896aff0be",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L768",
+          "sha256": "6f4817339c77797043c4c85e5a24ca98fc0216ff9bd46b1c4a068958c4c24ae8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L769",
+          "sha256": "1857139b5278be4ea8037441c7edc2a08e0a4af68fbdf53ff1ccc1b5d80adb01",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L770",
+          "sha256": "ce220773a6c6774733c51b185fc7f4a6e7d92224dd72f1d5e0772ef1a08c0a05",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L771",
+          "sha256": "25b0a5792470479b19218951159de4915b014865f31d9bd3d25ab829ddfffefb",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L772",
+          "sha256": "c963397d5cffcfe433980d69c8962def2661a7a39fa7695c5ba3ccbc77229b51",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L773",
+          "sha256": "b3c08ca9bf508ae2778c10bf9b2bdacaeaaff1e6f0e33dc10457b5fd335c586c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L774",
+          "sha256": "e7486d2be795bd9eab337ef07213416dde1c265d6de8972302f5906bba99d5f0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L775",
+          "sha256": "e9c287db6d4e6adfd390ac2bb5ef2e44f92a596e75a8eb8676fd8c8a60e0c744",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L776",
+          "sha256": "28982c0f9225ef439de04167982d96cd0ab3b2e4cfd147dbb365a4c28d846999",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L777",
+          "sha256": "8b402db5864f9d1ee50d94f8d49e7fea7f968edb21e44b6976f4dd8852fe02fd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L778",
+          "sha256": "5c04fafd3dc00c78e661bba02f95a06b949d27d417a11c94cf0e948672379389",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L779",
+          "sha256": "f42121709862edc6f70e962f64fd013da5b92d6ecadf307d1db198d3c727065a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L780",
+          "sha256": "a1c22730baab1a0a167c21908639d342ae8971c930c8273ffc111472201116a8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L781",
+          "sha256": "c5724c88ea4ae45d0a2fc1c41eb3586fe7bd86f30dabd324ae4ecf7e4a8c8f9f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L782",
+          "sha256": "fc23bcbc466f367d60da97d0d1a155c37d816d68e9d4f963f2308a253d968dec",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L783",
+          "sha256": "3a62649e7c55c1499e12d700226fcb3e5a6852a24ddc2d3ab557af3f337493f8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L784",
+          "sha256": "dd84548ba0ffd56a6a4e4227a25ef830fce6a085328cd09b51a3a5e6d0b5777d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L785",
+          "sha256": "34cbf47d66ed4b23702011a231e213f35be22a0f4a912a2252e42dd71426b813",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L786",
+          "sha256": "f39b6049febe225d6d3d48e53d1d2d5683f69d2a7258554c7186ddd21f05833d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L787",
+          "sha256": "b67df5f5eac3780133b1255c544c42850e9bf7e29b384854e7a441497027208b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L788",
+          "sha256": "5f298a14876d24132e0f097ae9d16d9ac11574e41c787c234e2e78bedba5fc06",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L789",
+          "sha256": "9ad445963f3f862f402d81855306ef3579e3a88ad54c8895921b7909318578b8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L790",
+          "sha256": "017bbd7619b138f287b081b5f54de31fd7a5c1a41154f5e85ee34e1cea32b1a9",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L791",
+          "sha256": "0a2dd5dfb36fc71c6e30d2e8280064e5383dec60b4afffa66b8792ce80014a2f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L792",
+          "sha256": "e3b7da55c122e8f9c2cf6f43d1c7f4e1cd8bb6562137c6e2b11976edbae97eb3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L793",
+          "sha256": "eca8f85d1ce0cf1f95b9596822d849ef8582ab10aa6426871548faf7cfa898c2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L794",
+          "sha256": "f9c8f0feede190bfcda5878d3dd7d23b06f5dbb95734fcc92b0e3387ca3c1735",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L795",
+          "sha256": "d9881d94bfa6df4778e13477f7752144f5b8a46447cf8c88215e2886ebad5807",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L796",
+          "sha256": "69ae7708cadb5ceae8aaa28300603c66b47068364e60335d79b1dba7810089c2",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L797",
+          "sha256": "e0c4634f541b51789325f00eed05ef7103bc89cf000814171bf708506aa0348b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L798",
+          "sha256": "9fe1506357bdcab29d61ec4990294dcde4026ae02a61d963f9818211abad3eb0",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L799",
+          "sha256": "ddf15ae63a6def425c27984103930eb7734266373312f4d9b5ff1d49331a1dff",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L800",
+          "sha256": "975b5cb4b51f17541ee4b443bcd06c9c12a18cf659f7be1ee0fcd774fccbc65c",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L801",
+          "sha256": "195adeab6e3708323bcd080568d6d2ffe0e4a94aec1113a80e4d61bb13cbbbce",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L802",
+          "sha256": "04b2381fc9da41720d67e121f950f869a47ac5bd0e059d54756ff243f57d9213",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L803",
+          "sha256": "2c458723c323c8093aa20eba220588dbb77e37f0053fad3aa43040a14281cbfd",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L804",
+          "sha256": "d5be77b1de3c21bb4c848d118cc50b600636b7ffd209da27d3388ec84e68c09d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L805",
+          "sha256": "74d36667afa334591c5db6ac399040ae8bec6f038436dc3f165f4be5d48b845d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L806",
+          "sha256": "00ad8be1713659536a9a7b5d6bf42a67d35ea6eed829d4412687fae0d76b02e7",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L807",
+          "sha256": "1298fc755c9bf87a1463b48a9441a0b254dcccb25065eabe005b863a25a47fc4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L808",
+          "sha256": "c7d4353238a5f38baa5b3564b9e5fac20ccce746e7a7ccd9db291ec8d8ae05ba",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L809",
+          "sha256": "f678de59b5389b360476ddd4fbef41f81bfc2b8b136ca379ab1906c369db2827",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L810",
+          "sha256": "f664de5f6672dda9410069568e66cf8d272f2ad52822d521ac53f610938195d3",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L811",
+          "sha256": "f9a92f64aa5169be02bd9683bd50d020f928927634d358104d066bd916b5c7cc",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L812",
+          "sha256": "f8c1404486174b969e2acd004a72547a500708a1abc09c77389cf3da32690d19",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L813",
+          "sha256": "fc24343097f46c548fc6bb12b05e8b5cd06adc0d3a4bd1dc5fe6c01702b4c7c5",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L814",
+          "sha256": "fde7423ccb7be0514cd5b404f6fdd42405ff8d9e2339856926b6ede35f932f6d",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L815",
+          "sha256": "3560d98cb8cc13d0065bbac40cd13630bc2d2388e2c355ac2f6871fedb7edc1b",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L817",
+          "sha256": "9cac340820f078c33b31487a75620d1bc7e9befb86fa0d709557a71e4005864f",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L818",
+          "sha256": "d75d56b9a1fd04e4e280da51355cfe5ae1953220a092f37e6ee3c6574db99ce8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L827",
+          "sha256": "28947dfe7d141bdd0b58f87c9b9deb80c9ad9dce33d08af3e367018ae78340a1",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L839",
+          "sha256": "21016ce518c0080de5ec42a318dae483e6917cddc4095d304b7de07cba379732",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L841",
+          "sha256": "dc100d81442ccb0967a2160d4d4a1eef8c5e19074a9d6470fe990e9b27262ad4",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L842",
+          "sha256": "15521ee6a5d3177dfbd6d440276816c7a22381d87a66450a31d06f4ffa146e98",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L843",
+          "sha256": "422ad44224118ed8eba0b589a607524507854114fb07cd6ee5c40d1927edd38a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L848",
+          "sha256": "e16310afd612dc87f9d0f15ab227448beefb2edf9cd789ec779f4e79991cfb27",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L849",
+          "sha256": "c65a1b7d685c576bd1419ff92e6b3d50accec2a071b90bd459fbc772b8ecef7a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L858",
+          "sha256": "24c79d37e61b728f1c2d150799d0156c74e0404f89bebc3db70cbfe00403e530",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L870",
+          "sha256": "acc6de274d2b3edbddaa6788c377457ad393303879309ff75bdb5d4dbd8cfd5a",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L871",
+          "sha256": "03d421ce67bdbba35a94fba740239a2b6e562b7e49661822f3bb89200eb9a90e",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L872",
+          "sha256": "b437da7fd9d758387118d5293a73a713cf3ce31e0f88436bb6849932e0994b68",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        },
+        {
+          "source_id": "10-K:L874",
+          "sha256": "3d8ee4949ca153e9eaa77450e3ca9ed231a3661db82f8de521c9b863164136b8",
+          "reasons": [
+            "budget-ranked additional source"
+          ]
+        }
+      ],
+      "omitted_source_ids": [
+        "10-K:L816",
+        "10-K:L819",
+        "10-K:L820",
+        "10-K:L821",
+        "10-K:L822",
+        "10-K:L823",
+        "10-K:L824",
+        "10-K:L825",
+        "10-K:L826",
+        "10-K:L828",
+        "10-K:L829",
+        "10-K:L830",
+        "10-K:L831",
+        "10-K:L832",
+        "10-K:L833",
+        "10-K:L834",
+        "10-K:L835",
+        "10-K:L836",
+        "10-K:L837",
+        "10-K:L838",
+        "10-K:L840",
+        "10-K:L844",
+        "10-K:L845",
+        "10-K:L846",
+        "10-K:L847",
+        "10-K:L850",
+        "10-K:L851",
+        "10-K:L852",
+        "10-K:L853",
+        "10-K:L854",
+        "10-K:L855",
+        "10-K:L856",
+        "10-K:L857",
+        "10-K:L859",
+        "10-K:L860",
+        "10-K:L861",
+        "10-K:L862",
+        "10-K:L863",
+        "10-K:L864",
+        "10-K:L865",
+        "10-K:L866",
+        "10-K:L867",
+        "10-K:L868",
+        "10-K:L869",
+        "10-K:L873",
+        "10-K:L875"
+      ]
+    }
+  },
+  "complete_filings_for_verifier": true
+}

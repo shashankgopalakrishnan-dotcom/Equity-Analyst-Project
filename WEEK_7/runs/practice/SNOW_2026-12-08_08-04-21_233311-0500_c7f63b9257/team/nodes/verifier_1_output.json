@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00002",
+        "status": "correct",
+        "reason": "Fiscal 2026 revenue $4.7 billion is stated in 10‑K line 158 for the fiscal year ended Jan 31 2026.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00003",
+        "status": "correct",
+        "reason": "Fiscal 2026 year‑over‑year revenue growth of 29 % is stated in the same 10‑K sentence for the fiscal year ended Jan 31 2026.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00006",
+        "status": "unsupported",
+        "reason": "The token “2025” is a narrative year label, not a fiscal‑period amount; period binding is unresolved, so the claim cannot be verified as a financial figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00007",
+        "status": "unsupported",
+        "reason": "The token “2024” is a narrative year label, not a fiscal‑period amount; period binding is unresolved.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00008",
+        "status": "correct",
+        "reason": "Revenue $4.7 billion for fiscal 2026 is confirmed in 10‑K line 158.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00009",
+        "status": "correct",
+        "reason": "Revenue $3.6 billion for fiscal 2025 is confirmed in 10‑K line 158.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00010",
+        "status": "correct",
+        "reason": "Revenue $2.8 billion for fiscal 2024 is confirmed in 10‑K line 158.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00011",
+        "status": "correct",
+        "reason": "Year‑over‑year growth of 29 % is stated for each of the three fiscal years in 10‑K line 158.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00014",
+        "status": "correct",
+        "reason": "Total customers 13,328 as of Jan 31 2026 is in 10‑K line 157.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00015",
+        "status": "correct",
+        "reason": "Customers 10,996 as of Jan 31 2025 is in 10‑K line 157.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00018",
+        "status": "correct",
+        "reason": "Customers contributed ≈ 43 % of revenue for fiscal year ended Jan 31 2026, stated in 10‑K line 157 (period resolved).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00023",
+        "status": "correct",
+        "reason": "Total customers 13,328 as of Jan 31 2026 repeats line 157; valid claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-ac81d989f48522eb"
+}

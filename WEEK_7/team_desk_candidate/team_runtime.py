@@ -22,7 +22,7 @@ from desk_verifier import NUMBER, arithmetic, dec, marker, numeric, source_label
 from period_binding import PeriodResolver,quote_token_span,token_amount
 from quote_matching import quote_matches
 
-from purdue_api import settings as provider_settings, client_for, check_client_origin, request_parameters, request_budget
+from purdue_api import settings as provider_settings, model_for_role, client_for, check_client_origin, request_parameters, request_budget
 from source_table_context import pack_source_tables, pack_dense_tables, unpack_source_tables
 
 ROLES = ROOT / 'roles'
@@ -57,6 +57,8 @@ class SingleCalls:
             client = client_for(key)
         check_client_origin(client)
         self.client, self.folder, self.model = client, Path(folder), model or provider_settings().model
+        self.role_models = {} if model else {role:model_for_role(role) for role in
+            ('Research Analyst','Financial Analyst','Investment Advisor','Strategy Manager','Verifier')}
         self._secret = key
         self.counts = {}
         self.outcomes = {}
@@ -69,7 +71,7 @@ class SingleCalls:
             return re.sub(r'\bsk-[A-Za-z0-9_-]+','[REDACTED]',value)
         return value
 
-    def diagnostic(self, exc, stage, response=None):
+    def diagnostic(self, exc, stage, response=None, model=None):
         body = getattr(exc,'body',None)
         detail = body.get('error',body) if isinstance(body,dict) else {}
         if isinstance(detail,str): detail={'message':detail}
@@ -85,7 +87,7 @@ class SingleCalls:
                   'request_id':getattr(exc,'request_id',None),
                   'response_id':getattr(response,'id',None),
                   'finish_reason':(response.choices[0].finish_reason if response is not None and getattr(response,'choices',None) else None),
-                  'provider':'Purdue GenAI Studio', 'model':self.model,
+                  'provider':'Purdue GenAI Studio', 'model':model or self.model,
                   'action':('Check Purdue account access or contact RCAC; no paid-provider fallback is allowed.'
                             if quota else 'Inspect the saved Purdue response and diagnostic; no automatic extra model call was made.')}
         if stage=='schema_validation':
@@ -104,22 +106,23 @@ class SingleCalls:
         if role != 'Verifier' and count > 2:
             raise RuntimeError('Role call bound exceeded: ' + role)
         self.counts[role] = count
+        model = self.role_models.get(role, self.model)
         basename = role.lower().replace(' ', '_')
         instructions = (ROLES / (basename + '.md')).read_text(encoding='utf-8')
         name = f'{basename}_{count}'
         audit(self.folder, name + '_input', {'instructions_file':'roles/'+basename+'.md',
               'instructions':instructions,'packet':packet, 'schema':schema,
-              'provider':'Purdue GenAI Studio','model':self.model,'backend':provider_settings().backend})
+              'provider':'Purdue GenAI Studio','model':model,'backend':provider_settings().backend})
         response,stage = None,'context_budget'
         try:
-            body=request_parameters(self.model,instructions,packet,schema,role=role)
+            body=request_parameters(model,instructions,packet,schema,role=role)
             budget=request_budget(body)
             if role == RESEARCH and not budget['fits']:
                 packed = pack_source_tables(packet)
                 if json.dumps(unpack_source_tables(packed),sort_keys=True,ensure_ascii=False) != json.dumps(packet,sort_keys=True,ensure_ascii=False):
                     raise ValueError('Source table packing did not preserve the original packet.')
                 original_tokens = budget['estimated_input_tokens']
-                body = request_parameters(self.model,instructions,packed,schema,role=role)
+                body = request_parameters(model,instructions,packed,schema,role=role)
                 budget = request_budget(body)
                 budget['source_table_encoding'] = 'source_record_table_v1'
                 budget['original_input_tokens'] = original_tokens
@@ -128,7 +131,7 @@ class SingleCalls:
                     packed = pack_dense_tables(packet)
                     if json.dumps(unpack_source_tables(packed),sort_keys=True,ensure_ascii=False) != json.dumps(packet,sort_keys=True,ensure_ascii=False):
                         raise ValueError('Dense source table packing did not preserve the original packet.')
-                    body = request_parameters(self.model,instructions,packed,schema,role=role)
+                    body = request_parameters(model,instructions,packed,schema,role=role)
                     budget = request_budget(body)
                     budget['source_table_encoding'] = 'source_record_table_v2'
                     budget['original_input_tokens'] = original_tokens
@@ -163,7 +166,7 @@ class SingleCalls:
             self.outcomes.setdefault(role,[]).append({'status':'parsed','response_id':response.id})
             return result
         except Exception as exc:
-            diagnostic = self.diagnostic(exc,stage,response)
+            diagnostic = self.diagnostic(exc,stage,response,model=model)
             if getattr(exc,'body',None) is not None:
                 audit(self.folder,name+'_http_error_response',self.redact({
                     'http_status':getattr(exc,'status_code',None),'body':getattr(exc,'body')}))

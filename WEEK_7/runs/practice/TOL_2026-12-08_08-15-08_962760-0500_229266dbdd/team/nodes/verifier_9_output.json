@@ -1,0 +1,63 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00129",
+        "status": "correct",
+        "reason": "The earnings release line L259 shows \"Owned | | | | 30,465\", matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00130",
+        "status": "correct",
+        "reason": "The earnings release line L260 shows \"Optioned | | | | 43,440\", matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00131",
+        "status": "unsupported",
+        "reason": "The source quote contains two numbers (73,905 and 76,102) with unresolved period binding, so the claim cannot be verified for a specific period, unit, or definition.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00132",
+        "status": "correct",
+        "reason": "The recommendation text (R001) includes the phrase \"above $1 million\", matching the claimed $1 million figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00133",
+        "status": "correct",
+        "reason": "10‑K line L151 reads \"$1,000,000 to 2,000,000 | | 27% of homes delivered in fiscal 2025\", confirming the $1,000,000 value.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00134",
+        "status": "correct",
+        "reason": "10‑K line L151 also provides the upper bound $2,000,000, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00135",
+        "status": "correct",
+        "reason": "10‑K line L151 states \"27% of homes delivered in fiscal 2025\", confirming the 27% figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00137",
+        "status": "correct",
+        "reason": "Operating income (US‑GAAP) = 1,720,614,000 USD and Revenue = 10,966,723,000 USD for FY 2025 (11‑Nov‑2024 to 31‑Oct‑2025) give 1,720,614,000 / 10,966,723,000 * 100 = 15.689409%, matching the reported ratio.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-87775806191a1e8e"
+}

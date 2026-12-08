@@ -1,0 +1,40 @@
+{
+  "0000794170-25-000112": {
+    "accession": "0000794170-25-000112",
+    "form": "10-K",
+    "cik": "794170",
+    "parts": [
+      "team",
+      "saved XBRL facts"
+    ],
+    "documents": [
+      "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/0000794170-25-000112-index.html",
+      "https://www.sec.gov/Archives/edgar/data/794170/000079417025000112/tol-20251031.htm"
+    ]
+  },
+  "0000794170-26-000102": {
+    "accession": "0000794170-26-000102",
+    "form": "10-Q",
+    "cik": "794170",
+    "parts": [
+      "team"
+    ],
+    "documents": [
+      "https://www.sec.gov/Archives/edgar/data/794170/000079417026000102/0000794170-26-000102-index.html",
+      "https://www.sec.gov/Archives/edgar/data/794170/000079417026000102/tol-20260731.htm"
+    ]
+  },
+  "0000794170-26-000118": {
+    "accession": "0000794170-26-000118",
+    "form": "8-K",
+    "cik": "794170",
+    "parts": [
+      "team"
+    ],
+    "documents": [
+      "https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/tol-20261207.htm",
+      "https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/0000794170-26-000118-index.html",
+      "https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/tol-10312026x8kexh991.htm"
+    ]
+  }
+}

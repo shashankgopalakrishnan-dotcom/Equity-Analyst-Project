@@ -1,0 +1,61 @@
+{
+  "batch": 22,
+  "number_ids": [
+    "N00081",
+    "N00083",
+    "N00084",
+    "N00085",
+    "N00086",
+    "N00087"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "id": "N00081",
+        "status": "correct",
+        "reason": "The source line earnings_release_99_1:L19 states \"Launched over 480 product capabilities to general availability in the first three quarters of fiscal 2027\" matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00083",
+        "status": "correct",
+        "reason": "The same source line includes \"up 32% year‑over‑year\" matching the percentage claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00084",
+        "status": "correct",
+        "reason": "The ratio expression uses the US‑GAAP revenue tags for FY2026 (4,683,946,000) and FY2025 (3,626,396,000); the computed value 29.162563% matches the saved value and the definition \"Annual revenue growth: current divided by prior revenue, minus one, in percent\".",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00085",
+        "status": "correct",
+        "reason": "US‑GAAP tag us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax for period 2025‑02‑01 to 2026‑01‑31 reports 4,683,946,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00086",
+        "status": "correct",
+        "reason": "US‑GAAP tag for period 2024‑02‑01 to 2025‑01‑31 reports 3,626,396,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00087",
+        "status": "correct",
+        "reason": "US‑GAAP tag us-gaap:OperatingIncomeLoss for period 2025‑02‑01 to 2026‑01‑31 reports -1,435,165,000 USD, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

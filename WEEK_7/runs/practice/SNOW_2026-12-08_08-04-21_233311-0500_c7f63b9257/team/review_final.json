@@ -1,0 +1,42 @@
+{
+  "Overview": [
+    "A quote is absent from the assigned source line or source record: 10-K:L157",
+    "Claim 3: $4.7: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 29%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 2024,: Period cannot be independently established: No unique original occurrence establishes a prose period. / $3.6: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / $2.8: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 4: 13,328: Period cannot be independently established: Applicable prose names multiple dates without a value mapping. / 10,996: Period cannot be independently established: Applicable prose names multiple dates without a value mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Code validation: Quote missing from source 10-K:L157 for the customer‑count claim.",
+    "Code validation: Period cannot be independently established for revenue figures ($4.7 bn, $3.6 bn, $2.8 bn) and the 29% YoY growth statement; fiscal‑year mapping is absent.",
+    "Code validation: Period cannot be independently established for the FY2026 customer‑count figures (13,328 and 10,996) because the prose references multiple dates without a single period mapping.",
+    "Insight present and meets the grounding requirement; no issue.",
+    "owner\": \"Research Analyst",
+    "repair_instructions\": "
+  ],
+  "Market Positioning and Growth Outlook": [
+    "Claim 3: $1.74: Period cannot be independently established: Applicable prose does not establish one explicit period. / 43%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 129%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 906: Period cannot be independently established: Applicable prose does not establish one explicit period. / 12: Period cannot be independently established: Applicable prose does not establish one explicit period. / $1: Period cannot be independently established: Applicable prose does not establish one explicit period. / 32%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 841: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 2000: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 4: $3: Period cannot be independently established: Applicable prose does not establish one explicit period. / $8.6: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Code validation: Period cannot be independently established for Q3 FY2027 revenue $1.74 bn, 43% YoY growth, net revenue retention 129%, customer counts (906, 841) and related percentages.",
+    "Code validation: Quote missing for the partnership figures ($3 bn and $8.6 bn) and period cannot be independently established for those amounts.",
+    "Owner: Research Analyst",
+    "Repair: Provide explicit source lines that include fiscal‑year or quarter identifiers for each numeric claim, or remove the unsupported statements."
+  ],
+  "Valuation Insights": [
+    "Quarter evidence unavailable; no annual substitution: quarter:subject:revenue:current, quarter:subject:revenue:prior, quarter:subject:diluted_eps:current, ratio:subject:quarter_revenue_growth_pct",
+    "Include a cited Insight: claim that explains a business implication.",
+    "Claim 2: 8,500: Period cannot be independently established: Applicable prose does not establish one explicit period. / 1: Number has no filing line, XBRL tag/period, or saved-input source. / 2,700: Period cannot be independently established: Applicable prose does not establish one explicit period. / 480: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 32%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quarter‑level revenue, diluted EPS, and quarter revenue growth data are missing; code flags unavailable quarter evidence.",
+    "Missing Insight claim that ties AI‑momentum and product expansion to a concrete valuation implication.",
+    "Period cannot be independently established for several numbers in Claim 2 (8,500 accounts, 2,700 accounts, 480 product capabilities, 32%).",
+    "Owner: Financial Analyst",
+    "Repair: Add quarter‑level facts from the filing or omit the quarterly statements; insert a grounded Insight sentence explaining how the AI‑driven usage expansion affects valuation (e.g., future cash‑flow growth); ensure each numeric claim is supported by a source with a clear period mapping."
+  ],
+  "Future Developments and Strategic Recommendations": [
+    "A quote is absent from the assigned source line or source record: 10-K:L152",
+    "A quote is absent from the assigned source line or source record: 10-K:L190",
+    "Claim 2: 45%: Period cannot be independently established: Applicable prose does not establish one explicit period. / $1.68: Period cannot be independently established: Applicable prose does not establish one explicit period. / 29%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 8,500: Period cannot be independently established: Applicable prose does not establish one explicit period. / 1: Number has no filing line, XBRL tag/period, or saved-input source. / 2,700: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 3: 45%: Period cannot be independently established: Applicable prose does not establish one explicit period. / $1.68: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Quote missing for source lines 10-K:L152 (product launches) and 10-K:L190 (strategic recommendation).",
+    "Period cannot be independently established for Claim 2 numbers (45% growth, $1.68 bn product revenue, 29% YoY, 8,500 accounts, etc.) and Claim 3 numbers (45% YoY, $1.68 bn).",
+    "Owner: Research Analyst",
+    "Repair: Cite exact filing lines that contain the percentages and monetary amounts with fiscal‑year identifiers, or remove unsupported claims."
+  ],
+  "Investment Recommendation": []
+}

@@ -1,0 +1,49 @@
+{
+  "output": {
+    "checks": [
+      {
+        "ratio_replacement": null,
+        "id": "N00069",
+        "status": "correct",
+        "reason": "The calculation (4683946000 / 3626396000 - 1) * 100 = 29.162563 matches the values from the FY2026 revenue tag (4,683,946,000) and FY2025 revenue tag (3,626,396,000) in the filing 0001640147-26-000008; definition is “Annual revenue growth”.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00070",
+        "status": "correct",
+        "reason": "Operating income loss of –1,435,165,000 USD is taken from tag us-gaap:OperatingIncomeLoss for FY2026 (period 2025‑02‑01 to 2026‑01‑31) in filing 0001640147-26-000008; definition matches operating_income.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00071",
+        "status": "correct",
+        "reason": "Operating margin calculated as –1,435,165,000 / 4,683,946,000 * 100 = –30.640084 matches the supplied ratio; inputs are the same operating‑income and revenue tags used for N00070 and N00069, definition “GAAP operating income divided by total revenue”.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00072",
+        "status": "correct",
+        "reason": "Net loss of –1,331,616,000 USD is sourced from us-gaap:NetIncomeLoss for FY2026 (2025‑02‑01 to 2026‑01‑31) in filing 0001640147-26-000008; definition matches net_income.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00073",
+        "status": "correct",
+        "reason": "Return on average equity computed as –1,331,616,000 / ((1,924,102,000 + 2,999,929,000) / 2) * 100 = –54.086418 matches the ratio; equity values are from us-gaap:StockholdersEquity for FY2026 (end 2026‑01‑31) and FY2025 (end 2025‑01‑31) in filing 0001640147-26-000008; definition is “Annual net income divided by average beginning/end stockholders equity”.",
+        "replacement": null
+      },
+      {
+        "ratio_replacement": null,
+        "id": "N00074",
+        "status": "correct",
+        "reason": "Operating cash flow of 1,221,942,000 USD is taken from us-gaap:NetCashProvidedByUsedInOperatingActivities for FY2026 (2025‑02‑01 to 2026‑01‑31) in filing 0001640147-26-000008; definition matches operating_cash_flow.",
+        "replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-8e2d1c7f0fb8c0aa"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "chatcmpl-97fea2698c3f257a",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"thesis\": \"Toll Brothers faces a slowdown in buyer demand, a decline in net signed contract value, and margin pressure, while still delivering modest revenue growth and solid cash generation.\",\n  \"recommendation\": \"Hold\",\n  \"deciding_metric_id\": \"ratio:subject:revenue_growth_pct\",\n  \"rationale\": \"Insight: The modest revenue growth rate is the primary driver of the recommendation. It reflects the company’s ability to expand sales amid weaker demand and reduced contract signings, supporting a neutral stance. However, this metric does not capture the full impact of margin compression, spec‑home mix changes, or the potential effects of the multifamily exit, all of which introduce uncertainty to future performance.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null,
+        "reasoning_content": "We need to output JSON with Investment Recommendation, choose Buy/Hold/Sell, thesis, rationale, and specify the deciding metric (one from approved metrics). Must use only evidence. The deciding metric must be one of Financial Analyst's approved metrics. Which metric to pick? Need to connect to warehouse retailer? This is a homebuilder, not warehouse retailer. For other sectors, use analysts' relevant filing-based driver. The research analyst highlighted slowdown in demand, decline in net signed contract value (2% decline) and margin declines. Financial analyst provides revenue growth (1.1% annual) and operating margin (15.69%), free cash flow, etc.\n\nDeciding metric: perhaps revenue growth percentage (ratio:subject:revenue_growth_pct) shows modest growth. Could be used. Or operating margin decline? But we need a metric that determines recommendation. Choose revenue growth pct. It is positive but small. Need to explain why it matters and limitations; cannot calculate numbers, just mention metric.\n\nThesis: Demand slowdown, decline in net contracts, margin pressure, modest revenue growth, but still positive cash flow. Recommendation maybe Hold due to mixed signals.\n\nWe must not include numeric literals in thesis or rationale; the renderer will insert exact number. So we must refer to the metric without numbers: e.g., \"the modest revenue growth rate\" etc.\n\nNeed JSON with fields probably: \"investment_recommendation\": {\"recommendation\":\"Hold\",\"thesis\":\"...\",\"rationale\":\"Insight: ...\"} and \"deciding_metric_id\":\"ratio:subject:revenue_growth_pct\". Also maybe include \"limitations\". Follow expected_output: parts [\"Investment Recommendation\"].\n\nSo output JSON with that part.\n\nMake sure no extra text.",
+        "provider_specific_fields": {
+          "refusal": null,
+          "reasoning": "We need to output JSON with Investment Recommendation, choose Buy/Hold/Sell, thesis, rationale, and specify the deciding metric (one from approved metrics). Must use only evidence. The deciding metric must be one of Financial Analyst's approved metrics. Which metric to pick? Need to connect to warehouse retailer? This is a homebuilder, not warehouse retailer. For other sectors, use analysts' relevant filing-based driver. The research analyst highlighted slowdown in demand, decline in net signed contract value (2% decline) and margin declines. Financial analyst provides revenue growth (1.1% annual) and operating margin (15.69%), free cash flow, etc.\n\nDeciding metric: perhaps revenue growth percentage (ratio:subject:revenue_growth_pct) shows modest growth. Could be used. Or operating margin decline? But we need a metric that determines recommendation. Choose revenue growth pct. It is positive but small. Need to explain why it matters and limitations; cannot calculate numbers, just mention metric.\n\nThesis: Demand slowdown, decline in net contracts, margin pressure, modest revenue growth, but still positive cash flow. Recommendation maybe Hold due to mixed signals.\n\nWe must not include numeric literals in thesis or rationale; the renderer will insert exact number. So we must refer to the metric without numbers: e.g., \"the modest revenue growth rate\" etc.\n\nNeed JSON with fields probably: \"investment_recommendation\": {\"recommendation\":\"Hold\",\"thesis\":\"...\",\"rationale\":\"Insight: ...\"} and \"deciding_metric_id\":\"ratio:subject:revenue_growth_pct\". Also maybe include \"limitations\". Follow expected_output: parts [\"Investment Recommendation\"].\n\nSo output JSON with that part.\n\nMake sure no extra text."
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "stop_reason": null,
+        "routed_experts": null
+      }
+    }
+  ],
+  "created": 1796735861,
+  "model": "gpt-oss:120b",
+  "object": "chat.completion",
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.30.0-d47cbb96",
+  "usage": {
+    "completion_tokens": 510,
+    "prompt_tokens": 10851,
+    "total_tokens": 11361,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": null
+  }
+}

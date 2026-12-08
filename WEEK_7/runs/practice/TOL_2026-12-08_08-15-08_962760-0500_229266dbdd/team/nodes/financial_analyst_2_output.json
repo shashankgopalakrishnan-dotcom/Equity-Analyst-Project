@@ -1,0 +1,90 @@
+{
+  "output": {
+    "parts": [
+      {
+        "title": "Valuation Insights",
+        "claims": [
+          {
+            "text": "Revenue increased year over year in the latest quarter while GAAP diluted earnings per share fell.",
+            "evidence": [
+              {
+                "source_id": "quarter:subject:revenue:current",
+                "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |"
+              },
+              {
+                "source_id": "quarter:subject:revenue:prior",
+                "quote": "| 3,633,862 | | | | 3,423,398 | | | | 10,969,500 | | | | 10,966,723 | |"
+              },
+              {
+                "source_id": "quarter:subject:diluted_eps:current",
+                "quote": "Diluted earnings | $ | 4.11 | | | | $ | 4.58 | | | | $ | 11.94 | | | | $ | 13.49 | |"
+              },
+              {
+                "source_id": "ratio:subject:quarter_revenue_growth_pct",
+                "quote": "Comparable prior-year quarter revenue growth: (3633862 / 3423398 - 1) * 100 = 6.14781"
+              }
+            ],
+            "calculation_ids": [
+              "ratio:subject:quarter_revenue_growth_pct"
+            ]
+          },
+          {
+            "text": "A reduction in home‑sales gross margin weakened operating performance, reflected in a lower operating‑income share of revenue.",
+            "evidence": [
+              {
+                "source_id": "earnings_release_99_1:L61",
+                "quote": "Home Sales Gross Margin | 23.0% | | 25.5%"
+              },
+              {
+                "source_id": "earnings_release_99_1:L65",
+                "quote": "Income from Operations | $463.7 million, or 12.8% of total revenues | | $564.1 million, or 16.5% of total revenues"
+              }
+            ],
+            "calculation_ids": []
+          },
+          {
+            "text": "All required financial metrics have been captured.",
+            "evidence": [
+              {
+                "source_id": "identity:subject",
+                "quote": "Subject: Toll Brothers, Inc.; ticker=TOL"
+              }
+            ],
+            "calculation_ids": []
+          }
+        ]
+      }
+    ],
+    "metric_ids": [
+      "quarter:subject:revenue:current",
+      "quarter:subject:revenue:prior",
+      "quarter:subject:diluted_eps:current",
+      "ratio:subject:quarter_revenue_growth_pct",
+      "fact:subject:revenue:current",
+      "fact:subject:revenue:prior",
+      "fact:subject:operating_income:current",
+      "fact:subject:operating_income:prior",
+      "fact:subject:net_income:current",
+      "fact:subject:net_income:prior",
+      "fact:subject:diluted_eps:current",
+      "fact:subject:diluted_eps:prior",
+      "fact:subject:equity:current",
+      "fact:subject:equity:prior",
+      "fact:subject:long_term_debt:current",
+      "fact:subject:long_term_debt:prior",
+      "fact:subject:current_debt:current",
+      "fact:subject:current_debt:prior",
+      "fact:subject:operating_cash_flow:current",
+      "fact:subject:operating_cash_flow:prior",
+      "fact:subject:capex:current",
+      "fact:subject:capex:prior",
+      "ratio:subject:revenue_growth_pct",
+      "ratio:subject:operating_margin_pct",
+      "ratio:subject:return_on_average_equity_pct",
+      "ratio:subject:debt_to_equity",
+      "ratio:subject:free_cash_flow_USD",
+      "ratio:subject:price_to_earnings"
+    ]
+  },
+  "response_id": "chatcmpl-a3d17523b8fa0703"
+}

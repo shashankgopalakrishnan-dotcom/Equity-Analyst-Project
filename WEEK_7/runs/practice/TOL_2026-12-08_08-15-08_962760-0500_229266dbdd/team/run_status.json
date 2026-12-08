@@ -1,0 +1,96 @@
+{
+  "status": "needs_review",
+  "analyst_claims_by_section": {
+    "Overview": 5,
+    "Market Positioning and Growth Outlook": 7,
+    "Valuation Insights": 3,
+    "Future Developments and Strategic Recommendations": 5
+  },
+  "number_count": 92,
+  "semantic_completed": true,
+  "semantic_batch_count": 9,
+  "unresolved_numbers": 47,
+  "errors": [],
+  "model_calls": {
+    "Research Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9ecde02c48bed7b8"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-908208f2234117f2"
+      }
+    ],
+    "Financial Analyst": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b64cd530e5750190"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a3d17523b8fa0703"
+      }
+    ],
+    "Investment Advisor": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-97fea2698c3f257a"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a796dd4bd4892d58"
+      }
+    ],
+    "Strategy Manager": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-bea3f2125619a2bb"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b038fd96be59b5fc"
+      }
+    ],
+    "Verifier": [
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-b187fc07ff7ec49d"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9207a6175d4335c6"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-81867058a54fdcc7"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-8ddc5f164981938d"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-9298a1627b95aa7f"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a2290f9026baced3"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-947af59d1844a6bf"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-a04746c61a494588"
+      },
+      {
+        "status": "parsed",
+        "response_id": "chatcmpl-87775806191a1e8e"
+      }
+    ]
+  },
+  "report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_7/publish-checkpoint4/WEEK_7/runs/practice/TOL_2026-12-08_08-15-08_962760-0500_229266dbdd/team/report.md",
+  "verified_report": "/Users/shashankgopalakrishnan/Documents/Courses/Mastering AI for finance/WEEK_7/publish-checkpoint4/WEEK_7/runs/practice/TOL_2026-12-08_08-15-08_962760-0500_229266dbdd/team/verified_report.md"
+}

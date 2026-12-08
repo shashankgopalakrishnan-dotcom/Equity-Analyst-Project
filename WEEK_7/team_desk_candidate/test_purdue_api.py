@@ -13,7 +13,8 @@ import httpx
 from openai import OpenAI
 
 from purdue_api import (BASE_URL,CHAT_COMPLETIONS_ENDPOINT,MODELS_ENDPOINT,
-                        account_models,check_client_origin,request_parameters,settings)
+                        account_models,check_client_origin,model_for_role,
+                        request_parameters,settings)
 from research_roles import RESEARCH,PARTS,analyst_schema
 from team_runtime import SingleCalls
 
@@ -54,6 +55,24 @@ class PurdueTests(unittest.TestCase):
             ollama=request_parameters('qwen3:32b','instructions',packet,schema)
         self.assertEqual(ollama['extra_body'],{'format':schema})
         self.assertNotIn('response_format',ollama)
+
+    def test_role_models_and_research_output_budget(self):
+        config={'base_url':BASE_URL,'chat_completions_endpoint':CHAT_COMPLETIONS_ENDPOINT,
+                'models_endpoint':MODELS_ENDPOINT,'fallback_provider':None,
+                'model':'gpt-oss:120b','backend':'vllm','max_tokens':8192,
+                'context_window':65536,'context_margin':2048,
+                'role_models':{'Research Analyst':'qwen2.5:72b',
+                               'Financial Analyst':'gemma4:26b-a4b'}}
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'config.json';path.write_text(json.dumps(config))
+            with patch('purdue_api.CONFIG_PATH',path):
+                self.assertEqual(model_for_role('Research Analyst'),'qwen2.5:72b')
+                self.assertEqual(model_for_role('Financial Analyst'),'gemma4:26b-a4b')
+                self.assertEqual(model_for_role('Strategy Manager'),'gpt-oss:120b')
+                body=request_parameters('qwen2.5:72b','instructions',
+                    {'task':'test','context':{},'expected_output':{}},
+                    analyst_schema([PARTS[0]]),role=RESEARCH)
+                self.assertEqual(body['max_tokens'],6144)
 
     def test_configuration_cannot_redirect_to_another_provider(self):
         config={'base_url':'https://example.invalid','chat_completions_endpoint':CHAT_COMPLETIONS_ENDPOINT,

@@ -1,0 +1,49 @@
+{
+  "output": {
+    "checks": [
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00113",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00114",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00115",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00116",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00117",
+        "status": "correct"
+      },
+      {
+        "reason": "correct",
+        "replacement": null,
+        "ratio_replacement": null,
+        "id": "N00118",
+        "status": "correct"
+      }
+    ]
+  },
+  "response_id": "chatcmpl-947af59d1844a6bf"
+}

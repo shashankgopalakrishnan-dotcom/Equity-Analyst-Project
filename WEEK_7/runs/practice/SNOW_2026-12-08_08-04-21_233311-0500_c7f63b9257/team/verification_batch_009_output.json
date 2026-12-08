@@ -1,0 +1,44 @@
+{
+  "batch": 9,
+  "number_ids": [
+    "N00100",
+    "N00101",
+    "N00102"
+  ],
+  "completed": false,
+  "error": "Semantic response omitted, duplicated or added claim IDs.",
+  "split_into_smaller_batches": true,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "id": "N00100",
+        "status": "correct",
+        "reason": "Operating income (-1,435,165,000 USD) and revenue (4,683,946,000 USD) are both for FY 2026 (period 2025‑02‑01 to 2026‑01‑31) as shown in the filing facts. The computed percent (-30.640084 %) matches the displayed value and the definition (GAAP operating income divided by total revenue, percent).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00101",
+        "status": "correct",
+        "reason": "Net income loss (-1,331,616,000 USD) and stockholders' equity values (ending 2026‑01‑31: 1,924,102,000 USD; ending 2025‑01‑31: 2,999,929,000 USD) are taken from the same filing period. The average equity ((1,924,102,000 + 2,999,929,000)/2 = 2,462,015,500 USD) yields a return on average equity of –54.086418 %, matching the claim and the definition (annual net income divided by average beginning/end equity, percent).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00102",
+        "status": "correct",
+        "reason": "Operating cash flow (1,221,942,000 USD) and capital expenditures (101,628,000 USD) are both for FY 2026 (2025‑02‑01 to 2026‑01‑31) as per the facts. Their difference equals 1,120,314,000 USD, which matches the reported free‑cash‑flow value (1,120,314,000 USD) and the provided definition (operating cash flow minus PP&E purchases).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "skip",
+        "status": "unsupported",
+        "reason": "The Investment Advisor thesis is omitted per instruction; only the numeric claims above are audited.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

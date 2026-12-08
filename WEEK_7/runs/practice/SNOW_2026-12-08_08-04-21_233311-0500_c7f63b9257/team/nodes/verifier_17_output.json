@@ -1,0 +1,14 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00100",
+        "status": "correct",
+        "reason": "The operating margin ratio uses operating income of -$1,435,165,000 and revenue of $4,683,946,000 for FY ending Jan 31 2026, matching the tagged sources (us-gaap:OperatingIncomeLoss and us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax). The computed percentage (-30.640084%) aligns with the reported value.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-8c4e31fd0db86ae0"
+}

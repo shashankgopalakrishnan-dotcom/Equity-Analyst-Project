@@ -1,0 +1,56 @@
+{
+  "Overview": [
+    "Claim 4: 98%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 5: 54: Explicit claim period disagrees with the original value column/text. / 49%: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Code validation error: Claim 4 – delivery‑percentage (98 %) lacks an explicit source period; prose does not map to a fiscal‑end date.",
+    "Code validation error: Claim 5 – spec‑home share (54 %) period cannot be independently established; the quoted source does not specify the fiscal year for the 54 % figure.",
+    "Missing quantitative Insight linking the slowdown to a concrete financial consequence (e.g., impact on backlog or revenue).",
+    "Owner: Research Analyst – Repair instruction: Provide a precise citation that includes the fiscal‑year end for the 98 % delivery expectation and for the 54 % spec‑home proportion, or omit the unsupported claims. Add an Insight that quantifies how the demand slowdown could affect future revenue or cash flow."
+  ],
+  "Market Positioning and Growth Outlook": [
+    "A quote is absent from the assigned source line or source record: 10-K:L215",
+    "A quote is absent from the assigned source line or source record: 10-K:L520",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L45",
+    "Claim 2: $9.85: Explicit claim period disagrees with the original value column/text. / 9,943: Explicit claim period disagrees with the original value column/text. / 2: Number has no filing line, XBRL tag/period, or saved-input source. / $10.07: Period cannot be independently established: Applicable prose does not establish one explicit period. / 10,231: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 3: 25.5: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 23.0: Period cannot be independently established: Applicable prose does not establish one explicit period. / 23.0%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 25.5%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 4: 27.1: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. / 25.3: Period cannot be independently established: Applicable prose does not establish one explicit period. / 25.3%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 27.1%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 5: 9.5: Period cannot be independently established: Period heading does not match the number of data columns. / 8.4: Period cannot be independently established: Applicable prose does not establish one explicit period. / 8.4%: Period cannot be independently established: Applicable prose does not establish one explicit period. / 8.3%: Period cannot be independently established: Explicit prose year lacks a fiscal-end mapping. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 6: 525: Period cannot be independently established: Applicable prose does not establish one explicit period. / 535: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Code validation errors: missing quotes for sources 10‑K:L215, 10‑K:L520, earnings_release_99_1:L45.",
+    "Code validation errors: Claim 2 (net signed contract value) period mismatches and lacks explicit filing line for dollar and unit numbers.",
+    "Code validation errors: Claims 3 and 4 (home‑sales gross margin and adjusted margin) have undefined fiscal periods; year columns lack explicit end‑date mapping.",
+    "Code validation errors: Claim 5 (SG&A expense) period cannot be independently established; column headings do not match data.",
+    "Code validation errors: Claim 6 (community count projection) period cannot be independently established; projection ranges lack source period.",
+    "Missing Insight that connects market positioning advantages to a measurable outcome (e.g., expected margin stability or market‑share gain).",
+    "Owner: Research Analyst – Repair instruction: Add the exact quotation text for each cited source, ensuring the line includes the fiscal period. Align all numeric claims with a clearly defined period (e.g., FY 2025 ended 2025‑10‑31). Provide an Insight that ties the size/financial‑stability advantage to a projected financial metric."
+  ],
+  "Valuation Insights": [
+    "Include a cited Insight: claim that explains a business implication.",
+    "Claim 2: 23.0%: Period cannot be independently established: Year column has no unambiguous explicit fiscal-end mapping. / 25.5%: Period cannot be independently established: Year column has no unambiguous explicit fiscal-end mapping. / $463.7: Period cannot be independently established: Applicable prose does not establish one explicit period. / 12.8%: Period cannot be independently established: Applicable prose does not establish one explicit period. / $564.1: Period cannot be independently established: Applicable prose does not establish one explicit period. / 16.5%: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Code validation error: Missing cited Insight that explains the business implication of the revenue‑growth and margin changes.",
+    "Code validation errors for Claim 2 – home‑sales gross margin and operating‑income share of revenue lack explicit fiscal‑end dates; year columns are ambiguous.",
+    "All period references for the margin figures are not independently verifiable from the cited earnings‑release lines.",
+    "Owner: Financial Analyst – Repair instruction: Insert an Insight statement that links the revenue growth or margin compression to a future valuation impact (e.g., price‑to‑earnings trajectory). Supply explicit period information for the margin and operating‑income percentages (e.g., FY 2026 Q4 ended 2026‑10‑31)."
+  ],
+  "Future Developments and Strategic Recommendations": [
+    "A quote is absent from the assigned source line or source record: 10-K:L85",
+    "A quote is absent from the assigned source line or source record: 10-K:L170",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L259",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L260",
+    "A quote is absent from the assigned source line or source record: earnings_release_99_1:L261",
+    "A quote is absent from the assigned source line or source record: 10-K:L151",
+    "A quote is absent from the assigned source line or source record: 10-K:L540",
+    "Claim 2: 8,800: Period cannot be independently established: Applicable prose does not establish one explicit period. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 3: 30,465: Period cannot be independently established: Period heading does not match the number of data columns. / 43,440: Period cannot be independently established: Period heading does not match the number of data columns. / 73,905: Period cannot be independently established: Period heading does not match the number of data columns. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Claim 5: $1: Number has no filing line, XBRL tag/period, or saved-input source. Use an exact source and period, or omit the unsupported sentence during repair.",
+    "Code validation errors: missing quotes for sources 10‑K:L85, 10‑K:L170, earnings_release_99_1:L259‑L261, 10‑K:L151, 10‑K:L540.",
+    "Code validation error: Claim 2 (8,800 additional home sites) period cannot be independently established.",
+    "Code validation error: Claim 3 (lot counts) period and column headings do not match the data presented.",
+    "Code validation error: Claim 5 ($1 million price range) lacks any filing line or source.",
+    "Insight requirement not met – the strategic recommendation lacks a quantified driver‑effect relationship (e.g., expected margin uplift from focusing on $1M+ homes).",
+    "Owner: Research Analyst – Repair instruction: Provide exact quotations for each cited source, including the fiscal period. Clarify the time frame for the 8,800‑site acquisition and lot‑count figures. Add a proper Insight that quantifies how prioritizing higher‑margin product lines will affect operating margin or cash flow."
+  ],
+  "Investment Recommendation": [
+    "Manager did not return exactly one review check for this part."
+  ]
+}

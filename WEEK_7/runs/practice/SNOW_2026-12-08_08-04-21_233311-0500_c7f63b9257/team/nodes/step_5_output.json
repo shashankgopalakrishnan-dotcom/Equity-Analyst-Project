@@ -1,0 +1,6 @@
+{
+  "step": 5,
+  "name": "Financial calculator",
+  "error": null,
+  "stdout": "  revenue_growth_pct: (4,683,946,000 / 3,626,396,000 - 1) * 100 = 29.162563\n  operating_margin_pct: -1,435,165,000 / 4,683,946,000 * 100 = -30.640084\n  return_on_average_equity_pct: -1,331,616,000 / ((1,924,102,000 + 2,999,929,000) / 2) * 100 = -54.086418\n  debt_to_equity: unavailable: required fact is missing\n  free_cash_flow_USD: 1,221,942,000 - 101,628,000 = 1,120,314,000\n  price_to_earnings: unavailable: supply --price in USD; uses fiscal-year diluted EPS\n"
+}

@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00089",
+        "status": "correct",
+        "reason": "Quoted 10‑K line L81 states \"approximately 76,100 home sites\" at October 31 2025, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00090",
+        "status": "correct",
+        "reason": "Earnings release line L199 lists 3,633,862 (USD thousands) for the quarter ended 2026‑10‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00091",
+        "status": "correct",
+        "reason": "Earnings release line L199 lists 3,423,398 (USD thousands) for the quarter ended 2025‑10‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00092",
+        "status": "correct",
+        "reason": "Diluted EPS line L222 shows $4.11 for the quarter ended 2026‑10‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00093",
+        "status": "correct",
+        "reason": "The ratio uses the two quoted revenue figures (3,633,862 and 3,423,398) and the provided definition exactly matches the expressed calculation, so the reported 6.14781 % is consistent.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00094",
+        "status": "unsupported",
+        "reason": "The table line (L61) provides two gross‑margin percentages but does not specify an explicit fiscal period or definition; the claim lacks a verifiable period‑binding, making it unsupported.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00095",
+        "status": "unsupported",
+        "reason": "Same issue as N00094: no explicit period or definition for the 25.5 % figure.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00096",
+        "status": "unsupported",
+        "reason": "Income‑from‑operations line (L65) gives $463.7 million but the period is unresolved (no explicit fiscal‑period mapping), so the claim cannot be verified.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00097",
+        "status": "unsupported",
+        "reason": "Same as N00096: the 12.8 % share of revenue lacks a defined period or definition.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00098",
+        "status": "unsupported",
+        "reason": "Same as N00096: $564.1 million lacks a verifiable period.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00099",
+        "status": "unsupported",
+        "reason": "Same as N00096: 16.5 % lacks an explicit period or definition.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00100",
+        "status": "correct",
+        "reason": "Fact tag us‑gaap:RevenueFromContractWithCustomerIncludingAssessedTax records 10,966,723,000 USD for the period 2024‑11‑01 to 2025‑10‑31, matching the claim.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-9298a1627b95aa7f"
+}

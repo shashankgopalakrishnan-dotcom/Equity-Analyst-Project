@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00101",
+        "status": "correct",
+        "reason": "Matches US‑GAAP RevenueFromContractWithCustomerIncludingAssessedTax for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 10,846,740,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00102",
+        "status": "correct",
+        "reason": "Matches US‑GAAP OperatingIncomeLoss for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 1,720,614,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00103",
+        "status": "correct",
+        "reason": "Matches US‑GAAP OperatingIncomeLoss for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 2,040,187,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00104",
+        "status": "correct",
+        "reason": "Matches US‑GAAP NetIncomeLoss for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 1,346,486,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00105",
+        "status": "correct",
+        "reason": "Matches US‑GAAP NetIncomeLoss for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 1,571,195,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00106",
+        "status": "correct",
+        "reason": "Matches US‑GAAP EarningsPerShareDiluted for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 13.49 USD/share).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00107",
+        "status": "correct",
+        "reason": "Matches US‑GAAP EarningsPerShareDiluted for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 15.01 USD/share).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00108",
+        "status": "correct",
+        "reason": "Matches US‑GAAP StockholdersEquity as of 2025‑10‑31 (instant) as recorded in the facts (value 8,270,663,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00109",
+        "status": "correct",
+        "reason": "Matches US‑GAAP StockholdersEquity as of 2024‑10‑31 (instant) as recorded in the facts (value 7,670,928,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00110",
+        "status": "correct",
+        "reason": "Matches US‑GAAP NetCashProvidedByUsedInOperatingActivities for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 1,112,411,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00111",
+        "status": "correct",
+        "reason": "Matches US‑GAAP NetCashProvidedByUsedInOperatingActivities for FY2024 (2023‑11‑01 to 2024‑10‑31) as recorded in the facts (value 1,010,167,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00112",
+        "status": "correct",
+        "reason": "Matches US‑GAAP PaymentsToAcquirePropertyPlantAndEquipment for FY2025 (2024‑11‑01 to 2025‑10‑31) as recorded in the facts (value 86,195,000).",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-a2290f9026baced3"
+}

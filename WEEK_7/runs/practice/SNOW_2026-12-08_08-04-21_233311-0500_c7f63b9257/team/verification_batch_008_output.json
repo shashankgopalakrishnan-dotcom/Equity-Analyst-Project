@@ -1,0 +1,61 @@
+{
+  "batch": 8,
+  "number_ids": [
+    "N00094",
+    "N00095",
+    "N00096",
+    "N00097",
+    "N00098",
+    "N00099"
+  ],
+  "completed": true,
+  "error": null,
+  "split_into_smaller_batches": false,
+  "cached_from": null,
+  "response": {
+    "checks": [
+      {
+        "id": "N00094",
+        "status": "correct",
+        "reason": "The equity amount 2,999,929,000 USD matches the us‑gaap:StockholdersEquity tag for the period ending 2025‑01‑31 in filing 0001640147‑26‑000008.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00095",
+        "status": "correct",
+        "reason": "Operating cash flow 1,221,942,000 USD matches the us‑gaap:NetCashProvidedByUsedInOperatingActivities tag for FY2025‑02‑01 to 2026‑01‑31 in the same filing.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00096",
+        "status": "correct",
+        "reason": "Operating cash flow 959,764,000 USD matches the us‑gaap:NetCashProvidedByUsedInOperatingActivities tag for FY2024‑02‑01 to 2025‑01‑31.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00097",
+        "status": "correct",
+        "reason": "Capex 101,628,000 USD matches the us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment tag for FY2025‑02‑01 to 2026‑01‑31.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00098",
+        "status": "correct",
+        "reason": "Capex 46,279,000 USD matches the us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment tag for FY2024‑02‑01 to 2025‑01‑31.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00099",
+        "status": "correct",
+        "reason": "Revenue‑growth percent 29.162563 % follows the defined formula (a/b‑1)×100 with a = 4,683,946,000 USD (FY2025‑02‑01 to 2026‑01‑31) and b = 3,626,396,000 USD (FY2024‑02‑01 to 2025‑01‑31), matching the us‑gaap:RevenueFromContractWithCustomerExcludingAssessedTax tags.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  }
+}

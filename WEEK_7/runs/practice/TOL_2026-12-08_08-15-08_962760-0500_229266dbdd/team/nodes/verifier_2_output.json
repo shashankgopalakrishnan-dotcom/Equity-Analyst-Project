@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00025",
+        "status": "correct",
+        "reason": "Spec homes accounted for roughly 54 % of deliveries in fiscal 2025, supported by 10‑K line 119 which states 54 % for FY 2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00029",
+        "status": "correct",
+        "reason": "In fiscal 2025 and 2024, approximately 54 % and 49 % of deliveries were spec homes, respectively, as stated in 10‑K line 119.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00030",
+        "status": "correct",
+        "reason": "49 % figure for fiscal 2024 spec‑home deliveries is in the same 10‑K line 119.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00031",
+        "status": "correct",
+        "reason": "$9.85 billion net signed contract value for fiscal 2025 is given in 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00032",
+        "status": "correct",
+        "reason": "9,943 homes signed in fiscal 2025, from 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00034",
+        "status": "correct",
+        "reason": "2 % decline in units is documented in 10‑K line 447.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00035",
+        "status": "correct",
+        "reason": "2 % decline in dollars is also documented in 10‑K line 447.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00039",
+        "status": "correct",
+        "reason": "$9.85 billion net contracts for fiscal 2025 appears in 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00040",
+        "status": "correct",
+        "reason": "9,943 homes for fiscal 2025 from 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00041",
+        "status": "correct",
+        "reason": "$10.07 billion net contracts for fiscal 2024 is in 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00042",
+        "status": "correct",
+        "reason": "10,231 homes for fiscal 2024 from 10‑K line 425.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00043",
+        "status": "correct",
+        "reason": "Home‑sales gross margin of 25.5 % for FY 2025 Q4 is in earnings release EX‑99.1 line 18.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-9207a6175d4335c6"
+}

@@ -1,0 +1,26 @@
+{
+  "revenue_growth_pct": {
+    "value": 1.106166461074931,
+    "arithmetic": "(10,966,723,000 / 10,846,740,000 - 1) * 100 = 1.106166"
+  },
+  "operating_margin_pct": {
+    "value": 15.68940876869052,
+    "arithmetic": "1,720,614,000 / 10,966,723,000 * 100 = 15.689409"
+  },
+  "return_on_average_equity_pct": {
+    "value": 16.892743014169664,
+    "arithmetic": "1,346,486,000 / ((8,270,663,000 + 7,670,928,000) / 2) * 100 = 16.892743"
+  },
+  "debt_to_equity": {
+    "value": null,
+    "arithmetic": "unavailable: required fact is missing"
+  },
+  "free_cash_flow_USD": {
+    "value": 1026216000,
+    "arithmetic": "1,112,411,000 - 86,195,000 = 1,026,216,000"
+  },
+  "price_to_earnings": {
+    "value": null,
+    "arithmetic": "unavailable: supply --price in USD; uses fiscal-year diluted EPS"
+  }
+}

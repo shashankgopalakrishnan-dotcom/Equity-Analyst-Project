@@ -1,0 +1,91 @@
+{
+  "output": {
+    "checks": [
+      {
+        "id": "N00045",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L18 confirms 23.0% FY2026 Q4 and 25.5% FY2025 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00047",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L18 confirms 23.0% FY2026 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00049",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L18 confirms 25.5% FY2025 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00050",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L19 confirms 27.1% FY2025 Q4 and 25.3% FY2026 Q4 adjusted gross margin.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00052",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L19 confirms 25.3% FY2026 Q4 adjusted gross margin.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00054",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L19 confirms 25.3% FY2026 Q4 adjusted gross margin.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00056",
+        "status": "correct",
+        "reason": "Quote from earnings_release_99_1:L19 confirms 27.1% FY2025 Q4 adjusted gross margin.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00057",
+        "status": "correct",
+        "reason": "10-K:L520 shows SG&A 9.5% FY2025; earnings_release_99_1:L20 shows SG&A 8.4% FY2026 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00059",
+        "status": "correct",
+        "reason": "Earnings_release_99_1:L20 confirms SG&A 8.4% FY2026 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00061",
+        "status": "correct",
+        "reason": "10-K:L520 confirms SG&A 9.5% FY2025.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00063",
+        "status": "correct",
+        "reason": "Earnings_release_99_1:L20 confirms SG&A 8.4% FY2026 Q4 and 8.3% FY2025 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      },
+      {
+        "id": "N00064",
+        "status": "correct",
+        "reason": "Earnings_release_99_1:L20 confirms SG&A 8.3% FY2025 Q4.",
+        "replacement": null,
+        "ratio_replacement": null
+      }
+    ]
+  },
+  "response_id": "chatcmpl-81867058a54fdcc7"
+}
